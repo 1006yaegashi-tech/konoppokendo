@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小野幌剣道会名簿</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ecf2;--surf:#fff;--ink:#14213a;--mute:#5d6a82;--line:#c9d1de;--dim:#8a94a6;--red:#c4372f;--btn:#14213a;--btnt:#fff;--m:#2f9be0;--mbg:#e3f3ff;--f:#e0609f;--fbg:#ffe8f2;--ok:#1f9d55;--y:#d9a400;--ybg:#fff1b8;--gbg:#dcf3df;--gb:#5db974;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surf:#16223a;--ink:#eef1f7;--mute:#9aa7c0;--line:#2a3a5a;--dim:#7d89a3;--red:#ef6a60;--btn:#eef1f7;--btnt:#14213a;--m:#4aa3df;--mbg:#12324b;--f:#ee79b0;--fbg:#4a1f35;--ok:#4cc380;--y:#f2c94c;--ybg:#5a4a0c;--gbg:#1d4a2a;--gb:#4cc380;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic",system-ui,sans-serif;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:4px 0 10px;font-weight:700}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
+button.sm{min-height:36px;padding:2px 12px;font-size:.9rem}
+button.rf{border:2px solid var(--red);color:var(--red);font-weight:700;background:transparent}
+button.ymv{border:2px solid var(--y);color:var(--ink);font-weight:700;background:transparent}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);min-height:40px;min-width:0;width:100%}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;font-weight:700}.tabs button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.sub{color:var(--mute);font-size:.85rem}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.box h2{font-size:1rem;margin:0 0 6px}
+#toast{font-size:.9rem;min-height:1.4em;margin:4px 0;color:var(--ok);font-weight:700}
+.card{border:3px solid var(--line);border-radius:12px;background:var(--surf);padding:6px 10px;margin:8px 0}
+.card.m{border-color:var(--m);background:var(--mbg)}.card.f{border-color:var(--f);background:var(--fbg)}
+.card.gone{color:var(--dim)}.card.gone .sub{color:var(--dim)}
+.head{display:flex;align-items:center;gap:6px}
+.nmb{flex:1;text-align:left;background:none;border:none;color:inherit;padding:4px 0;min-height:48px;display:flex;align-items:center;gap:14px}
+.nmb b{font-size:1.05rem}
+.bdg{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:6px;padding:0 6px;font-weight:700;font-size:.8rem;margin-left:6px;vertical-align:middle}
+.body{border-top:1px solid var(--line);margin-top:6px;padding:8px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.btns{display:flex;gap:8px;margin-top:10px}.btns>*{flex:1}
+.panel{background:var(--surf);color:var(--ink);border:2px solid var(--red);border-radius:8px;padding:8px 10px;margin:6px 0 4px}
+.panel .btns{margin-top:8px}
+details.gr{margin:8px 0}
+details.gone>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px}details.gone>summary::-webkit-details-marker{display:none}details.gone>summary::after{content:'▾';margin-left:auto}details.gone[open]>summary::after{content:'▴'}details.gone>summary h2{margin:0}
+details.gr>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;background:var(--gbg);border:2px solid var(--gb);border-radius:10px;padding:0 12px}
+details.gr>summary::-webkit-details-marker{display:none}details.gr>summary::after{content:'▾';margin-left:auto}details.gr[open]>summary::after{content:'▴'}
+.cp{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:28px;white-space:nowrap;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.85rem;font-weight:400}
+.cp.m{border-color:var(--m)}.cp.f{border-color:var(--f)}
+.chips{display:flex;gap:4px;flex-wrap:nowrap;align-items:center;margin:6px 0}
+.chips button.sm{flex:none;white-space:nowrap;padding:2px 7px;font-size:.78rem}
+.ldt{display:inline-flex;align-items:center;line-height:1;min-height:24px;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;font-size:.8rem;flex:none}
+.draft{border:3px dashed var(--ink);border-radius:12px;background:var(--surf);padding:8px 10px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>小野幌剣道会名簿</h1>
+<nav class="tabs"><button id="tl">指導者</button><button id="ts" class="on">生徒</button><button id="tc">共有</button></nav>
+<div id="toast" aria-live="polite"></div>
+<div id="app"></div>
+<div class="box" id="share" hidden style="margin-top:18px;border:2px solid var(--ink)"><h2>名簿の共有・バックアップ（コピー＆貼り付け）</h2>
+<div class="sub" style="margin-top:6px">「コピー」を押すと、指導者・生徒・退会者・入会検討中の名簿が、まとめてコピーされます。LINEなどで送り、別のスマホで貼り付けて「読み込む」を押すと、同じ名簿になります。読み込むと、そのスマホの名簿は、すべて消えて、置き換わります。</div>
+<textarea id="code" rows="4" placeholder="ここに名簿のコードを貼り付け" aria-label="名簿のコード" style="margin:8px 0"></textarea>
+<div class="btns" style="margin-top:0"><button id="cpy">コピー</button><button class="pri" id="imp">読み込む</button><button id="clr">クリア</button></div>
+<div id="cmsg" class="sub" style="margin-top:8px" aria-live="polite"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='onoporoRoster';
+const SEX=['男','女'],ROLES=['指導者','準指導者','アシスタント','準アシスタント','大学生','高校生'];
+const GR=['中3','中2','中1','小6','小5','小4','小3','小2','小1','年長','年中','年少'];
+const AGE={'中3':15,'中2':14,'中1':13,'小6':12,'小5':11,'小4':10,'小3':9,'小2':8,'小1':7,'年長':6,'年中':5,'年少':4};
+const RK=['七段','六段','五段','四段','三段','二段','初段','1級','2級','3級','4級','5級','6級','7級','8級','9級','10級','無級'];
+const LG=[['指導者',['指導者']],['準指導者',['準指導者']],['アシスタント',['アシスタント']],['準アシスタント',['準アシスタント']],['学生',['大学生','高校生']]];
+const ri=r=>{const i=ROLES.indexOf(r);return i<0?99:i};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let DB={v:1,leaders:[],students:[],prospects:[]},TAB='s',EXP={},GOPEN={},ADD=null,PANEL=null,toastT=null;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.students))DB=Object.assign(DB,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const toast=(m,bad)=>{const t=$('toast');t.textContent=m;t.style.color=bad?'var(--red)':'var(--ok)';clearTimeout(toastT);toastT=setTimeout(()=>{t.textContent=''},5000)};
+const gi=g=>{const i=GR.indexOf(g);return i<0?99:i};
+const nameOf=p=>((p.sei||'')+' '+(p.mei||'')).trim();
+const kanaOf=p=>((p.seiK||'')+' '+(p.meiK||'')).trim();
+const skey=p=>kanaOf(p)||nameOf(p);
+function sortS(){DB.students.sort((a,b)=>gi(a.grade)-gi(b.grade)||(!!a.left-!!b.left)||skey(a).localeCompare(skey(b),'ja'))}
+function sortL(){DB.leaders.sort((a,b)=>ri(a.role)-ri(b.role)||(!!a.left-!!b.left)||skey(a).localeCompare(skey(b),'ja'))}
+function sortP(){DB.prospects.sort((a,b)=>gi(a.grade)-gi(b.grade)||skey(a).localeCompare(skey(b),'ja'))}
+const fmtD=s=>s?s.replace(/-/g,'/'):'';
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const listOf=k=>k==='l'?DB.leaders:k==='s'?DB.students:DB.prospects;
+const opt=(arr,v,ph)=>`<option value="" disabled hidden${v?'':' selected'}>${ph||''}</option>`+arr.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+
+function formHtml(kind,p){
+  const nm=`<div class="g2" style="margin-top:0"><input data-f="sei" placeholder="苗字（漢字）" value="${esc(p.sei)}" aria-label="苗字（漢字）"><input data-f="mei" placeholder="名前（漢字）" value="${esc(p.mei)}" aria-label="名前（漢字）"></div><div class="g2"><input data-f="seiK" placeholder="ひらがな（自動・手入力可）" value="${esc(p.seiK)}" aria-label="苗字（ひらがな）"><input data-f="meiK" placeholder="ひらがな（自動・手入力可）" value="${esc(p.meiK)}" aria-label="名前（ひらがな）"></div>`;
+  const sex=`<select data-f="sex" aria-label="男女">${opt(SEX,p.sex,'男女')}</select>`;
+  const rank=`<select data-f="rank" aria-label="段位・級位">${opt(RK,p.rank,'段位・級位')}</select>`;
+  const note='';
+  if(kind==='l')return nm+`<div class="g2">${sex}<select data-f="role" aria-label="役割">${opt(ROLES,p.role,'役割')}</select>${rank}</div>`+note;
+  return nm+`<div class="g2">${sex}<select data-f="grade" aria-label="学年">${opt(GR,p.grade,'学年')}</select><input data-f="age" inputmode="numeric" placeholder="年齢（誕生日後）" value="${esc(p.age)}" aria-label="年齢">${rank}</div>`+note;
+}
+function infoLine(kind,p){return (kind==='l'?[p.role,p.rank]:[p.grade,p.age?p.age+'歳':'',p.rank]).filter(Boolean).join('　')}
+function panelHtml(p,kind){
+  if(!PANEL||PANEL.id!==p.id)return '';
+  const t=PANEL.type;
+  if(t==='leave')return `<div class="panel"><b>退会日を、カレンダーから選んでください</b><input type="date" id="ld" value="${today()}" style="margin-top:6px"><div class="btns"><button class="pri" data-act="leaveok" data-id="${p.id}" data-k="${kind}">退会にする</button><button data-act="pno">やめる</button></div></div>`;
+  if(t==='tol')return `<div class="panel"><b>指導者側に移します。役割を選んでください</b><select id="mr" style="margin-top:6px" aria-label="役割">${ROLES.map(r=>`<option${r==='高校生'?' selected':''}>${r}</option>`).join('')}</select><div class="sub" style="margin-top:4px">学年と年齢は消えます。名前・男女・段位級位は引き継がれます。</div><div class="btns"><button class="pri" data-act="tolok" data-id="${p.id}" data-k="s">移す</button><button data-act="pno">やめる</button></div></div>`;
+  if(t==='unleave')return `<div class="panel"><b>退会を取り消します。よろしいですか？</b><div class="btns"><button class="pri" data-act="unleaveok" data-id="${p.id}" data-k="${kind}">取り消す</button><button data-act="pno">やめる</button></div></div>`;
+  if(t==='move')return `<div class="panel"><b>生徒に移します。よろしいですか？</b>${PANEL.msg?`<div style="color:var(--red);margin-top:4px">${esc(PANEL.msg)}</div>`:''}<div class="btns"><button class="pri" data-act="moveok" data-id="${p.id}" data-k="p">移す</button><button data-act="pno">やめる</button></div></div>`;
+  if(t==='del')return `<div class="panel"><b>この情報を消します。よろしいですか？</b>${kind!=='p'&&!p.left?'<div class="sub">退会の場合は、「退会」ボタンを使ってください。</div>':''}<div class="btns"><button class="rf" data-act="delok" data-id="${p.id}" data-k="${kind}">消す</button><button data-act="pno">やめる</button></div></div>`;
+  return '';
+}
+function card(kind,p){
+  const gone=!!p.left,cls=(p.sex==='男'?'m':p.sex==='女'?'f':'')+(gone?' gone':''),exp=!!EXP[p.id];
+  const badge=gone?`<span class="ldt">${fmtD(p.left)}</span>`:'';
+  let right='';
+  if(kind==='p')right=`<button class="sm pri" data-act="pmove" data-id="${p.id}">確定</button><button class="sm rf" data-act="pdel" data-id="${p.id}">削除</button>`;
+  else right=gone?`<button class="sm" data-act="unleave" data-id="${p.id}" data-k="${kind}">退会取消</button>`:(kind==='s'?`<button class="sm ymv" data-act="tol" data-id="${p.id}" data-k="s">移動</button>`:'')+`<button class="sm rf" data-act="leave" data-id="${p.id}" data-k="${kind}">退会</button>`;
+  let body='';
+  if(exp){
+    body=`<div class="body" data-form="${p.id}">${formHtml(kind,p)}<div class="btns"><button class="pri" data-act="commit" data-id="${p.id}" data-k="${kind}">${kind==='p'?'保存':'確定'}</button><button data-act="tg" data-id="${p.id}">閉じる</button></div>${kind!=='p'?`<button class="sm" data-act="del" data-id="${p.id}" data-k="${kind}" style="margin-top:10px;color:var(--red)">登録した情報を削除</button>`:''}</div>`;
+  }
+  return `<div class="card ${cls}" data-card="${p.id}"><div class="head"><button class="nmb" data-act="tg" data-id="${p.id}"><b>${esc(nameOf(p)||'（氏名なし）')}</b>${badge}</button>${right}</div>${panelHtml(p,kind)}${body}</div>`;
+}
+function draftHtml(kind){
+  const lab={l:'指導者を追加',s:'生徒を追加',p:'入会検討中に追加'}[kind];
+  return `<div class="draft" data-form="new"><b>${lab}</b><div style="margin-top:6px">${formHtml(kind,{})}</div><div class="btns"><button class="pri" data-act="addok" data-k="${kind}">${kind==='p'?'保存':'確定'}</button><button data-act="addno">やめる</button></div></div>`;
+}
+const cnt=(list)=>{const a=list.filter(x=>!x.left);return {n:a.length,m:a.filter(x=>x.sex==='男').length,f:a.filter(x=>x.sex==='女').length,g:0}};
+const cps=(c,pre)=>(c.n?`<span class="cp">${pre}${c.n}人</span>`:'')+(c.m?`<span class="cp m">男 ${c.m}</span>`:'')+(c.f?`<span class="cp f">女 ${c.f}</span>`:'');
+function render(){
+  const L=cnt(DB.leaders),S=cnt(DB.students);
+  $('tl').textContent='指導者 '+L.n;$('ts').textContent='生徒 '+S.n;
+  $('tl').classList.toggle('on',TAB==='l');$('ts').classList.toggle('on',TAB==='s');$('tc').classList.toggle('on',TAB==='c');
+  $('share').hidden=TAB!=='c';$('app').hidden=false;
+  if(TAB==='c'){
+    const gl=DB.leaders.filter(x=>x.left).map(p=>['l',p]).concat(DB.students.filter(x=>x.left).map(p=>['s',p])).sort((a,b)=>a[1].left<b[1].left?1:a[1].left>b[1].left?-1:0);
+    const sel=GSEL;
+    const ctl=!gl.length?'':!sel?`<button class="sm rf" data-act="gmode" style="margin-bottom:8px">一括削除</button>`:`<div class="chips" style="flex-wrap:wrap"><button class="sm" data-act="gall">すべて選択</button><button class="sm" data-act="gnone">選択解除</button><button class="sm rf" data-act="gdel"${sel.size?'':' disabled'}>削除（${sel.size}人）</button><button class="sm" data-act="gmode0">やめる</button></div>${GCONF&&sel.size?`<div class="panel"><b>選んだ${sel.size}人の退会者を削除します。よろしいですか？</b><div class="btns"><button class="rf" data-act="gdelok">削除する</button><button data-act="gconfno">やめる</button></div></div>`:''}`;
+    $('app').innerHTML=`<details class="box gone" data-g="gone"${GOPEN.gone?' open':''} style="margin-top:18px;border:2px solid var(--ink)"><summary><h2>退会者（${gl.length}人）</h2></summary><div class="sub" style="margin:4px 0 8px">最近退会した人が上です。</div>${ctl}${gl.map(([k,p])=>sel?`<div style="display:flex;align-items:center;gap:6px"><button class="sm" data-act="gsel" data-id="${p.id}" style="font-size:1.3rem;min-width:44px;min-height:44px">${sel.has(p.id)?'☑':'☐'}</button><div style="flex:1;min-width:0">${card(k,p)}</div></div>`:card(k,p)).join('')||'<div class="sub">退会者はいません。</div>'}</details>`;
+    return;
+  }
+  let h='';
+  if(TAB==='l'){
+    h+=`<button class="pri" data-act="add" data-k="l" style="width:100%">＋ 指導者を追加</button>`;
+    if(ADD==='l')h+=draftHtml('l');
+    h+=`<div class="chips">${cps(L,'在籍 ')}<button class="sm" data-act="all" data-v="1" style="margin-left:auto">すべて開く</button><button class="sm" data-act="all" data-v="0">すべて閉じる</button></div>`;
+    const known=LG.flatMap(x=>x[1]);
+    const lgs=LG.concat([['役割未設定',null]]);
+    lgs.forEach(([name,roles])=>{
+      const ls=DB.leaders.filter(p=>!p.left&&(roles?roles.includes(p.role):!known.includes(p.role)));if(!ls.length)return;
+      const c=cnt(ls),key='L:'+name;
+      h+=`<details class="gr" data-g="${key}"${GOPEN[key]?' open':''}><summary><span>${name}</span>${cps(c,'')}</summary>${ls.map(p=>card('l',p)).join('')}</details>`;
+    });
+    if(!L.n)h+='<div class="box sub">まだ登録がありません。</div>';
+  }else{
+    h+=`<button class="pri" data-act="add" data-k="s" style="width:100%">＋ 生徒を追加</button>`;
+    if(ADD==='s')h+=draftHtml('s');
+    h+=`<div class="chips">${cps(S,'在籍 ')}<button class="sm" data-act="all" data-v="1" style="margin-left:auto">すべて開く</button><button class="sm" data-act="all" data-v="0">すべて閉じる</button></div>`;
+    const groups=GR.concat(['']);
+    groups.forEach(g=>{
+      const ls=DB.students.filter(s=>!s.left&&(s.grade||'')===g);if(!ls.length)return;
+      const c=cnt(ls);
+      h+=`<details class="gr" data-g="${g}"${GOPEN[g]?' open':''}><summary><span>${g||'学年未設定'}</span>${cps(c,'')}</summary>${ls.map(p=>card('s',p)).join('')}</details>`;
+    });
+    if(!S.n)h+='<div class="box sub">まだ登録がありません。</div>';
+    h+=`<div class="box" style="margin-top:18px;border:2px solid var(--ink)"><h2>入会検討中（${DB.prospects.length}人）</h2><div class="sub">入会が決まったら「確定」で生徒に移します。やめたときは「削除」で消します。</div><button class="pri" data-act="add" data-k="p" style="width:100%;margin-top:8px">＋ 入会検討中を追加</button>${ADD==='p'?draftHtml('p'):''}${DB.prospects.map(p=>card('p',p)).join('')}</div>`;
+  }
+  $('app').innerHTML=h;
+}
+function readForm(box){const v={};box.querySelectorAll('[data-f]').forEach(el=>{v[el.dataset.f]=el.value.trim()});return v}
+function check(kind,v){
+  if(!v.sei&&!v.mei){toast('氏名を入力してください。',1);return false}
+  if(kind==='l'&&!v.role){toast('役割を選んでください。',1);return false}
+  if(kind!=='l'&&!v.grade){toast('学年を選んでください。',1);return false}
+  if(kind!=='l'&&!v.age&&AGE[v.grade])v.age=String(AGE[v.grade]);
+  return true;
+}
+let GSEL=null,GCONF=false;
+const find=(k,id)=>listOf(k).find(x=>x.id===id);
+const finish=k=>{if(k==='l')sortL();if(k==='s')sortS();if(k==='p')sortP();save();render()};
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id,k=b.dataset.k||(TAB==='l'?'l':'s');
+  if(a==='tg'){EXP[id]=!EXP[id];render();return}
+  if(a==='gmode'){GSEL=new Set();GCONF=false;render();return}
+  if(a==='gmode0'){GSEL=null;GCONF=false;render();return}
+  if(a==='gsel'){if(GSEL.has(id))GSEL.delete(id);else GSEL.add(id);GCONF=false;render();return}
+  if(a==='gall'){GSEL=new Set(DB.leaders.concat(DB.students).filter(x=>x.left).map(x=>x.id));GCONF=false;render();return}
+  if(a==='gnone'){GSEL=new Set();GCONF=false;render();return}
+  if(a==='gdel'){GCONF=true;render();return}
+  if(a==='gconfno'){GCONF=false;render();return}
+  if(a==='gdelok'){const n=GSEL.size;DB.leaders=DB.leaders.filter(x=>!(x.left&&GSEL.has(x.id)));DB.students=DB.students.filter(x=>!(x.left&&GSEL.has(x.id)));GSEL=null;GCONF=false;save();render();toast('✓ '+n+'人を削除しました。');return}
+  if(a==='add'){ADD=k;PANEL=null;render();return}
+  if(a==='addno'){ADD=null;render();return}
+  if(a==='addok'){
+    const v=readForm(b.closest('[data-form]'));if(!check(k,v))return;
+    v.id=uid();if(k!=='p')v.left='';listOf(k).push(v);
+    if(k==='l')GOPEN['L:'+(LG.find(x=>x[1].includes(v.role))||['役割未設定'])[0]]=true;
+    if(k!=='l'&&v.grade)GOPEN[v.grade]=true;ADD=null;finish(k);toast('✓ '+nameOf(v)+' を保存しました。');return;
+  }
+  if(a==='commit'){
+    const p=find(k,id);if(!p)return;const v=readForm(b.closest('[data-form]'));if(!check(k,v))return;
+    Object.assign(p,v);EXP[id]=false;if(k==='l')GOPEN['L:'+(LG.find(x=>x[1].includes(p.role))||['役割未設定'])[0]]=true;if(k!=='l'&&p.grade)GOPEN[p.grade]=true;finish(k);toast('✓ '+nameOf(p)+' を確定しました。');return;
+  }
+  if(a==='leave'||a==='unleave'||a==='del'){PANEL={id,type:a};render();return}
+  if(a==='pmove'){PANEL={id,type:'move'};render();return}
+  if(a==='tol'){PANEL={id,type:'tol'};render();return}
+  if(a==='tolok'){
+    const i=DB.students.findIndex(x=>x.id===id);if(i<0)return;const s=DB.students[i],role=$('mr').value;
+    DB.students.splice(i,1);
+    DB.leaders.push({id:s.id,sei:s.sei,mei:s.mei,seiK:s.seiK||'',meiK:s.meiK||'',sex:s.sex,role:role,rank:s.rank,note:s.note||'',left:''});
+    GOPEN['L:'+(LG.find(x=>x[1].includes(role))||['役割未設定'])[0]]=true;
+    PANEL=null;EXP[id]=false;sortL();save();render();toast('✓ '+nameOf(s)+' を指導者側（'+role+'）に移しました。');return;
+  }
+  if(a==='pdel'){PANEL={id,type:'del'};render();return}
+  if(a==='pno'){PANEL=null;render();return}
+  if(a==='leaveok'){
+    const p=find(k,id),d=$('ld').value;if(!p)return;if(!d){toast('退会日を選んでください。',1);return}
+    p.left=d;PANEL=null;finish(k);toast('✓ '+nameOf(p)+' を退会にしました（'+fmtD(d)+'）。共有タブの「退会者」で確認できます。');return;
+  }
+  if(a==='unleaveok'){const p=find(k,id);if(!p)return;p.left='';PANEL=null;finish(k);toast('✓ 退会を取り消しました。');return}
+  if(a==='delok'){const l=listOf(k),i=l.findIndex(x=>x.id===id);if(i>=0)l.splice(i,1);PANEL=null;finish(k);toast('✓ 削除しました。');return}
+  if(a==='moveok'){
+    const i=DB.prospects.findIndex(x=>x.id===id);if(i<0)return;const p=DB.prospects[i];
+    if(!p.grade){PANEL={id,type:'move',msg:'学年が未入力です。先に、編集して、学年を選んでください。'};render();return}
+    if(!p.age&&AGE[p.grade])p.age=String(AGE[p.grade]);
+    DB.prospects.splice(i,1);p.left='';DB.students.push(p);GOPEN[p.grade]=true;PANEL=null;sortS();save();render();toast('✓ '+nameOf(p)+' を生徒に移しました。');return;
+  }
+  if(a==='all'){if(TAB==='l')LG.concat([['役割未設定']]).forEach(x=>{GOPEN['L:'+x[0]]=b.dataset.v==='1'});else GR.concat(['']).forEach(g=>{GOPEN[g]=b.dataset.v==='1'});render();return}
+});
+$('app').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.f==='grade'){const box=t.closest('[data-form]'),ai=box&&box.querySelector('[data-f="age"]');if(ai&&AGE[t.value])ai.value=AGE[t.value]}
+});
+/* auto kana from IME reading */
+const toHira=s=>s.replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const isNm=t=>t&&t.dataset&&(t.dataset.f==='sei'||t.dataset.f==='mei');
+const kanaBox=t=>{const b=t.closest('[data-form]');return b&&b.querySelector('[data-f="'+t.dataset.f+'K"]')};
+$('app').addEventListener('compositionstart',e=>{if(isNm(e.target))e.target._pend=''});
+$('app').addEventListener('compositionupdate',e=>{if(!isNm(e.target))return;const s=toHira(e.data||'');if(/^[\u3041-\u3096\u30FC]+$/.test(s))e.target._pend=s});
+$('app').addEventListener('compositionend',e=>{const t=e.target;if(!isNm(t))return;const s=toHira(e.data||''),k=kanaBox(t);
+  if(k){const add=t._pend||(/^[\u3041-\u3096\u30FC]+$/.test(s)?s:'');if(add)k.value+=add}t._pend=''});
+$('app').addEventListener('input',e=>{const t=e.target;if(isNm(t)&&!e.isComposing&&!t.value.trim()){const k=kanaBox(t);if(k)k.value=''}});
+$('app').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g!==undefined)GOPEN[d.dataset.g]=d.open},true);
+$('tl').onclick=()=>{TAB='l';ADD=null;PANEL=null;render()};
+$('ts').onclick=()=>{TAB='s';ADD=null;PANEL=null;render()};
+$('tc').onclick=()=>{TAB='c';ADD=null;PANEL=null;render()};
+
+/* share */
+const pack=()=>JSON.stringify({v:1,l:DB.leaders.map(x=>[x.sei,x.mei,x.sex,x.role,x.rank,x.note,x.left||'',x.seiK||'',x.meiK||'']),s:DB.students.map(x=>[x.sei,x.mei,x.sex,x.grade,x.age,x.rank,x.note,x.left||'',x.seiK||'',x.meiK||'']),p:DB.prospects.map(x=>[x.sei,x.mei,x.sex,x.grade,x.age,x.rank,x.note,x.seiK||'',x.meiK||''])});
+function unpack(d){
+  if(!d||d.v!==1||!Array.isArray(d.s))throw 0;
+  const o={v:1,leaders:[],students:[],prospects:[]},S=v=>String(v==null?'':v);
+  (d.l||[]).forEach(r=>o.leaders.push({id:uid(),sei:S(r[0]),mei:S(r[1]),sex:S(r[2]),role:S(r[3]),rank:S(r[4]),note:S(r[5]),left:S(r[6]),seiK:S(r[7]),meiK:S(r[8])}));
+  d.s.forEach(r=>o.students.push({id:uid(),sei:S(r[0]),mei:S(r[1]),sex:S(r[2]),grade:S(r[3]),age:S(r[4]),rank:S(r[5]),note:S(r[6]),left:S(r[7]),seiK:S(r[8]),meiK:S(r[9])}));
+  (d.p||[]).forEach(r=>o.prospects.push({id:uid(),sei:S(r[0]),mei:S(r[1]),sex:S(r[2]),grade:S(r[3]),age:S(r[4]),rank:S(r[5]),note:S(r[6]),seiK:S(r[7]),meiK:S(r[8])}));
+  return o;
+}
+$('cpy').onclick=async()=>{
+  const txt=pack();$('code').value=txt;$('code').select();
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
+  if(ok)$('code').value='';
+  $('cmsg').textContent=ok?'コピーしました。LINEなどに貼り付けて送れます。':'上の文字を長押しして、すべて選択してコピーしてください。';
+};
+let armI=false;
+$('imp').onclick=()=>{
+  try{
+    const n=unpack(JSON.parse($('code').value.trim()));
+    if((DB.leaders.length||DB.students.length||DB.prospects.length)&&!armI){armI=true;$('cmsg').textContent='いまの名簿は、すべて消えます。よければ、もう一度押してください。';setTimeout(()=>{armI=false},5000);return}
+    armI=false;DB=n;sortL();sortS();sortP();save();$('code').value='';render();$('cmsg').textContent='✓ 名簿を読み込みました。';
+  }catch(e){$('cmsg').textContent='読み込めませんでした。コードの全体をコピーして貼り付けてください。'}
+};
+$('clr').onclick=()=>{$('code').value='';$('cmsg').textContent=''};
+sortL();sortS();sortP();render();
+</script>
+</body>
+</html>
