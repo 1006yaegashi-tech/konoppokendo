@@ -231,7 +231,7 @@ function matchD(m){
   const frame=s=>{const mine=s===m.col;
     const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`;
     const rows=popen?names.map((p0,i)=>{const p=i===n?'補欠':p0,di=i===n?n+1:i;
-      const ctl=mine?(team?`<select class="t" data-a="dmn" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${team.m.filter(x=>di>=n||!m.mine.some((q,j)=>j<n&&j!==di&&q&&q.n===x.name)).map(x=>`<option${(m.mine[di]||{}).n===x.name?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`):`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`;
+      const ctl=mine?(team?`<select class="t" data-a="dmn" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${team.m.map(x=>{const at=di<n?m.mine.findIndex((q,j)=>j<n&&j!==di&&q&&q.n===x.name):-1;return `<option value="${esc(x.name)}"${(m.mine[di]||{}).n===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`):`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`;
       return `<div class="rg2"><span>${p}</span>${ctl}</div>`}).join(''):'';
     const sib=DM[FMT].filter(x=>x.fid===m.fid),prev=sib[sib.indexOf(m)-1],same=mine&&popen&&prev?`<button class="sm" data-a="dsame" data-id="${m.id}" style="margin:6px 0 0;width:100%">${prev.no}回戦と同じ順</button>`:'';
     return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}</div>`};
@@ -284,6 +284,12 @@ function frameD(f){
 <select class="t" data-a="tfmy" data-fid="${f.id}" aria-label="チーム" style="margin:0 0 8px"><option value="" disabled hidden${f.my?'':' selected'}>チームを選ぶ</option>${TEAMS.map(x=>`<option value="${x.id}"${x.id===f.my?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`+
   (ms.map(matchD).join('')||'<div class="sub">「試合追加」で回戦を作ります。</div>')+
   `<button class="pri" data-a="dadd" data-fid="${f.id}" style="width:100%;margin-top:6px">試合追加</button><button data-a="tfdel" data-fid="${f.id}" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===k?'本当に削除':'このチームを削除'}</button></details>`}
+function dropTeam(ids){
+  ['5','3'].forEach(k=>{
+    const gone=new Set(DM[k].filter(m=>ids.includes(m.my)||DF[k].some(f=>f.id===m.fid&&ids.includes(f.my))).map(m=>m.id));
+    DM[k]=DM[k].filter(m=>!gone.has(m.id));DF[k]=DF[k].filter(f=>!ids.includes(f.my));
+    LGS[k].forEach(l=>{l.teams.forEach(t=>{if(ids.includes(t.my))t.my=''});Object.keys(l.games).forEach(key=>{const g=l.games[key];if(g.mid&&gone.has(g.mid))delete l.games[key]})})});
+  saveD()}
 function nextBox(){
   const all=[];['5','3'].forEach(k=>DM[k].forEach(m=>{if(m.st!==0)return;const f=DF[k].find(x=>x.id===m.fid),t=TEAMS.find(x=>x.id===(f?f.my:m.my));all.push({k,m,tn:t?t.name:'（チーム未選択）'})}));
   all.sort((a,b)=>(a.m.h*60+a.m.m)-(b.m.h*60+b.m.m)||a.m.no-b.m.no);
@@ -628,7 +634,9 @@ $('main').addEventListener('change',e=>{
   if(md){
     if(A==='dkd')md.kdraw=t.value;else if(A==='dmy')md.my=t.value;else if(A==='dcol')md.col=t.value;else if(A==='dno')md.no=+t.value;
     else if(A==='dtm')md[t.dataset.f]=+t.value;
-    else if(A==='dmn')md.mine[+t.dataset.i]={n:t.value};
+    else if(A==='dmn'){const i=+t.dataset.i,n=POSN[FMT].length,prev=md.mine[i];
+      if(t.value&&i<n){const j=md.mine.findIndex((q,k)=>k<n&&k!==i&&q&&q.n===t.value);if(j>=0)md.mine[j]=prev&&prev.n?{n:prev.n}:{n:''}}
+      md.mine[i]={n:t.value}}
     else if(A==='dtb'||A==='djk'){const n=POSN[FMT].length;const b=md.bouts[md.cur]||(md.bouts[md.cur]={ev:[],done:false,tb:'',ex:null,jk:''});if(A==='dtb'){b.tb=t.value;b.ex=null;b.jk=''}else b.jk=t.value}
     saveD();render();return}
   const m=IND.find(x=>x.id===t.dataset.id);if(!A||!m)return;
@@ -701,6 +709,7 @@ $('main').addEventListener('click',e=>{
   if(A==='del'||A==='delall'){
     const k=A==='del'?b.dataset.id:'all';
     if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}
+    dropTeam(A==='del'?[k]:TEAMS.map(t=>t.id));
     if(A==='del')TEAMS=TEAMS.filter(t=>t.id!==k);else TEAMS=[];
     ARM='';saveTeams();render();return}
   if(b.dataset.a==='demo'){DEMO=true;TODAY={};LR={};IND=[];ILG=[];DM={'5':[],'3':[]};DF={'5':[],'3':[]};LGS={'5':[],'3':[]};TEAMS=[];ESEL={};render()}
