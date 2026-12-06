@@ -313,7 +313,7 @@ function resG(lg,x,y){
     const me=m.col==='r'?r0:w0,op=m.col==='r'?w0:r0;
     if(m.kn)kres=kres===null?'d':(kres===m.col?'me':'op');
     if(T.my){A=me;B=op}else{A=op;B=me;if(kres==='me')kres='op';else if(kres==='op')kres='me'}}
-  else if(g.done){A={w:+g.wa||0,p:+g.pa||0};B={w:+g.wb||0,p:+g.pb||0}}
+  else if(g.done){A={w:+g.wa||0,p:+g.pa||0};B={w:+g.wb||0,p:+g.pb||0};if(lg.kn){A.rem=+g.ra||0;B.rem=+g.rb||0;kres=A.rem!==B.rem?(A.rem>B.rem?'me':'op'):null}}
   else return null;
   if(flip){const t=A;A=B;B=t;if(kres==='me')kres='op';else if(kres==='op')kres='me'}
   const res=kres?(kres==='me'?'a':kres==='op'?'b':'d'):(A.w!==B.w?(A.w>B.w?'a':'b'):A.p!==B.p?(A.p>B.p?'a':'b'):'d');
@@ -359,8 +359,8 @@ function gameL(lg,ti,tj,no){
   if(mine){const m=g.mid&&DM[FMT].find(z=>z.id===g.mid);
     h+=m?matchD(m):`<button class="pri" data-a="lgm" data-lid="${lg.id}" data-key="${key}" data-no="${no}" style="width:100%">この試合を入力する</button>`}
   else{const inp=(k,l)=>`<input type="number" inputmode="numeric" min="0" max="20" class="t" data-fl="num" data-lid="${lg.id}" data-key="${key}" data-k="${k}" aria-label="${l}" value="${esc(g[k])}" style="width:3.6em;margin:0;padding:6px;text-align:center"${g.done?' disabled':''}>`;
-    const fr=(t,pk,wk)=>`<div style="text-align:center"><div class="sub" style="font-size:.7rem">${esc(shL(lg,t))}</div>${inp(pk,'本数 '+tnL(lg,t))}<div style="border-top:2px solid var(--ink);margin:3px auto;width:70%"></div>${inp(wk,'勝者数 '+tnL(lg,t))}</div>`;
-    h+=`<div class="tr" style="justify-content:center;gap:10px">${fr(ti,'pa','wa')}<span class="sub">対</span>${fr(tj,'pb','wb')}<button data-a="lgdone" data-lid="${lg.id}" data-key="${key}"${g.done?'':' class="pri"'}>${g.done?'修正':'確定'}</button></div><div class="sub" style="text-align:center">上が本数、下が勝者数</div>`;
+    const fr=(t,pk,wk,rk)=>`<div style="text-align:center"><div class="sub" style="font-size:.7rem">${esc(shL(lg,t))}</div>${inp(pk,'本数 '+tnL(lg,t))}<div style="border-top:2px solid var(--ink);margin:3px auto;width:70%"></div>${inp(wk,'勝者数 '+tnL(lg,t))}${lg.kn?`<div class="sub" style="font-size:.7rem;margin-top:3px">残人数</div>${inp(rk,'残人数 '+tnL(lg,t))}`:''}</div>`;
+    h+=`<div class="tr" style="justify-content:center;gap:10px">${fr(ti,'pa','wa','ra')}<span class="sub">対</span>${fr(tj,'pb','wb','rb')}<button data-a="lgdone" data-lid="${lg.id}" data-key="${key}"${g.done?'':' class="pri"'}>${g.done?'修正':'確定'}</button></div><div class="sub" style="text-align:center">上が本数、下が勝者数${lg.kn?'、一番下が残人数':''}</div>`;
     if(r)h+=`<div class="sub" style="font-weight:700">${r.res==='a'?esc(tnL(lg,ti))+' の勝ち':r.res==='b'?esc(tnL(lg,tj))+' の勝ち':'引き分け'}</div>`}
   return h+`</div>`}
 function lgFrame(lg){
