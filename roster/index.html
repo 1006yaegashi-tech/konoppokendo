@@ -6,48 +6,48 @@
 <title>小野幌剣道会名簿</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8ecf2;--surf:#fff;--ink:#14213a;--mute:#5d6a82;--line:#c9d1de;--dim:#8a94a6;--red:#c4372f;--btn:#14213a;--btnt:#fff;--m:#2f9be0;--mbg:#e3f3ff;--f:#e0609f;--fbg:#ffe8f2;--ok:#1f9d55;--y:#d9a400;--ybg:#fff1b8;--gbg:#dcf3df;--gb:#5db974;
+:root{--bg:#f5f6f8;--surf:#fff;--ink:#14213a;--mute:#5d6a82;--line:#d5d9e2;--dim:#8a94a6;--red:#c4372f;--btn:#14213a;--btnt:#fff;--m:#2f9be0;--mbg:#e3f3ff;--f:#e0609f;--fbg:#ffe8f2;--ok:#2563eb;--y:#d9a400;--ybg:#fff1b8;--gbg:#eef0f4;--gb:#d5d9e2;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surf:#16223a;--ink:#eef1f7;--mute:#9aa7c0;--line:#2a3a5a;--dim:#7d89a3;--red:#ef6a60;--btn:#eef1f7;--btnt:#14213a;--m:#4aa3df;--mbg:#12324b;--f:#ee79b0;--fbg:#4a1f35;--ok:#4cc380;--y:#f2c94c;--ybg:#5a4a0c;--gbg:#1d4a2a;--gb:#4cc380;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surf:#16223a;--ink:#eef1f7;--mute:#9aa7c0;--line:#2a3a5a;--dim:#7d89a3;--red:#ef6a60;--btn:#eef1f7;--btnt:#14213a;--m:#4aa3df;--mbg:#12324b;--f:#ee79b0;--fbg:#4a1f35;--ok:#6aa0ff;--y:#f2c94c;--ybg:#5a4a0c;--gbg:#1d2a44;--gb:#2a3a5a;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic",system-ui,sans-serif;line-height:1.5}
 main{max-width:720px;margin:0 auto;padding:14px}
 h1{font-size:1.3rem;margin:4px 0 10px;font-weight:700}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 button.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
 button.sm{min-height:36px;padding:2px 12px;font-size:.9rem}
-button.rf{border:2px solid var(--red);color:var(--red);font-weight:700;background:transparent}
-button.ymv{border:2px solid var(--y);color:var(--ink);font-weight:700;background:transparent}
+button.rf{border:1px solid var(--red);color:var(--red);font-weight:700;background:transparent}
+button.ymv{border:1px solid var(--y);color:var(--ink);font-weight:700;background:transparent}
 input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);min-height:40px;min-width:0;width:100%}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;font-weight:700}.tabs button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0}.tabs button{flex:1;font-weight:700}.tabs button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
 .sub{color:var(--mute);font-size:.85rem}
 .box{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
 .box h2{font-size:1rem;margin:0 0 6px}
 #toast{font-size:.9rem;min-height:1.4em;margin:4px 0;color:var(--ok);font-weight:700}
-.card{border:3px solid var(--line);border-radius:12px;background:var(--surf);padding:6px 10px;margin:8px 0}
-.card.m{border-color:var(--m);background:var(--mbg)}.card.f{border-color:var(--f);background:var(--fbg)}
+.card{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;background:var(--surf);padding:6px 10px;margin:8px 0}
+.card.m{border-left-color:var(--m)}.card.f{border-left-color:var(--f)}
 .card.gone{color:var(--dim)}.card.gone .sub{color:var(--dim)}
 .head{display:flex;align-items:center;gap:6px}
 .nmb{flex:1;text-align:left;background:none;border:none;color:inherit;padding:4px 0;min-height:48px;display:flex;align-items:center;gap:14px}
-.nmb b{font-size:1.05rem}
+.nmb b{font-size:1.15rem;font-weight:500}
 .bdg{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:6px;padding:0 6px;font-weight:700;font-size:.8rem;margin-left:6px;vertical-align:middle}
 .body{border-top:1px solid var(--line);margin-top:6px;padding:8px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .btns{display:flex;gap:8px;margin-top:10px}.btns>*{flex:1}
-.panel{background:var(--surf);color:var(--ink);border:2px solid var(--red);border-radius:8px;padding:8px 10px;margin:6px 0 4px}
+.panel{background:var(--surf);color:var(--ink);border:1px solid var(--red);border-radius:8px;padding:8px 10px;margin:6px 0 4px}
 .panel .btns{margin-top:8px}
 details.gr{margin:8px 0}
 details.gone>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px}details.gone>summary::-webkit-details-marker{display:none}details.gone>summary::after{content:'▾';margin-left:auto}details.gone[open]>summary::after{content:'▴'}details.gone>summary h2{margin:0}
-details.gr>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;background:var(--gbg);border:2px solid var(--gb);border-radius:10px;padding:0 12px}
+details.gr>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;background:var(--gbg);border:1px solid var(--gb);border-radius:10px;padding:0 12px}
 details.gr>summary::-webkit-details-marker{display:none}details.gr>summary::after{content:'▾';margin-left:auto}details.gr[open]>summary::after{content:'▴'}
-.cp{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:28px;white-space:nowrap;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.85rem;font-weight:400}
+.cp{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:28px;white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:.85rem;font-weight:400}
 .cp.m{border-color:var(--m)}.cp.f{border-color:var(--f)}
 .chips{display:flex;gap:4px;flex-wrap:nowrap;align-items:center;margin:6px 0}
 .chips button.sm{flex:none;white-space:nowrap;padding:2px 7px;font-size:.78rem}
 .ldt{display:inline-flex;align-items:center;line-height:1;min-height:24px;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;font-size:.8rem;flex:none}
-.draft{border:3px dashed var(--ink);border-radius:12px;background:var(--surf);padding:8px 10px;margin:8px 0}
+.draft{border:1px solid #2563eb;border-radius:12px;background:var(--surf);padding:8px 10px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -56,7 +56,7 @@ details.gr>summary::-webkit-details-marker{display:none}details.gr>summary::afte
 <nav class="tabs"><button id="tl">指導者</button><button id="ts" class="on">生徒</button><button id="tc">共有</button></nav>
 <div id="toast" aria-live="polite"></div>
 <div id="app"></div>
-<div class="box" id="share" hidden style="margin-top:18px;border:2px solid var(--ink)"><h2>名簿の共有・バックアップ（コピー＆貼り付け）</h2>
+<div class="box" id="share" hidden style="margin-top:18px;border:1px solid var(--line)"><h2>名簿の共有・バックアップ（コピー＆貼り付け）</h2>
 <div class="sub" style="margin-top:6px">「コピー」を押すと、指導者・生徒・退会者・入会検討中の名簿が、まとめてコピーされます。LINEなどで送り、別のスマホで貼り付けて「読み込む」を押すと、同じ名簿になります。読み込むと、そのスマホの名簿は、すべて消えて、置き換わります。</div>
 <textarea id="code" rows="4" placeholder="ここに名簿のコードを貼り付け" aria-label="名簿のコード" style="margin:8px 0"></textarea>
 <div class="btns" style="margin-top:0"><button id="cpy">コピー</button><button class="pri" id="imp">読み込む</button><button id="clr">クリア</button></div>
@@ -135,7 +135,7 @@ function render(){
     const gl=DB.leaders.filter(x=>x.left).map(p=>['l',p]).concat(DB.students.filter(x=>x.left).map(p=>['s',p])).sort((a,b)=>a[1].left<b[1].left?1:a[1].left>b[1].left?-1:0);
     const sel=GSEL;
     const ctl=!gl.length?'':!sel?`<button class="sm rf" data-act="gmode" style="margin-bottom:8px">一括削除</button>`:`<div class="chips" style="flex-wrap:wrap"><button class="sm" data-act="gall">すべて選択</button><button class="sm" data-act="gnone">選択解除</button><button class="sm rf" data-act="gdel"${sel.size?'':' disabled'}>削除（${sel.size}人）</button><button class="sm" data-act="gmode0">やめる</button></div>${GCONF&&sel.size?`<div class="panel"><b>選んだ${sel.size}人の退会者を削除します。よろしいですか？</b><div class="btns"><button class="rf" data-act="gdelok">削除する</button><button data-act="gconfno">やめる</button></div></div>`:''}`;
-    $('app').innerHTML=`<details class="box gone" data-g="gone"${GOPEN.gone?' open':''} style="margin-top:18px;border:2px solid var(--ink)"><summary><h2>退会者（${gl.length}人）</h2></summary><div class="sub" style="margin:4px 0 8px">最近退会した人が上です。</div>${ctl}${gl.map(([k,p])=>sel?`<div style="display:flex;align-items:center;gap:6px"><button class="sm" data-act="gsel" data-id="${p.id}" style="font-size:1.3rem;min-width:44px;min-height:44px">${sel.has(p.id)?'☑':'☐'}</button><div style="flex:1;min-width:0">${card(k,p)}</div></div>`:card(k,p)).join('')||'<div class="sub">退会者はいません。</div>'}</details>`;
+    $('app').innerHTML=`<details class="box gone" data-g="gone"${GOPEN.gone?' open':''} style="margin-top:18px;border:1px solid var(--line)"><summary><h2>退会者（${gl.length}人）</h2></summary><div class="sub" style="margin:4px 0 8px">最近退会した人が上です。</div>${ctl}${gl.map(([k,p])=>sel?`<div style="display:flex;align-items:center;gap:6px"><button class="sm" data-act="gsel" data-id="${p.id}" style="font-size:1.3rem;min-width:44px;min-height:44px">${sel.has(p.id)?'☑':'☐'}</button><div style="flex:1;min-width:0">${card(k,p)}</div></div>`:card(k,p)).join('')||'<div class="sub">退会者はいません。</div>'}</details>`;
     return;
   }
   let h='';
@@ -162,7 +162,7 @@ function render(){
       h+=`<details class="gr" data-g="${g}"${GOPEN[g]?' open':''}><summary><span>${g||'学年未設定'}</span>${cps(c,'')}</summary>${ls.map(p=>card('s',p)).join('')}</details>`;
     });
     if(!S.n)h+='<div class="box sub">まだ登録がありません。</div>';
-    h+=`<div class="box" style="margin-top:18px;border:2px solid var(--ink)"><h2>入会検討中（${DB.prospects.length}人）</h2><div class="sub">入会が決まったら「確定」で生徒に移します。やめたときは「削除」で消します。</div><button class="pri" data-act="add" data-k="p" style="width:100%;margin-top:8px">＋ 入会検討中を追加</button>${ADD==='p'?draftHtml('p'):''}${DB.prospects.map(p=>card('p',p)).join('')}</div>`;
+    h+=`<div class="box" style="margin-top:18px;border:1px solid var(--line)"><h2>入会検討中（${DB.prospects.length}人）</h2><div class="sub">入会が決まったら「確定」で生徒に移します。やめたときは「削除」で消します。</div><button class="pri" data-act="add" data-k="p" style="width:100%;margin-top:8px">＋ 入会検討中を追加</button>${ADD==='p'?draftHtml('p'):''}${DB.prospects.map(p=>card('p',p)).join('')}</div>`;
   }
   $('app').innerHTML=h;
 }
