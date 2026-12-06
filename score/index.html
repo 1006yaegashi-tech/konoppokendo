@@ -656,7 +656,9 @@ $('main').addEventListener('change',e=>{
   if(t.dataset.fl){render();return}
   const lg1=lgOf(t.dataset.lid);
   if(lg1){
-    if(A==='lkn'){if(Object.values(lg1.games).some(g=>g.mid)){render();return}lg1.kn=t.value==='1';saveD();render();return}
+    if(A==='lkn'){const nk=t.value==='1',ms=Object.values(lg1.games).map(g=>g.mid&&DM[FMT].find(z=>z.id===g.mid)).filter(Boolean),used=ms.filter(m=>(m.bouts&&m.bouts.length)||m.st>0);
+      if(used.length&&!confirm('入力済みの試合が'+used.length+'つあります。形式を変えると、その試合の入力は消えます。変えますか？')){render();return}
+      ms.forEach(m=>{if(!!m.kn!==nk){m.kn=nk;m.kdraw='both';if((m.bouts&&m.bouts.length)||m.st>0){m.bouts=[];m.st=0;m.cur=0}}});lg1.kn=nk;saveD();render();return}
     if(A==='ltm'){const x=lg1.teams.find(z=>z.id===t.dataset.tid);if(x){if(x.my!==t.value&&x.my!==undefined){const hit=Object.keys(lg1.games).filter(k=>k.split('|').includes(x.id)&&lg1.games[k].mid);if(hit.some(k=>{const m=DM[FMT].find(z=>z.id===lg1.games[k].mid);return m&&m.st>0})){render();return}hit.forEach(k=>{const id=lg1.games[k].mid;DM[FMT]=DM[FMT].filter(m=>m.id!==id);delete lg1.games[k]})}x.my=t.value;saveD();render()}}
     else if(A==='lrk'){const x=lg1.teams.find(z=>z.id===t.dataset.tid);if(x){x.rk=t.value;saveD();render()}}
     else if(A==='lgtm'){const g=lg1.games[t.dataset.key];if(g){g[t.dataset.f]=+t.value;saveD();render()}}
