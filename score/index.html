@@ -56,6 +56,14 @@ select.t{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 .sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}.sg>.sd,.sg>div{margin:0;min-width:0}.sg .sd{padding:6px;overflow-wrap:anywhere}.sg .ip{width:38px;height:38px;font-size:.95rem}.sg .pts{gap:4px}.sg .wz button{font-size:1.05rem}.sg select.t,.sg input.t{padding:6px;font-size:.9rem}
 .sd .hr{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:6px}
 button:disabled{opacity:.4}
+
+.c2{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.sb3{display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);gap:6px;align-items:start;text-align:center}
+.sb3 .vs{color:var(--dim);font-size:.85rem;align-self:center}
+.lb2{font-size:.75rem;color:var(--dim);font-weight:700}.lb2.r{color:var(--red)}
+.sb3 .big{color:var(--ink)}.sb3 .big.r{color:var(--red)}
+.bsd.r .wz button{border-color:var(--red)}.bsd .hr{justify-content:space-between}
+.c2 .nmx,.sb3>div>div:not(.lb2):not(.big):not(.mk){font-weight:700}
 .pgs{display:flex!important;gap:4px;flex-wrap:nowrap!important}.pgs button{flex:1 1 0;min-width:0;min-height:48px!important;padding:2px 0!important;font-size:.8rem!important;line-height:1.25}
 .pgs button.cur{border:2px solid var(--acc2)!important;font-weight:700}
 .big{font-size:2.8rem;font-weight:500;line-height:1.1;text-align:center;min-height:3rem}.sd.r .big{color:var(--red)}
@@ -218,13 +226,16 @@ const vText=(m,v)=>!v.done?'':v.win?((v.win===m.col?tmN(m):opN(m))+' の勝ち�
 function curI(m){const n=POSN[FMT].length;for(let i=0;i<n;i++)if(!m.bouts[i]||!m.bouts[i].done)return i;return m.bouts[n]&&!m.bouts[n].done?n:(m.bouts[n]?n:0)}
 function wend(m,i){const mm=Object.assign({},m,{bouts:m.bouts.slice()});mm.bouts[i]=Object.assign({ev:[]},mm.bouts[i],{done:true});return verD(mm).done}
 function prevOf(m){const c=DM[FMT].filter(x=>x!==m&&x.my===m.my&&(x.fid===m.fid||(x.lg&&m.lg))&&x.mine&&x.mine.some(o=>o&&o.n));const b=c.filter(x=>x.no<m.no||(x.no===m.no&&DM[FMT].indexOf(x)<DM[FMT].indexOf(m)));const pool=b.length?b:c.filter(x=>DM[FMT].indexOf(x)<DM[FMT].indexOf(m));return pool.sort((x,y)=>(x.no-y.no)||(DM[FMT].indexOf(x)-DM[FMT].indexOf(y))).pop()||null}
+function sbHtml(S){const t=s=>`<div class="lb2 ${s}">${s==='r'?'赤':'白'}</div>`;
+  return `<div class="c2"><div class="sb3"><div>${t('r')}${S.r.name}</div><div class="vs">対</div><div>${t('w')}${S.w.name}</div><div><div class="big r">${S.r.o.length}</div><div class="mk">${S.r.o.join(' ')||'&nbsp;'}</div></div><div></div><div><div class="big">${S.w.o.length}</div><div class="mk">${S.w.o.join(' ')||'&nbsp;'}</div></div></div></div>`
+  +`<div class="c2"><div class="sb3"><div class="bsd r">${S.r.btn}</div><div></div><div class="bsd">${S.w.btn}</div></div></div>`}
 function boutD(m,i){const b=m.bouts[i],o=calcI(b||{ev:[]}).o,r=o.r.length,w=o.w.length,on=m.st===1,dis=on?'':' disabled',n=POSN[FMT].length,h=calcI(b||{ev:[]}).h;
   const nameBox=s=>{if(i<n||m.kn)return `<div class="sub" style="font-weight:700;font-size:1.15rem;color:var(--ink)">${esc(pn(m,i,s))}</div>`;
     const mine=m.col===s,team=TEAMS.find(t=>t.id===m.my);
     if(mine&&team)return `<select class="t" data-a="dmn" data-i="${i}" data-id="${m.id}" aria-label="代表" style="margin-top:0"><option value="" disabled hidden${(m.mine[i]||{}).n?'':' selected'}>代表を選ぶ</option>${team.m.map(x=>`<option${(m.mine[i]||{}).n===x.name?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`;
     return `<input class="t" data-fd="${mine?'mine':'oppn'}" data-i="${i}" data-id="${m.id}" placeholder="代表選手" aria-label="代表選手" value="${esc(mine?((m.mine[i]||{}).n||''):(m.oppn[i]||''))}" style="margin-top:0">`};
-  const side=s=>{const a=o[s];return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${nameBox(s)}<div class="big">${a.length}</div><div class="mk">${a.join(' ')||'&nbsp;'}</div><div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="dw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div><div class="hr"><span class="sub">反則 ${h[s]}回</span><button class="hz" data-a="dh" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div></div>`};
-  let x=`<div class="sg">${side('r')}${side('w')}</div>`;
+  const side=s=>({name:nameBox(s),o:o[s],btn:`<div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="dw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div><div class="hr"><span class="sub">反則 ${h[s]}回</span><button class="hz" data-a="dh" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div>`});
+  let x=sbHtml({r:side('r'),w:side('w')});
   if(!m.kn&&i>=n&&r===w){const b2=b||{};x+=`<div class="sd"><b>勝敗の決め方</b><select class="t" data-a="dtb" data-id="${m.id}" aria-label="決め方"><option value="" disabled hidden${b2.tb?'':' selected'}>決め方を選ぶ</option>${['一本勝負','延長戦','じゃんけん','引き分け'].map(t=>`<option${b2.tb===t?' selected':''}>${t}</option>`).join('')}</select>`;
     if(b2.tb==='一本勝負'||b2.tb==='延長戦')x+=`<div class="sg" style="margin-top:8px">${['r','w'].map(s=>`<div><span class="sub">${s==='r'?'赤':'白'}</span><div class="wz f4">${['メ','コ','ド','判'].map(t=>`<button data-a="dex" data-id="${m.id}" data-s="${s}" data-t="${t}"${b2.ex&&b2.ex.s===s&&b2.ex.t===t?' class="on"':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>`;
     if(b2.tb==='じゃんけん')x+=`<div class="tr"><span>赤のじゃんけん</span><select data-a="djk" data-id="${m.id}" aria-label="赤のじゃんけん"><option value=""${b2.jk?'':' selected'}>未入力</option><option value="r"${b2.jk==='r'?' selected':''}>○</option><option value="w"${b2.jk==='w'?' selected':''}>×</option></select></div>`;
@@ -254,7 +265,7 @@ function matchD(m){
   h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="dst" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button data-a="dst" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
   const KS=m.kn?knRun(m):null;if(m.kn){const mx=KS.over?KS.k-1:KS.k;if(m.cur>mx)m.cur=mx}
   const chips=m.kn?Array.from({length:Math.max(1,KS.over?KS.k:KS.k+1)},(_,i)=>'第'+(i+1)+'戦'):names.slice(0,v.tie||m.bouts[n]?n+1:n);
-  h+=`<div class="chips pgs">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" class="${i===m.cur?'cur':''}">${p}${d?' '+d.r+'-'+d.w:''}</button>`}).join('')}</div>`;
+  h+=`<div class="chips pgs">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" class="${i===m.cur?'cur':''}"><b style="display:block;font-size:1rem">${d?d.r+'-'+d.w:'－'}</b>${p}</button>`}).join('')}</div>`;
   h+=`<div class="cur" style="text-align:center;font-weight:700;margin:4px 0">${m.kn?'第'+(m.cur+1)+'戦　'+esc(pn(m,m.cur,'r'))+' 対 '+esc(pn(m,m.cur,'w')):names[Math.min(m.cur,n)]+'戦'}</div>`+boutD(m,m.kn?m.cur:Math.min(m.cur,n));
   h+=`<div class="sub" style="text-align:center;margin:6px 0">${esc(v.done?vText(m,v):(v.tie?'勝者数・本数が同じです。代表戦を行います':''))}</div>`;
   h+=tableD(m);
@@ -290,7 +301,7 @@ function tableD(m){
     if(x&&!x.win&&!x.pend)h+=`<div class="gc gx" style="grid-row:3/5;grid-column:${c}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>`;
   }
   return h+`</div></div>`}
-function recD(ms){let w=0,l=0,d=0;ms.forEach(m=>{if(m.st!==2)return;const v=verD(m);if(!v.win)d++;else if(v.win===m.col)w++;else l++});return `${w}勝${l}敗${d?d+'分':''}`}
+function recD(ms){let w=0,l=0,d=0;ms.forEach(m=>{if(m.st!==2)return;const v=verD(m);if(!v.win)d++;else if(v.win===m.col)w++;else l++});return `${w}勝${l}敗${d?d+'引':''}`}
 function frameD(f){
   const ms=DM[FMT].filter(m=>m.fid===f.id&&!!m.kn===(DMODE==='K')),t=TEAMS.find(x=>x.id===f.my),k='F'+f.id;
   return `<details class="tf" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${esc(t?t.name:'（チーム未選択）')}</span><span class="cp">${ms.length}試合</span><span class="cp">${esc(recD(ms))}</span></summary>
@@ -304,7 +315,8 @@ function dropTeam(ids){
     LGS[k].forEach(l=>{l.teams.forEach(t=>{if(ids.includes(t.my))t.my=''});Object.keys(l.games).forEach(key=>{const g=l.games[key];if(g.mid&&gone.has(g.mid))delete l.games[key]})})});
   saveD()}
 function nextBox(){
-  const all=[];['5','3'].forEach(k=>DM[k].forEach(m=>{if(m.st!==0)return;const f=DF[k].find(x=>x.id===m.fid),t=TEAMS.find(x=>x.id===(f?f.my:m.my));all.push({k,m,tn:t?t.name:'（チーム未選択）'})}));
+  let pg=false;['5','3'].forEach(k=>{const n0=DM[k].length;DM[k]=DM[k].filter(m=>DF[k].some(x=>x.id===m.fid)||LGS[k].some(x=>'L'+x.id===m.fid));if(DM[k].length!==n0)pg=true});if(pg)saveD();
+  const all=[];['5','3'].forEach(k=>DM[k].forEach(m=>{if(m.st!==0)return;if(!DF[k].some(x=>x.id===m.fid)&&!LGS[k].some(x=>'L'+x.id===m.fid))return;const f=DF[k].find(x=>x.id===m.fid),t=TEAMS.find(x=>x.id===(f?f.my:m.my));all.push({k,m,tn:t?t.name:'（チーム未選択）'})}));
   all.sort((a,b)=>(a.m.h*60+a.m.m)-(b.m.h*60+b.m.m)||a.m.no-b.m.no);
   const t0=all[0]&&all[0].m.h*60+all[0].m.m,top=all.filter(x=>x.m.h*60+x.m.m===t0);
   if(!top.length)return '';
@@ -349,7 +361,7 @@ function tableL(lg){
   const diag='<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   const shape=r=>r==='a'?'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="46" ry="48" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':r==='d'?'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="12" y="4" width="76" height="92" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,2 98,98 2,98" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   let h=`<div class="stw"><div class="stg lgt" style="grid-template-columns:3.8em repeat(${n},minmax(${lg.kn?'3.4em':'2.6em'},1fr)) repeat(${lg.kn?5:6},2.3em)">`;
-  h+=`<div class="gc h" style="position:relative">${diag}</div>`+lg.teams.map(t=>`<div class="gc h">${esc(shL(lg,t))}</div>`).join('')+(lg.kn?['勝数','残人数','勝者','本数','順位']:['勝数','負数','分','勝者','本数','順位']).map((x,k)=>`<div class="gc h${x==='順位'?' rk':''}${k<(lg.kn?1:3)?' gw':''}">${x}</div>`).join('');
+  h+=`<div class="gc h" style="position:relative">${diag}</div>`+lg.teams.map(t=>`<div class="gc h">${esc(shL(lg,t))}</div>`).join('')+(lg.kn?['勝','残人数','勝者','本数','順位']:['勝','敗','引','勝者','本数','順位']).map((x,k)=>`<div class="gc h${x==='順位'?' rk':''}${k<(lg.kn?1:3)?' gw':''}">${x}</div>`).join('');
   lg.teams.forEach((ti,i)=>{
     h+=`<div class="gc l2" style="writing-mode:horizontal-tb;font-size:.7rem">${esc(shL(lg,ti))}</div>`;
     lg.teams.forEach((tj,j)=>{
@@ -406,13 +418,10 @@ function resI(m){
   return{win:null,pend:1,sum:'同点（決め方未入力）'};
 }
 function sideI(m,s,ents,on){
-  const {o,h}=calcI(m),a=o[s],max=Math.max(2,a.length),p=m[s],dis=on?'':' disabled';
-  return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>
-<select class="t" data-a="isel" data-id="${m.id}" data-s="${s}" aria-label="${s==='r'?'赤':'白'}の選手"><option value="" disabled hidden${p.pid?'':' selected'}>選手を選ぶ</option>${ents.map(e=>`<option value="${esc(e.id)}"${p.pid===e.id?' selected':''}>${esc(nameOf(e))}</option>`).join('')}<option value="__o"${p.pid==='__o'?' selected':''}>その他（手入力）</option></select>
-${p.pid==='__o'?`<input class="t" data-f="n" data-id="${m.id}" data-s="${s}" placeholder="選手名" aria-label="選手名" value="${esc(p.n)}" style="margin-top:6px"><input class="t" data-f="aff" data-id="${m.id}" data-s="${s}" placeholder="所属（剣道会・学校など）" aria-label="所属" value="${esc(p.aff||'')}" style="margin-top:6px">`:''}
-<div class="pts">${Array.from({length:max},(_,i)=>`<div class="ip${a[i]?' on':''}">${a[i]||''}</div>`).join('')}</div>
-<div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="iw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div>
-<div class="hr"><span class="sub">反則 ${h[s]}回${h[s]%2?'（あと1回で相手に一本）':''}</span><button class="hz" data-a="ih" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div></div>`;
+  const {o,h}=calcI(m),a=o[s],p=m[s],dis=on?'':' disabled';
+  return {o:a,name:`<select class="t" data-a="isel" data-id="${m.id}" data-s="${s}" aria-label="${s==='r'?'赤':'白'}の選手" style="margin-top:2px"><option value="" disabled hidden${p.pid?'':' selected'}>選手を選ぶ</option>${ents.map(e=>`<option value="${esc(e.id)}"${p.pid===e.id?' selected':''}>${esc(nameOf(e))}</option>`).join('')}<option value="__o"${p.pid==='__o'?' selected':''}>その他（手入力）</option></select>
+${p.pid==='__o'?`<input class="t" data-f="n" data-id="${m.id}" data-s="${s}" placeholder="選手名" aria-label="選手名" value="${esc(p.n)}" style="margin-top:4px"><input class="t" data-f="aff" data-id="${m.id}" data-s="${s}" placeholder="所属" aria-label="所属" value="${esc(p.aff||'')}" style="margin-top:4px">`:''}`,
+  btn:`<div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="iw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div><div class="hr"><span class="sub">反則 ${h[s]}回${h[s]%2?'（あと1回）':''}</span><button class="hz" data-a="ih" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div>`}
 }
 function matchI(m,ents){
   const {o}=calcI(m),res=resI(m),r=o.r.length,w=o.w.length,k='I'+m.id,on=m.st===1;
@@ -421,7 +430,7 @@ function matchI(m,ents){
   let h=`<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>第${m.no}試合　${pad(m.h)}:${pad(m.m)}　${esc(nmI(m,'r'))} － ${esc(nmI(m,'w'))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st===1?`<span class="cp">${r} - ${w}</span>`:''}${m.st===2?`<span class="cp" style="font-weight:700">${esc(res.sum)}</span>`:''}</summary>`;
   h+=`<div class="tr"><span class="sub">予定</span><select data-a="itm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="itm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<select data-a="itm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
   h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button${m.st===1&&!res.pend?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="2"${m.st===1&&!res.pend?'':' disabled'} style="flex:1">試合終了</button><button data-a="ist" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
-  h+=`<div class="sg">`+sideI(m,'r',ents,on)+sideI(m,'w',ents,on)+`</div>`;
+  h+=sbHtml({r:sideI(m,'r',ents,on),w:sideI(m,'w',ents,on)});
   if(tie){
     h+=`<div class="sd"><b>勝敗の決め方</b>${res.pend?'<div class="sub">決め方と結果を入れると、「試合終了」が押せます。</div>':''}<select class="t" data-a="itb" data-id="${m.id}" aria-label="決め方"><option value="" disabled hidden${m.tb?'':' selected'}>決め方を選ぶ</option>${['延長戦','一本勝負','じゃんけん','引き分け'].map(x=>`<option${m.tb===x?' selected':''}>${x}</option>`).join('')}</select>`;
     if(m.tb==='延長戦'||m.tb==='一本勝負')h+=`<div class="sg">`+['r','w'].map(s=>`<div><span class="sub">${s==='r'?'赤':'白'}</span><div class="wz f4">${['メ','コ','ド','判'].map(t=>`<button data-a="iex" data-id="${m.id}" data-s="${s}" data-t="${t}"${m.ex&&m.ex.s===s&&m.ex.t===t?' class="on"':''}>${t}</button>`).join('')}</div></div>`).join('')+`</div>`;
@@ -475,7 +484,7 @@ function statsIL(lg){
   return st}
 function tableIL(lg){
   const n=lg.players.length,st=statsIL(lg),pts=lg.rule==='pts';
-  const hd=['勝','負','分','取得','失'].concat(lg.flow==='pre'?[]:['得失'],pts?['点']:[],['順位']);
+  const hd=['勝','敗','引','取得','失'].concat(lg.flow==='pre'?[]:['得失'],pts?['点']:[],['順位']);
   let h=`<div class="stw"><div class="stg lgt" style="grid-template-columns:3.8em repeat(${n},minmax(2.6em,1fr)) repeat(${hd.length},2.3em)">`;
   h+=`<div class="gc h" style="position:relative">${SHP.x}</div>`+lg.players.map(p=>`<div class="gc h">${esc(pnI(lg,p).slice(0,3))}</div>`).join('')+hd.map((x,k)=>`<div class="gc h${x==='順位'?' rk':''}${k<3?' gw':''}">${x}</div>`).join('');
   lg.players.forEach((pi,i)=>{
