@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>剣道スコア</title>
 <style>
-:root{--bg:#f5f6f8;--surf:#fff;--ink:#14213a;--dim:#6b7385;--line:#d5d9e2;--acc:#14213a;--accfg:#fff;--gbg:#dcf3df;--gb:#5db974;--red:#c4372f;
+:root{--bg:#f5f6f8;--surf:#fff;--ink:#14213a;--dim:#6b7385;--line:#d5d9e2;--acc:#14213a;--accfg:#fff;--gbg:#eef0f4;--gb:#d5d9e2;--red:#c4372f;--acc2:#2563eb;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surf:#16223a;--ink:#eef1f7;--dim:#9aa7c0;--line:#2a3a5a;--acc:#eef1f7;--accfg:#14213a;--gbg:#1d4a2a;--gb:#4cc380;--red:#ef6a60;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surf:#16223a;--ink:#eef1f7;--dim:#9aa7c0;--line:#2a3a5a;--acc:#eef1f7;--accfg:#14213a;--gbg:#1d2a44;--gb:#2a3a5a;--red:#ef6a60;--acc2:#6aa0ff;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{overflow-x:clip;max-width:100%}
 .p .n{min-width:0;overflow-wrap:anywhere}
@@ -17,52 +17,60 @@ h1{font-size:1.15rem;margin:12px 0 8px}
 button{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
 .tabs{display:flex;gap:4px;margin:0 -12px 8px;padding:8px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.tabs button{flex:1;font-weight:700;border:2px solid var(--line);padding:0 2px;font-size:.9rem}
+.tabs button{flex:1;font-weight:700;border:1px solid var(--line);padding:0 2px;font-size:.9rem}
 .tabs button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-.box{background:var(--surf);border:2px solid var(--ink);border-radius:12px;padding:12px;margin:10px 0}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .sub{color:var(--dim);font-size:.85rem}
 .chips{display:flex;gap:4px;align-items:center;flex-wrap:nowrap;margin:6px 0}
 .chips button{flex:none;white-space:nowrap;min-height:32px;padding:2px 7px;font-size:.78rem}
 .cp{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:28px;white-space:nowrap;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.85rem}
-.cp.m{border-color:#2f7fd0}.cp.f{border-color:#d0488f}.cp.e{border-color:#1f9d55;background:#dff5e6;color:#14532d}
+.cp.m{border-color:#2f7fd0}.cp.f{border-color:#d0488f}.cp.e{border-color:#2563eb;background:#e4ecfd;color:#1e3a8a}
 details.gr{margin:8px 0}
-details.gr>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;background:var(--gbg);border:2px solid var(--gb);border-radius:10px;padding:0 12px;font-weight:700}
+details.gr>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;background:var(--gbg);border:1px solid var(--gb);border-radius:10px;padding:0 12px;font-weight:700}
 details.gr>summary::-webkit-details-marker{display:none}
 details.gr>summary::after{content:'▾';margin-left:auto}details.gr[open]>summary::after{content:'▴'}
 .p{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0;min-height:48px}
-.p .n{flex:1;font-weight:700}.p.on .n{color:#1f9d55}
-.p button{min-width:84px;font-weight:700}.p.on button{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.p .n{flex:1;font-weight:700}.p.on .n{color:#2563eb}
+.p button{min-width:84px;font-weight:700}.p.on button{background:#2563eb;color:#fff;border-color:#2563eb}
 .rm{color:var(--red);border:2px solid var(--red)!important;background:transparent;min-width:64px}
 .ub{background:#14213a;color:#ffd84d;border:1px solid #ffd84d;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:700}
 .p.sel{background:var(--gbg)}.p.sel .n{color:var(--ink)}.p .sk{min-width:84px;font-weight:700}
 .p.sel .sk{background:var(--ink);color:var(--surf);border-color:var(--ink)}
 .tm{background:#fff1b8;border:2px solid #d9a400;border-radius:10px;padding:10px 12px;margin:8px 0;color:#14213a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tm{background:#5a4a0c;border-color:#f2c94c;color:#eef1f7}}
-input.t{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px}
+input.t{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px}
 .pri{background:var(--ink);color:var(--surf);font-weight:700;border-color:var(--ink)}
 .p .n .sub{font-weight:400;white-space:pre-wrap}
 .p.l{flex-wrap:wrap;padding:6px 0}.lb{display:flex;gap:4px;width:100%}
 .lb button{flex:1;min-height:36px;padding:0 2px;font-size:.85rem;min-width:0}
-.lb button.on{background:#1f9d55;color:#fff;border-color:#1f9d55;font-weight:700}
-.sd{border:2px solid var(--ink);border-radius:10px;padding:8px;margin:8px 0}.sd.r{border-color:var(--red)}.sd .tag{font-weight:800}.sd.r .tag{color:var(--red)}
+.lb button.on{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:700}
+.sd{border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;background:var(--surf)}.sd.r{border:1px solid var(--red)}.sd .tag{font-weight:800}.sd.r .tag{color:var(--red)}
 .pts{display:flex;gap:6px;min-height:50px;align-items:center;justify-content:center;margin:6px 0}
 .ip{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:3px dashed var(--line);color:var(--dim)}
 .sd.r .ip.on{background:var(--red);border:3px solid var(--red);color:#fff}.sd.w .ip.on{background:var(--ink);border:3px solid var(--ink);color:var(--surf)}
 .wz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wz.f4{grid-template-columns:repeat(4,1fr)}.wz button{font-weight:800;font-size:1.15rem;min-height:52px;padding:0}.wz button:disabled,.hz:disabled{opacity:.4}
-.wz button.on{background:#1f9d55;color:#fff;border-color:#1f9d55}
-select.t{width:100%;font:inherit;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px;margin-top:6px}
-.cp.st0{color:var(--dim);border-color:var(--line)}.cp.st1{background:#1f9d55;color:#fff;border-color:#1f9d55}.cp.st2{background:var(--ink);color:var(--surf)}
+.wz button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+select.t{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px;margin-top:6px}
+.cp.st0{color:var(--dim);border-color:var(--line)}.cp.st1{background:#2563eb;color:#fff;border-color:#2563eb}.cp.st2{background:var(--ink);color:var(--surf)}
 .tr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.tr select{min-height:44px;font:inherit;padding:0 6px;border:2px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)}
 .sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}.sg>.sd,.sg>div{margin:0;min-width:0}.sg .sd{padding:6px;overflow-wrap:anywhere}.sg .ip{width:38px;height:38px;font-size:.95rem}.sg .pts{gap:4px}.sg .wz button{font-size:1.05rem}.sg select.t,.sg input.t{padding:6px;font-size:.9rem}
 .sd .hr{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:6px}
 button:disabled{opacity:.4}
+.pgs{display:flex!important;gap:4px;flex-wrap:nowrap!important}.pgs button{flex:1 1 0;min-width:0;min-height:48px!important;padding:2px 0!important;font-size:.8rem!important;line-height:1.25}
+.pgs button.cur{border:2px solid var(--acc2)!important;font-weight:700}
+.big{font-size:2.8rem;font-weight:500;line-height:1.1;text-align:center;min-height:3rem}.sd.r .big{color:var(--red)}
+.mk{text-align:center;font-size:1.2rem;letter-spacing:4px;min-height:1.8rem;font-weight:700}
+.wz button{min-height:60px!important;font-size:1.4rem!important}.sd.r .wz button{border-color:var(--red)}
+.pos{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:4px 8px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surf)}.pos.on{border:2px solid var(--acc2);padding:3px 7px}
+.pos .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.pos .nm.e{color:var(--dim);font-weight:400}.pos .dup{font-size:.7rem;background:#fff1b8;color:#14213a;border-radius:8px;padding:1px 6px}
+.mch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}.mch button{min-height:44px;padding:2px 4px;font-weight:700}.mch small{display:block;font-size:.65rem;color:var(--dim);font-weight:400;line-height:1}
 .stw{overflow-x:auto;margin:8px 0}
 .stg.lgt{width:max-content;min-width:100%}
-.stg .gc.gw{background:#dcf3df;color:#14213a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stg .gc.gw{background:#1d4a2a;color:#eef1f7}}
+.stg .gc.gw{background:#e4ecfd;color:#14213a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stg .gc.gw{background:#1d2a44;color:#eef1f7}}
 .stg.lgt .gc.h{min-height:3.4em;font-size:.78rem;font-weight:800}.stg.lgt .gc.l2{font-size:.8rem!important}
-.gc.rk{background:#0abab5;color:#ffe14d}.gc.rk.h{color:#ffe14d}
-.mtc{margin:-8px 0 10px;padding:2px 4px;background:var(--gbg);border:2px solid var(--gb);border-top:0;border-radius:0 0 10px 10px}
+.gc.rk{background:var(--ink);color:var(--surf)}.gc.rk.h{color:var(--surf)}
+.mtc{margin:-8px 0 10px;padding:2px 4px;background:var(--gbg);border:1px solid var(--gb);border-top:0;border-radius:0 0 10px 10px}
 details.gr:has(+.mtc):not([open])>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0}
 .mtc .stw{margin:0}details[open]+.mtc{display:none}
 .stg{display:grid;border-top:2px solid var(--ink);border-left:2px solid var(--ink);background:var(--surf);min-width:0}
@@ -70,11 +78,11 @@ details.gr:has(+.mtc):not([open])>summary{border-bottom-left-radius:0;border-bot
 .gc.t{position:relative}.hzm{position:absolute;right:2px;bottom:0;font-size:.55rem;line-height:1;display:flex;gap:1px}.hzm .x{text-decoration:line-through;text-decoration-style:double;text-decoration-thickness:1px}
 .gc.l2{font-weight:800;font-size:.9rem;min-height:2.2em}
 .rg2{display:grid;grid-template-columns:2.7em minmax(0,1fr);gap:4px;align-items:center;margin-top:6px}.rg2 span{font-size:.75rem;font-weight:700}
-.tf{margin:10px 0}.tf>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:48px;background:#d6f5f2;border:3px solid #0abab5;border-radius:12px;padding:0 12px;font-weight:700;color:#14213a}
+.tf{margin:10px 0}.tf>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:48px;background:var(--gbg);border:1px solid var(--gb);border-radius:12px;padding:0 12px;font-weight:700;color:var(--ink)}
 .tf>summary::-webkit-details-marker{display:none}.tf>summary::after{content:'▾';margin-left:auto}.tf[open]>summary::after{content:'▴'}
-.tf[open]{background:#eafaf8;border:3px solid #0abab5;border-radius:12px;padding:0 6px 8px}.tf[open]>summary{margin:0 -6px;border-radius:9px 9px 0 0;border-width:0 0 3px}
-.tf .cp{color:#14213a;background:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tf>summary{background:#0f3b3a;border-color:#3fd0c9;color:#eef1f7}:root:not([data-theme="light"]) .tf[open]{background:#0b2928;border-color:#3fd0c9}:root:not([data-theme="light"]) .tf .cp{background:transparent;color:#eef1f7}}
+.tf[open]{background:var(--surf);border:1px solid var(--gb);border-radius:12px;padding:0 6px 8px}.tf[open]>summary{margin:0 -6px;border-radius:11px 11px 0 0;border-width:0 0 1px}
+.tf .cp{color:var(--ink);background:var(--surf)}
+@media (prefers-color-scheme:dark){}
 .lc{display:flex;flex-direction:column;align-items:center;line-height:1.1;position:relative;font-size:.8rem}.lc i{display:block;width:60%;border-top:1.5px solid currentColor;margin:1px 0}.lsh{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);pointer-events:none}
 .gc.h{font-weight:800;min-height:1.8em;font-size:.62rem}.gc.t{min-height:2.6em}.gc.l{font-weight:800;font-size:.85rem;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.05em}
 .ov{display:inline-flex;gap:3px;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:1px 6px}
@@ -101,7 +109,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const ROSTER_KEY='onoporoRoster',TODAY_KEY='kendoToday';
 const LG=[['指導者',['指導者']],['準指導者',['準指導者']],['アシスタント',['アシスタント']],['準アシスタント',['準アシスタント']],['学生',['大学生','高校生']]];
 const GRORD=['中3','中2','中1','小6','小5','小4','小3','小2','小1','年長','年中','年少'];
-let TAB='r',OPEN={},TODAY={},DEMO=false,LR={},IND=[],DM={'5':[],'3':[]},DF={'5':[],'3':[]},LGS={'5':[],'3':[]},DMODE='T',ILG=[],IMODE='T',FMT='5',TEAMS=[],ESEL={},EX=[],TED='',ENAME='',EMSG='',ARM='';
+let PS={},TAB='r',OPEN={},TODAY={},DEMO=false,LR={},IND=[],DM={'5':[],'3':[]},DF={'5':[],'3':[]},LGS={'5':[],'3':[]},DMODE='T',ILG=[],IMODE='T',FMT='5',TEAMS=[],ESEL={},EX=[],TED='',ENAME='',EMSG='',ARM='';
 try{LR=JSON.parse(localStorage.getItem('kendoLeaderRole')||'{}')}catch(e){}
 const saveLR=()=>{if(DEMO)return;try{localStorage.setItem('kendoLeaderRole',JSON.stringify(LR))}catch(e){}};
 try{IND=JSON.parse(localStorage.getItem('kendoIndToday')||'[]')}catch(e){}
@@ -209,12 +217,13 @@ function verD(m){if(m.kn)return verK(m);const n=POSN[FMT].length;let wr=0,ww=0,p
 const vText=(m,v)=>!v.done?'':v.win?((v.win===m.col?tmN(m):opN(m))+' の勝ち（'+v.why+'）'):'引き分け';
 function curI(m){const n=POSN[FMT].length;for(let i=0;i<n;i++)if(!m.bouts[i]||!m.bouts[i].done)return i;return m.bouts[n]&&!m.bouts[n].done?n:(m.bouts[n]?n:0)}
 function wend(m,i){const mm=Object.assign({},m,{bouts:m.bouts.slice()});mm.bouts[i]=Object.assign({ev:[]},mm.bouts[i],{done:true});return verD(mm).done}
+function prevOf(m){const c=DM[FMT].filter(x=>x!==m&&x.my===m.my&&(x.fid===m.fid||(x.lg&&m.lg))&&x.mine&&x.mine.some(o=>o&&o.n));const b=c.filter(x=>x.no<m.no||(x.no===m.no&&DM[FMT].indexOf(x)<DM[FMT].indexOf(m)));const pool=b.length?b:c.filter(x=>DM[FMT].indexOf(x)<DM[FMT].indexOf(m));return pool.sort((x,y)=>(x.no-y.no)||(DM[FMT].indexOf(x)-DM[FMT].indexOf(y))).pop()||null}
 function boutD(m,i){const b=m.bouts[i],o=calcI(b||{ev:[]}).o,r=o.r.length,w=o.w.length,on=m.st===1,dis=on?'':' disabled',n=POSN[FMT].length,h=calcI(b||{ev:[]}).h;
   const nameBox=s=>{if(i<n||m.kn)return `<div class="sub" style="font-weight:700;font-size:1.15rem;color:var(--ink)">${esc(pn(m,i,s))}</div>`;
     const mine=m.col===s,team=TEAMS.find(t=>t.id===m.my);
     if(mine&&team)return `<select class="t" data-a="dmn" data-i="${i}" data-id="${m.id}" aria-label="代表" style="margin-top:0"><option value="" disabled hidden${(m.mine[i]||{}).n?'':' selected'}>代表を選ぶ</option>${team.m.map(x=>`<option${(m.mine[i]||{}).n===x.name?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`;
     return `<input class="t" data-fd="${mine?'mine':'oppn'}" data-i="${i}" data-id="${m.id}" placeholder="代表選手" aria-label="代表選手" value="${esc(mine?((m.mine[i]||{}).n||''):(m.oppn[i]||''))}" style="margin-top:0">`};
-  const side=s=>{const a=o[s],max=Math.max(2,a.length);return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${nameBox(s)}<div class="pts">${Array.from({length:max},(_,k)=>`<div class="ip${a[k]?' on':''}">${a[k]||''}</div>`).join('')}</div><div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="dw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div><div class="hr"><span class="sub">反則 ${h[s]}回</span><button class="hz" data-a="dh" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div></div>`};
+  const side=s=>{const a=o[s];return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${nameBox(s)}<div class="big">${a.length}</div><div class="mk">${a.join(' ')||'&nbsp;'}</div><div class="wz">${['メ','コ','ド'].map(t=>`<button data-a="dw" data-id="${m.id}" data-s="${s}" data-t="${t}"${dis}>${t}</button>`).join('')}</div><div class="hr"><span class="sub">反則 ${h[s]}回</span><button class="hz" data-a="dh" data-id="${m.id}" data-s="${s}"${dis}>反則</button></div></div>`};
   let x=`<div class="sg">${side('r')}${side('w')}</div>`;
   if(!m.kn&&i>=n&&r===w){const b2=b||{};x+=`<div class="sd"><b>勝敗の決め方</b><select class="t" data-a="dtb" data-id="${m.id}" aria-label="決め方"><option value="" disabled hidden${b2.tb?'':' selected'}>決め方を選ぶ</option>${['一本勝負','延長戦','じゃんけん','引き分け'].map(t=>`<option${b2.tb===t?' selected':''}>${t}</option>`).join('')}</select>`;
     if(b2.tb==='一本勝負'||b2.tb==='延長戦')x+=`<div class="sg" style="margin-top:8px">${['r','w'].map(s=>`<div><span class="sub">${s==='r'?'赤':'白'}</span><div class="wz f4">${['メ','コ','ド','判'].map(t=>`<button data-a="dex" data-id="${m.id}" data-s="${s}" data-t="${t}"${b2.ex&&b2.ex.s===s&&b2.ex.t===t?' class="on"':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>`;
@@ -231,18 +240,21 @@ function matchD(m){
   const popen=OPEN['P'+m.id]!==false;
   const frame=s=>{const mine=s===m.col;
     const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:(m.oy?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(opN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`);
+    const RS=mine?(team?team.m:null):((TEAMS.find(x=>x.id===m.oy)||{}).m||null),get=di=>mine?((m.mine[di]||{}).n||''):(m.oppn[di]||''),LP=[...Array(n).keys(),n+1],cnt=nm=>LP.filter(d=>get(d)===nm).length;
+    let pc=PS[m.id+s];if(pc===undefined||!LP.includes(pc)){pc=LP.find(d=>!get(d));if(pc===undefined)pc=0}
     const rows=popen?names.map((p0,i)=>{const p=i===n?'補欠':p0,di=i===n?n+1:i;
-      const ctl=mine?(team?`<select class="t" data-a="dmn" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${team.m.map(x=>{const at=di<n?m.mine.findIndex((q,j)=>j<n&&j!==di&&q&&q.n===x.name):-1;return `<option value="${esc(x.name)}"${(m.mine[di]||{}).n===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`):(m.oy&&(TEAMS.find(x=>x.id===m.oy)||{}).m?`<select class="t" data-a="dmo" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${TEAMS.find(x=>x.id===m.oy).m.map(x=>{const at=di<n?m.oppn.findIndex((q,j)=>j<n&&j!==di&&q===x.name):-1;return `<option value="${esc(x.name)}"${m.oppn[di]===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`);
+      const ctl=RS?`<button class="pos${di===pc?' on':''}" data-a="dpos" data-id="${m.id}" data-s="${s}" data-i="${di}"><span class="nm${get(di)?'':' e'}">${get(di)?esc(get(di)):'未選択'}</span>${get(di)&&cnt(get(di))>1?`<span class="dup">${cnt(get(di))}か所</span>`:''}</button>`:(mine?`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`:`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`);
       return `<div class="rg2"><span>${p}</span>${ctl}</div>`}).join(''):'';
-    const sib=DM[FMT].filter(x=>x.fid===m.fid),prev=sib[sib.indexOf(m)-1],same=mine&&popen&&prev?`<button class="sm" data-a="dsame" data-id="${m.id}" style="margin:6px 0 0;width:100%">${prev.no}回戦と同じ順</button>`:'';
-    return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}</div>`};
+    const prev=prevOf(m),same=mine&&popen&&prev?`<button class="sm" data-a="dsame" data-id="${m.id}" style="margin:6px 0 0;width:100%">${prev.no}回戦と同じ順</button>`:'';
+    const pick=popen&&RS?`<div class="mch">${RS.map(x=>`<button data-a="dpick" data-id="${m.id}" data-s="${s}" data-n="${esc(x.name)}">${esc(x.name)}${cnt(x.name)?`<small>${cnt(x.name)}か所</small>`:''}</button>`).join('')}<button data-a="dclr" data-id="${m.id}" data-s="${s}">休み</button></div>`:'';
+    return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}${pick}</div>`};
   h+=`<div class="tr"><span class="sub">自分の色</span><select data-a="dcol" data-id="${m.id}" aria-label="自分の色"><option value="r"${m.col==='r'?' selected':''}>赤</option><option value="w"${m.col==='w'?' selected':''}>白</option></select><button class="sm" data-a="dptog" data-id="${m.id}" style="margin-left:auto">選手 ${popen?'▴ 閉じる':'▾ 開く'}</button></div>`;
   if(m.kn)h+=`<div class="tr"><span class="sub">引き分け</span><select data-a="dkd" data-id="${m.id}" aria-label="引き分けのとき"><option value="both"${m.kdraw==='stay'?'':' selected'}>両方が下がる</option><option value="stay"${m.kdraw==='stay'?' selected':''}>勝ち残り側が下がる</option></select></div>`;
   h+=`<div class="sg">${frame('r')}${frame('w')}</div>`;
   h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="dst" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button data-a="dst" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
   const KS=m.kn?knRun(m):null;if(m.kn){const mx=KS.over?KS.k-1:KS.k;if(m.cur>mx)m.cur=mx}
   const chips=m.kn?Array.from({length:Math.max(1,KS.over?KS.k:KS.k+1)},(_,i)=>'第'+(i+1)+'戦'):names.slice(0,v.tie||m.bouts[n]?n+1:n);
-  h+=`<div class="chips" style="flex-wrap:wrap">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" style="min-height:36px;padding:0 8px;font-size:.85rem;${i===m.cur?'border:2px solid var(--ink);font-weight:700':''}">${p}${d?' '+d.r+'-'+d.w:''}</button>`}).join('')}</div>`;
+  h+=`<div class="chips pgs">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" class="${i===m.cur?'cur':''}">${p}${d?' '+d.r+'-'+d.w:''}</button>`}).join('')}</div>`;
   h+=`<div class="cur" style="text-align:center;font-weight:700;margin:4px 0">${m.kn?'第'+(m.cur+1)+'戦　'+esc(pn(m,m.cur,'r'))+' 対 '+esc(pn(m,m.cur,'w')):names[Math.min(m.cur,n)]+'戦'}</div>`+boutD(m,m.kn?m.cur:Math.min(m.cur,n));
   h+=`<div class="sub" style="text-align:center;margin:6px 0">${esc(v.done?vText(m,v):(v.tie?'勝者数・本数が同じです。代表戦を行います':''))}</div>`;
   h+=tableD(m);
@@ -670,7 +682,6 @@ $('main').addEventListener('change',e=>{
     else if(A==='dtm')md[t.dataset.f]=+t.value;
     else if(A==='dmo'){const i=+t.dataset.i,n=POSN[FMT].length,prev=md.oppn[i];if(t.value&&i<n){const j=md.oppn.findIndex((q,k)=>k<n&&k!==i&&q===t.value);if(j>=0)md.oppn[j]=prev||''}md.oppn[i]=t.value}
     else if(A==='dmn'){const i=+t.dataset.i,n=POSN[FMT].length,prev=md.mine[i];
-      if(t.value&&i<n){const j=md.mine.findIndex((q,k)=>k<n&&k!==i&&q&&q.n===t.value);if(j>=0)md.mine[j]=prev&&prev.n?{n:prev.n}:{n:''}}
       md.mine[i]={n:t.value}}
     else if(A==='dtb'||A==='djk'){const n=POSN[FMT].length;const b=md.bouts[md.cur]||(md.bouts[md.cur]={ev:[],done:false,tb:'',ex:null,jk:''});if(A==='dtb'){b.tb=t.value;b.ex=null;b.jk=''}else b.jk=t.value}
     saveD();render();return}
@@ -714,7 +725,10 @@ $('main').addEventListener('click',e=>{
     if(A==='dh'){if(mD.st===1){bt().ev.push({k:'h',s:b.dataset.s});saveD()}render();return}
     if(A==='dundo'){bt().ev.pop();saveD();render();return}
     if(A==='dex'){bt().ex={s:b.dataset.s,t:b.dataset.t};saveD();render();return}
-    if(A==='dsame'){const sib=DM[FMT].filter(x=>x.fid===mD.fid),pi=sib.indexOf(mD)-1;if(pi>=0){mD.mine=sib[pi].mine.map(o=>o?{n:o.n}:o);saveD()}render();return}
+    if(A==='dsame'){const pv=prevOf(mD);if(pv){mD.mine=[];pv.mine.forEach((o,i)=>{mD.mine[i]=o?{n:o.n}:{n:''}});saveD()}render();return}
+    if(A==='dpos'){PS[mD.id+b.dataset.s]=+b.dataset.i;render();return}
+    if(A==='dpick'||A==='dclr'){const s2=b.dataset.s,mi=s2===mD.col,n=POSN[FMT].length,LP=[...Array(n).keys(),n+1],g=d=>mi?((mD.mine[d]||{}).n||''):(mD.oppn[d]||'');let di=PS[mD.id+s2];if(di===undefined||!LP.includes(di)){di=LP.find(d=>!g(d));if(di===undefined)di=0}
+      const nm=A==='dpick'?b.dataset.n:'';if(mi)mD.mine[di]={n:nm};else mD.oppn[di]=nm;PS[mD.id+s2]=LP[Math.min(LP.indexOf(di)+1,LP.length-1)];saveD();render();return}
     if(A==='dptog'){OPEN['P'+mD.id]=!(OPEN['P'+mD.id]!==false);render();return}
     if(A==='dsel'){mD.cur=+b.dataset.i;render();return}
     if(A==='drec'&&mD.kn){bt().done=true;const S=knRun(mD);mD.cur=S.over?S.k-1:S.k;if(S.over){mD.st=2;OPEN['D'+mD.id]=false}saveD();render();return}
