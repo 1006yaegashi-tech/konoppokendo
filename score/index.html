@@ -174,7 +174,7 @@ function viewRoster(R){
 }
 const POSN={'5':['先鋒','次鋒','中堅','副将','大将'],'3':['先鋒','中堅','大将']};
 const tmN=m=>{const t=TEAMS.find(x=>x.id===m.my);return t?t.name:'自チーム'};
-const opN=m=>m.opp||'相手チーム';
+const opN=m=>m.oy?((TEAMS.find(x=>x.id===m.oy)||{}).name||m.opp||'相手チーム'):(m.opp||'相手チーム');
 const pn0=(m,i,s)=>{const n=POSN[FMT].length;let j=i;if(m.kn){const mp=knRun(m).map[i]||{ri:0,wi:0},sl=s==='r'?mp.ri:mp.wi;j=sl<n?sl:n+1}return m.col===s?(m.mine[j]||{}).n:m.oppn[j]};
 const pn=(m,i,s)=>pn0(m,i,s)||(m.col===s?'自':'相手');
 function knRun(m){
@@ -229,9 +229,9 @@ function matchD(m){
   h+=`<div class="tr"><span class="sub">回戦</span><select data-a="dno" data-id="${m.id}" aria-label="回戦">${[1,2,3,4,5,6,7,8].map(i=>`<option value="${i}"${i===m.no?' selected':''}>${i}回戦</option>`).join('')}</select><span class="sub">予定</span><select data-a="dtm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="dtm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<select data-a="dtm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
   const popen=OPEN['P'+m.id]!==false;
   const frame=s=>{const mine=s===m.col;
-    const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`;
+    const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:(m.oy?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(opN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`);
     const rows=popen?names.map((p0,i)=>{const p=i===n?'補欠':p0,di=i===n?n+1:i;
-      const ctl=mine?(team?`<select class="t" data-a="dmn" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${team.m.map(x=>{const at=di<n?m.mine.findIndex((q,j)=>j<n&&j!==di&&q&&q.n===x.name):-1;return `<option value="${esc(x.name)}"${(m.mine[di]||{}).n===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`):`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`;
+      const ctl=mine?(team?`<select class="t" data-a="dmn" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${team.m.map(x=>{const at=di<n?m.mine.findIndex((q,j)=>j<n&&j!==di&&q&&q.n===x.name):-1;return `<option value="${esc(x.name)}"${(m.mine[di]||{}).n===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="mine" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc((m.mine[di]||{}).n||'')}" style="margin:0">`):(m.oy&&(TEAMS.find(x=>x.id===m.oy)||{}).m?`<select class="t" data-a="dmo" data-i="${di}" data-id="${m.id}" aria-label="${p}の選手" style="margin:0"><option value=""></option>${TEAMS.find(x=>x.id===m.oy).m.map(x=>{const at=di<n?m.oppn.findIndex((q,j)=>j<n&&j!==di&&q===x.name):-1;return `<option value="${esc(x.name)}"${m.oppn[di]===x.name?' selected':''}>${esc(x.name)}${at>=0?'（'+POSN[FMT][at]+'）':''}</option>`}).join('')}</select>`:`<input class="t" data-fd="oppn" data-i="${di}" data-id="${m.id}" placeholder="選手" aria-label="${p}の選手" value="${esc(m.oppn[di]||'')}" style="margin:0">`);
       return `<div class="rg2"><span>${p}</span>${ctl}</div>`}).join(''):'';
     const sib=DM[FMT].filter(x=>x.fid===m.fid),prev=sib[sib.indexOf(m)-1],same=mine&&popen&&prev?`<button class="sm" data-a="dsame" data-id="${m.id}" style="margin:6px 0 0;width:100%">${prev.no}回戦と同じ順</button>`:'';
     return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}</div>`};
@@ -286,7 +286,7 @@ function frameD(f){
   `<button class="pri" data-a="dadd" data-fid="${f.id}" style="width:100%;margin-top:6px">試合追加</button><button data-a="tfdel" data-fid="${f.id}" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===k?'本当に削除':'このチームを削除'}</button></details>`}
 function dropTeam(ids){
   ['5','3'].forEach(k=>{
-    const gone=new Set(DM[k].filter(m=>ids.includes(m.my)||DF[k].some(f=>f.id===m.fid&&ids.includes(f.my))).map(m=>m.id));
+    const gone=new Set(DM[k].filter(m=>ids.includes(m.my)||ids.includes(m.oy)||DF[k].some(f=>f.id===m.fid&&ids.includes(f.my))).map(m=>m.id));
     DM[k]=DM[k].filter(m=>!gone.has(m.id));DF[k]=DF[k].filter(f=>!ids.includes(f.my));
     LGS[k].forEach(l=>{l.teams.forEach(t=>{if(ids.includes(t.my))t.my=''});Object.keys(l.games).forEach(key=>{const g=l.games[key];if(g.mid&&gone.has(g.mid))delete l.games[key]})})});
   saveD()}
@@ -353,7 +353,7 @@ function lgFrame(lg){
   const k='LG'+lg.id,n=lg.teams.length;
   let h=`<details class="tf" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${esc(lg.name||'リーグ')}</span><span class="cp">${n}チーム</span></summary>
 <input class="t" data-fl="name" data-lid="${lg.id}" placeholder="リーグ名（例：Aブロック）" aria-label="リーグ名" value="${esc(lg.name)}" style="margin:0 0 8px">`;
-  h+=lg.teams.map((t,i)=>`<div class="tr" style="flex-wrap:nowrap">${t.my!==undefined&&i===0?`<select class="t" data-a="lmy" data-lid="${lg.id}" aria-label="自分のチーム" style="margin:0;flex:1"><option value="" disabled hidden${t.my?'':' selected'}>自分のチーム</option>${TEAMS.map(x=>`<option value="${x.id}"${x.id===t.my?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:`<input class="t" data-fl="tn" data-lid="${lg.id}" data-tid="${t.id}" placeholder="チーム名" aria-label="チーム名" value="${esc(t.n)}" style="margin:0;flex:1">`}<select data-a="lrk" data-lid="${lg.id}" data-tid="${t.id}" aria-label="順位指定" style="width:5.2em"><option value="">順位自動</option>${lg.teams.map((_,j)=>`<option value="${j+1}"${+t.rk===j+1?' selected':''}>${j+1}位</option>`).join('')}</select>${i>0?`<button class="sm" data-a="ltdel" data-lid="${lg.id}" data-tid="${t.id}" style="color:var(--red);border:2px solid var(--red);background:transparent">×</button>`:''}</div>`).join('');
+  h+=lg.teams.map((t,i)=>{const used=lg.teams.filter(z=>z!==t&&z.my).map(z=>z.my);return `<div class="tr" style="flex-wrap:wrap"><select class="t" data-a="ltm" data-lid="${lg.id}" data-tid="${t.id}" aria-label="チーム" style="margin:0;flex:1 1 9em"><option value=""${t.my?'':' selected'}>${i===0&&!t.my&&!TEAMS.length?'他のチーム（名前を入力）':'他のチーム（名前を入力）'}</option>${TEAMS.filter(x=>!used.includes(x.id)).map(x=>`<option value="${x.id}"${x.id===t.my?' selected':''}>${esc(x.name)}（自分）</option>`).join('')}</select>${t.my?'':`<input class="t" data-fl="tn" data-lid="${lg.id}" data-tid="${t.id}" placeholder="チーム名" aria-label="チーム名" value="${esc(t.n)}" style="margin:0;flex:1 1 7em">`}<select data-a="lrk" data-lid="${lg.id}" data-tid="${t.id}" aria-label="順位指定" style="width:5.2em"><option value="">順位自動</option>${lg.teams.map((_,j)=>`<option value="${j+1}"${+t.rk===j+1?' selected':''}>${j+1}位</option>`).join('')}</select>${i>1?`<button class="sm" data-a="ltdel" data-lid="${lg.id}" data-tid="${t.id}" style="color:var(--red);border:2px solid var(--red);background:transparent">×</button>`:''}</div>`}).join('');
   h+=`<button class="sm" data-a="ltadd" data-lid="${lg.id}"${n>=8?' disabled':''} style="margin:4px 0 8px">＋ チームを追加</button>`;
   if(n>=2){h+=tableL(lg);let no=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)h+=gameL(lg,lg.teams[i],lg.teams[j],++no)}
   h+=`<button data-a="ldel" data-lid="${lg.id}" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===k?'本当に削除':'このリーグを削除'}</button></details>`;
@@ -553,18 +553,25 @@ function teamMatchRec(m,k){
     }
     return rec
   }finally{FMT=old}}
-function leagueRec(lg,k){
+function mirrorM(m,lg,k){
+  const vm=Object.assign({},m,{my:m.oy,oy:'',col:m.col==='r'?'w':'r',opp:(TEAMS.find(x=>x.id===m.my)||{}).name||'自チーム',mine:(m.oppn||[]).map(x=>({n:x||''})),oppn:(m.mine||[]).map(x=>x&&x.n||'')});
+  return teamMatchRec(vm,k)}
+function leagueRecs(lg,k){
   const old=FMT;FMT=k;
   try{
-    const mt=lg.teams.find(t=>t.my);if(!mt)return null;
-    const rec={id:lg.id,name:lg.name||'リーグ',team:tnL(lg,mt),teams:lg.teams.map(t=>tnL(lg,t)),games:[],rk:{}};
-    Object.keys(lg.games).forEach(key=>{
-      const g=lg.games[key],[ia,ib]=key.split('|'),ta=lg.teams.find(t=>t.id===ia),tb=lg.teams.find(t=>t.id===ib);if(!ta||!tb)return;
-      if(g.mid){const m=DM[k].find(x=>x.id===g.mid);if(!m||m.st!==2)return;
-        const me=ta.my?ta:tb,op=ta.my?tb:ta;rec.games.push({a:tnL(lg,me),b:tnL(lg,op),m:teamMatchRec(m,k)})}
-      else if(g.done)rec.games.push({a:tnL(lg,ta),b:tnL(lg,tb),aw:+g.wa||0,ap:+g.pa||0,bw:+g.wb||0,bp:+g.pb||0})});
-    lg.teams.forEach(t=>{if(t.rk)rec.rk[tnL(lg,t)]=+t.rk});
-    return rec
+    const out=[];
+    lg.teams.filter(t=>t.my).forEach(T=>{
+      const rec={id:lg.id+(out.length?'-'+out.length:''),name:lg.name||'リーグ',team:tnL(lg,T),teams:lg.teams.map(t=>tnL(lg,t)),games:[],rk:{}};
+      Object.keys(lg.games).forEach(key=>{
+        const g=lg.games[key],[ia,ib]=key.split('|'),ta=lg.teams.find(t=>t.id===ia),tb=lg.teams.find(t=>t.id===ib);if(!ta||!tb)return;
+        if(g.mid&&(ta===T||tb===T)){const m=DM[k].find(x=>x.id===g.mid);if(!m||m.st!==2)return;
+          const flip=m.my!==T.my,op=ta===T?tb:ta;
+          rec.games.push({a:tnL(lg,T),b:tnL(lg,op),m:flip?mirrorM(m,lg,k):teamMatchRec(m,k)});return}
+        const r=resG(lg,ta,tb);if(!r)return;
+        rec.games.push({a:tnL(lg,ta),b:tnL(lg,tb),aw:r.a.w,ap:r.a.p,bw:r.b.w,bp:r.b.p})});
+      lg.teams.forEach(t=>{if(t.rk)rec.rk[tnL(lg,t)]=+t.rk});
+      out.push(rec)});
+    return out
   }finally{FMT=old}}
 const isClub=x=>x&&x.pid&&x.pid!=='__o';
 function indPersons(){
@@ -589,7 +596,7 @@ function buildRec(){
   const date=todayStr(),T={},get=name=>{name=(name||'').trim()||'（大会名なし）';return T[name]||(T[name]={id:date+'_'+name,name,date,matches:[],leagues:[],ind:[]})};
   ['5','3'].forEach(k=>{
     DM[k].forEach(m=>{if(m.st!==2||m.lg)return;get(EVN.d).matches.push(teamMatchRec(m,k))});
-    LGS[k].forEach(lg=>{const r=leagueRec(lg,k);if(r&&r.games.length)get(EVN.d).leagues.push(r)})});
+    LGS[k].forEach(lg=>{leagueRecs(lg,k).forEach(r=>{if(r.games.length)get(EVN.d).leagues.push(r)})})});
   const ip=indPersons();if(ip.length)get(EVN.k).ind=ip;
   return Object.values(T).filter(t=>t.matches.length||t.leagues.length||t.ind.length)}
 function saveRec(){
@@ -634,7 +641,7 @@ $('main').addEventListener('change',e=>{
   if(t.dataset.fl){render();return}
   const lg1=lgOf(t.dataset.lid);
   if(lg1){
-    if(A==='lmy'){lg1.teams[0].my=t.value;saveD();render()}
+    if(A==='ltm'){const x=lg1.teams.find(z=>z.id===t.dataset.tid);if(x){if(x.my!==t.value&&x.my!==undefined){const hit=Object.keys(lg1.games).filter(k=>k.split('|').includes(x.id)&&lg1.games[k].mid);if(hit.some(k=>{const m=DM[FMT].find(z=>z.id===lg1.games[k].mid);return m&&m.st>0})){render();return}hit.forEach(k=>{const id=lg1.games[k].mid;DM[FMT]=DM[FMT].filter(m=>m.id!==id);delete lg1.games[k]})}x.my=t.value;saveD();render()}}
     else if(A==='lrk'){const x=lg1.teams.find(z=>z.id===t.dataset.tid);if(x){x.rk=t.value;saveD();render()}}
     else if(A==='lgtm'){const g=lg1.games[t.dataset.key];if(g){g[t.dataset.f]=+t.value;saveD();render()}}
     return}
@@ -643,6 +650,7 @@ $('main').addEventListener('change',e=>{
   if(md){
     if(A==='dkd')md.kdraw=t.value;else if(A==='dmy')md.my=t.value;else if(A==='dcol')md.col=t.value;else if(A==='dno')md.no=+t.value;
     else if(A==='dtm')md[t.dataset.f]=+t.value;
+    else if(A==='dmo'){const i=+t.dataset.i,n=POSN[FMT].length,prev=md.oppn[i];if(t.value&&i<n){const j=md.oppn.findIndex((q,k)=>k<n&&k!==i&&q===t.value);if(j>=0)md.oppn[j]=prev||''}md.oppn[i]=t.value}
     else if(A==='dmn'){const i=+t.dataset.i,n=POSN[FMT].length,prev=md.mine[i];
       if(t.value&&i<n){const j=md.mine.findIndex((q,k)=>k<n&&k!==i&&q&&q.n===t.value);if(j>=0)md.mine[j]=prev&&prev.n?{n:prev.n}:{n:''}}
       md.mine[i]={n:t.value}}
@@ -674,7 +682,7 @@ $('main').addEventListener('click',e=>{
     if(A==='ltadd'){if(lg0.teams.length<8){lg0.teams.push({id:'t'+nid(),n:''});saveD();render()}return}
     if(A==='ltdel'){const t=lg0.teams.find(x=>x.id===D.tid);if(!t)return;Object.keys(lg0.games).forEach(k=>{if(k.split('|').includes(t.id)){const g=lg0.games[k];if(g.mid)DM[FMT]=DM[FMT].filter(x=>x.id!==g.mid);delete lg0.games[k]}});lg0.teams=lg0.teams.filter(x=>x!==t);saveD();render();return}
     if(A==='lgdone'){const g=lg0.games[D.key];if(g){g.done=!g.done;saveD();render()}return}
-    if(A==='lgm'){const g=lg0.games[D.key],[a,c]=D.key.split('|').map(id=>lg0.teams.find(x=>x.id===id)),me=a.my?a:c,op=a.my?c:a;if(!g||!me||!me.my)return;const id=nid();DM[FMT].push({id,fid:'L'+lg0.id,lg:true,no:+D.no,h:g.h,m:g.m,dur:3,my:me.my,col:'r',opp:tnL(lg0,op),mine:[],oppn:[],bouts:[],st:0,cur:0});g.mid=id;OPEN['D'+id]=true;OPEN['P'+id]=true;saveD();render();return}
+    if(A==='lgm'){const g=lg0.games[D.key],[a,c]=D.key.split('|').map(id=>lg0.teams.find(x=>x.id===id)),me=a.my?a:c,op=a.my?c:a;if(!g||!me||!me.my)return;const id=nid();DM[FMT].push({id,fid:'L'+lg0.id,lg:true,no:+D.no,h:g.h,m:g.m,dur:3,my:me.my,oy:op.my||'',col:'r',opp:tnL(lg0,op),mine:[],oppn:[],bouts:[],st:0,cur:0});g.mid=id;OPEN['D'+id]=true;OPEN['P'+id]=true;saveD();render();return}
     if(A==='ldel'){const k='LG'+lg0.id;if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}DM[FMT]=DM[FMT].filter(x=>x.fid!=='L'+lg0.id);LGS[FMT]=LGS[FMT].filter(x=>x!==lg0);ARM='';saveD();render();return}
   }
   const mD=DM[FMT].find(x=>x.id===b.dataset.id);
