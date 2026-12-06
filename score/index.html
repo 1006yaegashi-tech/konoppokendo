@@ -403,6 +403,7 @@ function viewD(R){
   return top+`<button class="pri" data-a="tfadd" style="width:100%;margin-bottom:8px">チーム追加</button>`+nextBox()+(DF[FMT].map(frameD).join('')||'<div class="sub">「チーム追加」で、出場者タブで作ったチームの枠を作ります。</div>');
 }
 const pad=n=>String(n).padStart(2,'0');
+function resetBox(k){const key='RS'+k,nm=k==='k'?'個人戦':'団体戦';return `<div class="box" style="margin-top:18px"><button data-a="rsall" data-m="${k}" style="width:100%;color:var(--red);border:1px solid var(--red);background:transparent">${ARM===key?'本当にリセットする（元に戻せません）':nm+'の情報をリセット'}</button><div class="sub" style="margin-top:6px">${k==='k'?'個人戦の試合、リーグ、大会名を消します。':'団体戦のチーム、試合、リーグ、大会名を消します。'}${k==='k'?'団体戦':'個人戦'}、名簿、記録アプリに保存した大会は消えません。</div></div>`}
 let EVN={k:'',d:''};
 try{EVN=Object.assign(EVN,JSON.parse(localStorage.getItem('kendoEvNames')||'{}'))}catch(e){}
 const evBox=t=>`<input class="evn" data-ev="${t}" placeholder="大会名（${t==='k'?'個人戦':'団体戦'}）" aria-label="大会名" value="${esc(EVN[t])}">`;
@@ -558,8 +559,8 @@ function render(){
     if(DEMO)h='<div class="box sub" style="margin-top:0">テスト表示です（生徒12人・指導者側3人のサンプル）。名簿アプリのデータは使っていません。<br><button data-a="demo0" style="margin-top:6px">テスト表示をやめる</button></div>';
     if(TAB==='r')h+=viewRoster(R);
     else if(TAB==='e')h+=viewEntrants(R);
-    else if(TAB==='k')h+=evBox('k')+viewInd(R)+recBox();
-    else h+=evBox('d')+viewD(R)+recBox();
+    else if(TAB==='k')h+=evBox('k')+viewInd(R)+recBox()+resetBox('k');
+    else h+=evBox('d')+viewD(R)+recBox()+resetBox('d');
   }
   $('main').innerHTML=h;
 }
@@ -707,6 +708,10 @@ $('main').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const A=b.dataset.a,R0=roster();
   if(A==='saverec'){saveRec();render();return}
+  if(A==='rsall'){const k=b.dataset.m,key='RS'+k;if(ARM!==key){ARM=key;render();setTimeout(()=>{if(ARM===key){ARM='';render()}},4000);return}
+    ARM='';EVN[k]='';if(!DEMO)try{localStorage.setItem('kendoEvNames',JSON.stringify(EVN))}catch(x){}
+    if(k==='k'){IND=[];ILG=[];saveI()}else{DM={'5':[],'3':[]};DF={'5':[],'3':[]};LGS={'5':[],'3':[]};TEAMS=[];EX=[];TED='';saveD();saveTeams()}
+    Object.keys(OPEN).forEach(x=>{delete OPEN[x]});render();return}
   const il0=ilgOf(b.dataset.lid),DI=b.dataset;
   if(A==='iladd'){const l={id:'i'+nid(),name:'',rule:'wins',flow:'std',players:[{id:'p'+nid(),pid:'',n:''},{id:'p'+nid(),pid:'',n:''}],games:{}};ILG.push(l);OPEN['ILG'+l.id]=true;saveI();render();return}
   if(il0){
