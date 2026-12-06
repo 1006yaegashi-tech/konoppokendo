@@ -307,6 +307,7 @@ function nextBox(){
   const all=[];['5','3'].forEach(k=>DM[k].forEach(m=>{if(m.st!==0)return;const f=DF[k].find(x=>x.id===m.fid),t=TEAMS.find(x=>x.id===(f?f.my:m.my));all.push({k,m,tn:t?t.name:'（チーム未選択）'})}));
   all.sort((a,b)=>(a.m.h*60+a.m.m)-(b.m.h*60+b.m.m)||a.m.no-b.m.no);
   const t0=all[0]&&all[0].m.h*60+all[0].m.m,top=all.filter(x=>x.m.h*60+x.m.m===t0);
+  if(!top.length)return '';
   const row=x=>`<div style="padding:4px 0;border-top:1px solid var(--line)"><div style="font-weight:800;font-size:1.05rem;line-height:1.5">${esc(x.tn)}　${x.m.no}回戦</div><div style="font-weight:700">対 ${esc(opN(x.m))}<span class="sub" style="margin-left:6px">${x.k}人制</span></div></div>`;
   return `<div class="box" style="margin:0 0 8px;padding:8px 12px"><div class="sub" style="font-weight:700">次の試合${top.length?'<span class="cp" style="margin-left:6px;color:var(--ink)">'+pad(top[0].m.h)+':'+pad(top[0].m.m)+'</span>':''}</div>`+(top.length?top.map(row).join(''):'<div class="sub">予定されている試合はありません。</div>')+`</div>`}
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
