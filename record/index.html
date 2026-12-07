@@ -79,6 +79,8 @@ details.gr>summary{border-color:#9db8f5;box-shadow:0 0 8px 1px rgba(37,99,235,.2
 @media print{.tabs button,.box,.c2,.card,details.gr>summary,details.tf>summary{box-shadow:none!important}}
 .card{border-color:#b7c8f5;border-left-color:var(--acc);box-shadow:0 0 9px 1px rgba(37,99,235,.2)}
 details.tf>summary{box-shadow:0 0 8px 1px rgba(37,99,235,.18)}
+.mt{margin:12px 0}.mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;background:var(--gbg);border:1px solid #9db8f5;border-radius:10px;padding:0 12px;font-weight:700;box-shadow:0 0 8px 1px rgba(37,99,235,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mh{border-color:#4a5f9a}}
 </style>
 </head>
 <body>
@@ -199,7 +201,7 @@ function table(m){
 function matchHtml(m){
   const c=calc(m),k='m'+m.id;
   const sm=`<span class="cp y">${c.w}勝${c.pm}本 - ${c.l}勝${c.po}本</span>`+chipR(c.res);
-  return `<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${m.lg?'第'+m.no+'試合':m.no+'回戦'}　${esc(m.time)}　対 ${esc(m.opp)}</span>${sm}</summary><div class="sub" style="margin:6px 0 0">${esc(m.kind)}・${m.fmt}人制${c.res!=='d'||m.rep?'　決着：'+esc(c.why):''}</div>${table(m)}</details><div class="mtc">${table(m)}</div>`}
+  return `<div class="mt"><div class="mh"><span>${m.lg?'第'+m.no+'試合':m.no+'回戦'}　${esc(m.time)}　対 ${esc(m.opp)}</span>${sm}</div><div class="sub" style="margin:4px 2px">${esc(m.kind)}・${m.fmt}人制${c.res!=='d'||m.rep?'　決着：'+esc(c.why):''}</div>${table(m)}</div>`}
 function gnum(g){if(g.m){const c=calc(g.m);return{aw:c.w,ap:c.pm,bw:c.l,bp:c.po}}return{aw:g.aw,ap:g.ap,bw:g.bw,bp:g.bp}}
 function gres(l,x,y){
   let g=l.games.find(z=>z.a===x&&z.b===y),flip=false;
