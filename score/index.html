@@ -713,6 +713,7 @@ $('main').addEventListener('change',e=>{
   saveI();render();
 });
 $('main').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g)OPEN[d.dataset.g]=d.open},true);
+$('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm)return;const d=sm.parentElement;if(!d||d.tagName!=='DETAILS'||!d.dataset.g||d.open)return;$('main').querySelectorAll('details[data-g][open]').forEach(x=>{if(x!==d&&!x.contains(d)){x.open=false;OPEN[x.dataset.g]=false}})},true);
 $('main').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const A=b.dataset.a,R0=roster();
