@@ -250,6 +250,7 @@ $('app').addEventListener('compositionend',e=>{const t=e.target;if(!isNm(t))retu
   if(k){const add=t._pend||(/^[\u3041-\u3096\u30FC]+$/.test(s)?s:'');if(add)k.value+=add}t._pend=''});
 $('app').addEventListener('input',e=>{const t=e.target;if(isNm(t)&&!e.isComposing&&!t.value.trim()){const k=kanaBox(t);if(k)k.value=''}});
 $('app').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g!==undefined)GOPEN[d.dataset.g]=d.open},true);
+$('app').addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm)return;const d=sm.parentElement;if(!d||d.tagName!=='DETAILS'||d.dataset.g===undefined||d.open)return;[...d.parentElement.children].forEach(x=>{if(x!==d&&x.tagName==='DETAILS'&&x.dataset.g!==undefined&&x.open){x.open=false;GOPEN[x.dataset.g]=false}})},true);
 $('tl').onclick=()=>{TAB='l';ADD=null;PANEL=null;render()};
 $('ts').onclick=()=>{TAB='s';ADD=null;PANEL=null;render()};
 $('tc').onclick=()=>{TAB='c';ADD=null;PANEL=null;render()};
