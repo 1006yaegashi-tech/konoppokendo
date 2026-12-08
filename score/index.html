@@ -37,8 +37,8 @@ details.gr>summary::after{content:'▾';margin-left:auto}details.gr[open]>summar
 .ub{background:#14213a;color:#ffd84d;border:1px solid #ffd84d;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:700}
 .p.sel{background:var(--gbg)}.p.sel .n{color:var(--ink)}.p .sk{min-width:84px;font-weight:700}
 .p.sel .sk{background:var(--ink);color:var(--surf);border-color:var(--ink)}
-.tm{background:#fff1b8;border:2px solid #d9a400;border-radius:10px;padding:10px 12px;margin:8px 0;color:#14213a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tm{background:#5a4a0c;border-color:#f2c94c;color:#eef1f7}}
+.tm{background:#eef7d2;border:2px solid #8cc63f;border-radius:10px;padding:10px 12px;margin:8px 0;color:#14213a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tm{background:#34430f;border-color:#a3d63f;color:#eef1f7}}
 input.t{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px}
 .pri{background:var(--ink);color:var(--surf);font-weight:700;border-color:var(--ink)}
 .p .n .sub{font-weight:400;white-space:pre-wrap}
@@ -555,7 +555,7 @@ ${EX.map((x,i)=>`<div class="p sel"><span class="n">${esc(x)}</span><span class=
       e.map(p=>`<div class="p${ESEL[p.id]?' sel':''}"><span class="n">${esc(nameOf(p))}</span><span class="sub">${esc(info(p))}</span>${usedBy(p.id).map(n=>`<span class="ub">${esc(n)}</span>`).join('')}<button class="sk" data-a="sel" data-id="${esc(p.id)}">${ESEL[p.id]?'選択中 ✓':'選ぶ'}</button></div>`).join('')+`</details>`;
   });
   if(!all.length)h+='<div class="sub">出場者がいません。「名簿一覧」で出場にチェックしてください。</div>';
-  const th=`<div class="box" style="border-color:#d9a400;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>作成したチーム（${TEAMS.length}）</b><button data-a="delall" style="margin-left:auto;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='all'?'本当に全削除':'すべて削除'}</button></div>`+
+  const th=`<div class="box" style="border-color:#8cc63f;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>作成したチーム（${TEAMS.length}）</b>${TEAMS.length?`<button data-a="delall" style="margin-left:auto;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='all'?'本当に全削除':'すべて削除'}</button>`:''}</div>`+
     (TEAMS.map(t=>`<div class="tm"><b>${esc(t.name)}</b> <span class="sub">${t.m.length}人</span>${TED===t.id?teamEdit(t,R):`<div style="font-size:.9rem">${esc(t.m.map(x=>x.name).join('、'))}</div><div style="display:flex;gap:6px;margin-top:6px"><button data-a="ted" data-id="${t.id}" style="min-height:36px">変更</button><button data-a="del" data-id="${t.id}" style="min-height:36px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===t.id?'本当に削除':'削除'}</button></div>`}</div>`).join('')||'<div class="sub" style="margin-top:6px">まだチームがありません。</div>')+`</div>`;
   return th+h;
 }
