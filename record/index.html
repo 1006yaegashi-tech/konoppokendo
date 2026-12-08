@@ -346,9 +346,12 @@ function editHtml(t,cur){
   }
   return h+`</div>`}
 const KJ=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
+const nz=t=>String(t||'').replace(/[\s\u3000]/g,'');
+function rosterSet(){if(DEMO)return null;try{const d=JSON.parse(localStorage.getItem('onoporoRoster')||'null');if(!d)return null;const P=[].concat(d.leaders||[],d.students||[]),a=P.map(x=>nz((x.sei||'')+(x.mei||''))).filter(Boolean);if(!a.length)return null;const S=new Set(a);S.sei=new Set(P.map(x=>nz(x.sei)).filter(Boolean));return S}catch(e){return null}}
+const inRoster=(n,S)=>!S||S.has(nz(n))||(!/[\s\u3000]/.test(String(n).trim())&&S.sei.has(nz(n)));
 function memberTable(ms){
   const P={};ms.forEach(m=>m.bouts.concat(m.rep||[]).forEach(b=>{if(!b.me)return;const p=P[b.me]||(P[b.me]={n:b.me,g:0,w:0,l:0,d:0,f:0,a:0});p.g++;p[rb(b)]++;p.f+=b.mt.length;p.a+=b.ot.length}));
-  const L=Object.values(P).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
+  const RS=rosterSet(),L=Object.values(P).filter(p=>inRoster(p.n,RS)).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
   return `<div class="pm"><div class="hd">本日の選手成績</div><table class="pl pm2"><tr><th>選手</th><th>試合</th><th>勝</th><th>負</th><th>分</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table></div>`}
 function viewPrintInd(t,name){
   const p=(t.ind||[]).find(x=>'個:'+x.n===name);if(!p)return '';
@@ -412,7 +415,7 @@ function viewList(){
 function viewPlayers(){
   const P={};
   data().forEach(t=>allMine(t).forEach(m=>m.bouts.concat(m.rep||[]).forEach(b=>{if(!b.me)return;const p=P[b.me]||(P[b.me]={n:b.me,g:0,w:0,l:0,d:0,f:0,a:0});p.g++;p[rb(b)]++;p.f+=b.mt.length;p.a+=b.ot.length})));
-  const L=Object.values(P).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
+  const RS=rosterSet(),L=Object.values(P).filter(p=>inRoster(p.n,RS)).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
   if(!L.length)return '<div class="box sub">記録がありません。</div>';
   return `<div class="sub" style="margin:4px 0">すべての大会の通算です（団体戦）。</div><table class="pl"><tr><th>選手</th><th>試合</th><th>勝</th><th>負</th><th>分</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table>`}
 function render(){
