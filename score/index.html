@@ -256,8 +256,9 @@ function matchD(m){
   const n=POSN[FMT].length,v=verD(m),k='D'+m.id,on=m.st===1,names=POSN[FMT].concat('代表戦'),team=TEAMS.find(t=>t.id===m.my);
   if(m.cur===undefined||m.cur===null)m.cur=0;
   let h=`<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${m.lg?'第'+m.no+'試合':m.no+'回戦'}　${pad(m.h)}:${pad(m.m)}　対 ${esc(opN(m))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st>0?`<span class="cp" style="border-color:#d9a400;background:#fff1b8;color:#14213a">${esc(v.txt)}</span>`:''}${m.st===2?`<span class="cp" style="${v.win?'border-color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';':''}font-weight:700">${esc(vText(m,v)||'途中')}</span>`:''}</summary>`;
-  h+=`<div class="tr"><span class="sub">回戦</span><select data-a="dno" data-id="${m.id}" aria-label="回戦">${[1,2,3,4,5,6,7,8].map(i=>`<option value="${i}"${i===m.no?' selected':''}>${i}回戦</option>`).join('')}</select><span class="sub">予定</span><select data-a="dtm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="dtm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<select data-a="dtm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
+  h+=`<div class="tr"><select data-a="dno" data-id="${m.id}" aria-label="回戦">${[1,2,3,4,5,6,7,8].map(i=>`<option value="${i}"${i===m.no?' selected':''}>${i}回戦</option>`).join('')}</select><select data-a="dcol" data-id="${m.id}" aria-label="自分の色"><option value="r"${m.col==='r'?' selected':''}>自分：赤</option><option value="w"${m.col==='w'?' selected':''}>自分：白</option></select><select data-a="dtm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
   const popen=OPEN['P'+m.id]!==false;
+  h+=`<div class="tr"><span class="sub">開始</span><select data-a="dtm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="dtm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<button class="sm" data-a="dptog" data-id="${m.id}" style="margin-left:auto">選手 ${popen?'▴ 閉じる':'▾ 開く'}</button></div>`;
   const frame=s=>{const mine=s===m.col;
     const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:(m.oy?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(opN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`);
     const RS=mine?(team?team.m:null):((TEAMS.find(x=>x.id===m.oy)||{}).m||null),get=di=>mine?((m.mine[di]||{}).n||''):(m.oppn[di]||''),LP=[...Array(n).keys(),n+1],cnt=nm=>LP.filter(d=>get(d)===nm).length;
@@ -268,7 +269,6 @@ function matchD(m){
     const prev=prevOf(m),same=mine&&popen&&prev?`<button class="sm" data-a="dsame" data-id="${m.id}" style="margin:6px 0 0;width:100%">${prev.no}回戦と同じ順</button>`:'';
     const pick=popen&&RS?`<div class="mch">${RS.map(x=>`<button data-a="dpick" data-id="${m.id}" data-s="${s}" data-n="${esc(x.name)}">${esc(x.name)}${cnt(x.name)?`<small>${cnt(x.name)}か所</small>`:''}</button>`).join('')}<button data-a="dclr" data-id="${m.id}" data-s="${s}">休み</button></div>`:'';
     return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}${pick}</div>`};
-  h+=`<div class="tr"><span class="sub">自分の色</span><select data-a="dcol" data-id="${m.id}" aria-label="自分の色"><option value="r"${m.col==='r'?' selected':''}>赤</option><option value="w"${m.col==='w'?' selected':''}>白</option></select><button class="sm" data-a="dptog" data-id="${m.id}" style="margin-left:auto">選手 ${popen?'▴ 閉じる':'▾ 開く'}</button></div>`;
   if(m.kn)h+=`<div class="tr"><span class="sub">引き分け</span><select data-a="dkd" data-id="${m.id}" aria-label="引き分けのとき"><option value="both"${m.kdraw==='stay'?'':' selected'}>両方が下がる</option><option value="stay"${m.kdraw==='stay'?' selected':''}>勝ち残り側が下がる</option></select></div>`;
   h+=`<div class="sg">${frame('r')}${frame('w')}</div>`;
   h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="dst" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button data-a="dst" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
@@ -760,7 +760,7 @@ $('main').addEventListener('click',e=>{
     if(A==='dsel'){mD.cur=+b.dataset.i;render();return}
     if(A==='drec'&&mD.kn){bt().done=true;const S=knRun(mD);mD.cur=S.over?S.k-1:S.k;if(S.over){mD.st=2;OPEN['D'+mD.id]=false}saveD();render();return}
     if(A==='drec'){bt().done=true;const v=verD(mD);if(v.done){mD.st=2;OPEN['D'+mD.id]=false}let nx=0;while(nx<n&&mD.bouts[nx]&&mD.bouts[nx].done)nx++;if(nx>=n&&(v.tie||mD.bouts[n]))nx=n;mD.cur=Math.min(nx,n);saveD();render();return}
-    if(A==='dst'){mD.st=+b.dataset.v;if(mD.st===1)OPEN['P'+mD.id]=false;if(mD.st===2)OPEN['D'+mD.id]=false;saveD();render();return}
+    if(A==='dst'){const sel='details[data-g="D'+mD.id+'"]>summary',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mD.st=+b.dataset.v;if(mD.st===1)OPEN['P'+mD.id]=false;if(mD.st===2)OPEN['D'+mD.id]=false;saveD();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
     if(A==='ddel'){if(ARM!==mD.id){ARM=mD.id;render();setTimeout(()=>{if(ARM===mD.id){ARM='';render()}},3000);return}DM[FMT]=DM[FMT].filter(x=>x.id!==mD.id);ARM='';saveD();render();return}
   }
   const mI=IND.find(x=>x.id===b.dataset.id);
@@ -770,7 +770,7 @@ $('main').addEventListener('click',e=>{
   if(mI&&A==='itie'){mI.tie=true;saveI();render();return}
   if(mI&&A==='iundo'){mI.ev.pop();saveI();render();return}
   if(mI&&A==='iex'){mI.ex={s:b.dataset.s,t:b.dataset.t};saveI();render();return}
-  if(mI&&A==='ist'){mI.st=+b.dataset.v;if(mI.st===2)OPEN['I'+mI.id]=false;saveI();render();return}
+  if(mI&&A==='ist'){const sel='details[data-g="I'+mI.id+'"]>summary',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mI.st=+b.dataset.v;if(mI.st===2)OPEN['I'+mI.id]=false;saveI();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
   if(mI&&A==='idel'){if(ARM!==mI.id){ARM=mI.id;render();setTimeout(()=>{if(ARM===mI.id){ARM='';render()}},3000);return}IND=IND.filter(x=>x.id!==mI.id);IND.filter(x=>!x.lg).forEach((x,i)=>x.no=i+1);ARM='';saveI();render();return}
   if(A==='lr'){const id=b.dataset.id,v=b.dataset.v;LR[id]=LR[id]===v?'':v;saveLR();render();return}
   if(A==='sel'){const id=b.dataset.id;if(ESEL[id])delete ESEL[id];else ESEL[id]=1;EMSG='';render();return}
