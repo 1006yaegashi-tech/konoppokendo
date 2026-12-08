@@ -34,6 +34,7 @@ details.gr>summary::after{content:'▾';margin-left:auto}details.gr[open]>summar
 .p .n{flex:1;font-weight:700}.p.on .n{color:#2563eb}
 .p button{min-width:84px;font-weight:700}.p.on button{background:#2563eb;color:#fff;border-color:#2563eb}
 .rm{color:var(--red);border:2px solid var(--red)!important;background:transparent;min-width:64px}
+.p .n .ub{margin-left:6px;display:inline-block}
 .ub{background:#14213a;color:#ffd84d;border:1px solid #ffd84d;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:700}
 .p.sel{background:var(--gbg)}.p.sel .n{color:var(--ink)}.p .sk{min-width:84px;font-weight:700}
 .p.sel .sk{background:var(--ink);color:var(--surf);border-color:var(--ink)}
@@ -65,7 +66,7 @@ button:disabled{opacity:.4}
 .sb3 .big{color:var(--ink)}.sb3 .big.r{color:var(--red)}
 .bsd.r .wz button{border-color:var(--red)}.bsd .hr{justify-content:space-between}
 .c2 .nmx,.sb3>div>div:not(.lb2):not(.big):not(.mk){font-weight:700}
-.sh2{font-size:1rem;font-weight:700;margin:22px 0 8px;padding:6px 10px;border-left:5px solid var(--acc2);background:var(--surf);border-radius:0}
+.sh2{font-size:1rem;font-weight:700;margin:22px 0 8px;}.sh2:first-of-type{margin-top:6px}.sh2{padding:6px 10px;border-left:5px solid var(--acc2);background:var(--surf);border-radius:0}
 .pgs{display:flex!important;gap:4px;flex-wrap:nowrap!important}.pgs button{flex:1 1 0;min-width:0;min-height:48px!important;padding:2px 0!important;font-size:.8rem!important;line-height:1.25}
 .pgs button.cur{border:2px solid var(--acc2)!important;font-weight:700}
 .big{font-size:2.8rem;font-weight:500;line-height:1.1;text-align:center;min-height:3rem}.sd.r .big{color:var(--red)}
@@ -117,6 +118,10 @@ details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{pad
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details.gr[open]>summary,:root:not([data-theme="light"]) details.tf[open]>summary,:root:not([data-theme="light"]) details.gone[open]>summary,:root:not([data-theme="light"]) .lb button.on,:root:not([data-theme="light"]) .wz button.on,:root:not([data-theme="light"]) .p.on button,:root:not([data-theme="light"]) .pos.on,:root:not([data-theme="light"]) button.cur,:root:not([data-theme="light"]) .chips button.on{background:#5d6068!important;color:#d3e3ff!important;border-color:#6aa0ff!important;box-shadow:0 0 12px 3px rgba(106,160,255,.5)!important}}
 @media print{details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary,.lb button.on,.wz button.on,.p.on button,.pos.on,button.cur,.chips button.on{box-shadow:none!important}}
 body.pdfmode details[open]>summary{box-shadow:none!important}
+
+.pk button{min-width:76px}.pk.hit .n{color:#1d4ed8}
+.pk button.on{background:#eef0f4;color:#1d4ed8;border:2px solid #2563eb;box-shadow:0 0 12px 3px rgba(37,99,235,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pk button.on{background:#5d6068;color:#d3e3ff;border-color:#6aa0ff;box-shadow:0 0 12px 3px rgba(106,160,255,.5)}:root:not([data-theme="light"]) .pk.hit .n{color:#9bbcff}}
 </style>
 </head>
 <body>
@@ -196,15 +201,15 @@ function viewRoster(R){
   const stu=act(R.students),n=stu.filter(p=>TODAY[p.id]).length;
   const ord=p=>{const i=LG.findIndex(x=>x[1].includes(p.role));return i<0?9:i};
   const lds=act(R.leaders).sort((a,b)=>ord(a)-ord(b)||skey(a).localeCompare(skey(b),'ja'));
-  let h=`<div class="chips">${cps(stu,'在籍 ')}<span class="cp e">出場 ${n}人</span><button data-a="all" data-v="1" style="margin-left:auto">すべて開く</button><button data-a="all" data-v="0">すべて閉じる</button></div>`;
+  let h=`<div class="chips">${cps(stu.filter(p=>TODAY[p.id]||usedBy(p.id).length),'参加 ')}<button data-a="all" data-v="1" style="margin-left:auto">すべて開く</button><button data-a="all" data-v="0">すべて閉じる</button></div>`;
   groups(R).filter(g=>g[3]==='s').forEach(([key,name,a])=>{
     const c=a.filter(p=>TODAY[p.id]).length;
-    h+=`<details class="gr" data-g="${esc(key)}"${OPEN[key]?' open':''}><summary><span>${esc(name)}</span>${cps(a,'')}${c?`<span class="cp e">出場 ${c}</span>`:''}</summary>`+
-      a.map(p=>`<div class="p${TODAY[p.id]?' on':''}"><span class="n">${esc(nameOf(p))}${kanaOf(p)?'　<span class="sub">'+esc(kanaOf(p))+'</span>':''}${p.rank?'　　<span class="sub">'+esc(p.rank)+'</span>':''}</span><button data-a="chk" data-id="${esc(p.id)}">${TODAY[p.id]?'出場 ✓':'出場'}</button></div>`).join('')+`</details>`;
+    h+=`<details class="gr" data-g="${esc(key)}"${OPEN[key]?' open':''}><summary><span>${esc(name)}</span>${cps(a,'')}${c?`<span class="cp e">個人 ${c}</span>`:''}</summary>`+
+      a.map(p=>`<div class="p pk${TODAY[p.id]||ESEL[p.id]?' hit':''}"><span class="n">${esc(nameOf(p))}${usedBy(p.id).map(n=>`<span class="ub">${esc(n)}</span>`).join('')}</span><button class="${ESEL[p.id]?'on':''}" data-a="sel" data-id="${esc(p.id)}">${ESEL[p.id]?'団体 ✓':'団体'}</button><button class="${TODAY[p.id]?'on':''}" data-a="chk" data-id="${esc(p.id)}">${TODAY[p.id]?'個人 ✓':'個人'}</button></div>`).join('')+`</details>`;
   });
   if(!stu.length)h+='<div class="sub">在籍の生徒がいません。</div>';
   h+=`<details class="gr" data-g="LD"${OPEN.LD?' open':''}><summary><span>指導者側</span><span class="cp">${lds.length}人</span></summary>`+lds.map(p=>`<div class="p l"><span class="n">${esc(nameOf(p))}</span><div class="lb">${LROLES.map(r=>`<button data-a="lr" data-id="${esc(p.id)}" data-v="${r}"${LR[p.id]===r?' class="on"':''}>${r}</button>`).join('')}</div></div>`).join('')+(lds.length?'':'<div class="sub">指導者側の登録がありません。</div>')+`</details>`;
-  if(Object.keys(TODAY).some(k=>TODAY[k]))h+=`<div style="text-align:center;margin:18px 0 6px"><button data-a="tdreset" style="min-height:36px;font-size:.8rem;font-weight:400;color:var(--dim);border:1px solid var(--line);background:transparent">${ARM==='TD'?'本当に外す（元に戻せません）':'出場の選択をすべて外す'}</button></div>`;
+  if(Object.keys(TODAY).some(k=>TODAY[k]))h+=`<div style="text-align:center;margin:18px 0 6px"><button data-a="tdreset" style="min-height:36px;font-size:.8rem;font-weight:400;color:var(--dim);border:1px solid var(--line);background:transparent">${ARM==='TD'?'本当に外す（元に戻せません）':'個人戦の選択をすべて外す'}</button></div>`;
   return h;
 }
 const POSN={'5':['先鋒','次鋒','中堅','副将','大将'],'3':['先鋒','中堅','大将']};
@@ -540,31 +545,23 @@ function viewInd(R){
   return top+`<button class="pri" data-a="iadd" style="width:100%;margin-bottom:8px">試合追加</button>`+(IND.filter(m=>!m.lg).map(m=>matchI(m,ents)).join('')||'<div class="sub">「試合追加」で試合を作ります。</div>');
 }
 function teamEdit(t,R){
-  const have=new Set(t.m.map(x=>x.id)),cand=R?act(R.students).filter(p=>TODAY[p.id]&&!have.has(p.id)):[];
+  const have=new Set(t.m.map(x=>x.id)),cand=R?act(R.students).filter(p=>!have.has(p.id)):[];
   return `<input class="t" data-a="tnm" data-id="${t.id}" aria-label="チーム名" value="${esc(t.name)}" style="margin:6px 0">
 ${t.m.map((x,i)=>`<div class="p sel"><span class="n">${esc(x.name)}</span><button class="sk" data-a="tmdel" data-id="${t.id}" data-i="${i}">外す</button></div>`).join('')||'<div class="sub">選手がいません。</div>'}
-<select class="t" data-a="tmadd" data-id="${t.id}" aria-label="出場者から追加" style="margin:6px 0 0"><option value="">出場者から追加する</option>${cand.map(p=>`<option value="${esc(p.id)}">${esc(nameOf(p))}</option>`).join('')}</select>
+<select class="t" data-a="tmadd" data-id="${t.id}" aria-label="出場者から追加" style="margin:6px 0 0"><option value="">名簿から追加する</option>${cand.map(p=>`<option value="${esc(p.id)}">${esc(nameOf(p))}</option>`).join('')}</select>
 <div style="display:flex;gap:6px;margin-top:6px"><input class="t" id="txn" placeholder="名前を入力して追加" aria-label="名前を入力して追加" style="margin:0;flex:1"><button data-a="tmx" data-id="${t.id}" style="min-width:72px">追加</button></div>
 <button class="pri" data-a="ted" data-id="" style="width:100%;margin-top:8px">変更を終える</button>`}
 const usedBy=id=>TEAMS.filter(t=>t.m.some(x=>x.id===id)).map(t=>t.name);
 function viewEntrants(R){
-  const all=act(R.students).filter(p=>TODAY[p.id]);
+  const all=act(R.students);
   Object.keys(ESEL).forEach(id=>{if(!all.some(p=>p.id===id))delete ESEL[id]});
   const ns=Object.keys(ESEL).length;
-  let h=`<div class="box" style="margin-top:0"><div class="sub" style="margin:0 0 8px">出場者から選ぶほか、名前を入力して、チーム名をつけて編成します。同じ人を、複数のチームに入れられます。</div>
-<input class="t" id="tname" placeholder="チーム名（未入力は チーム${TEAMS.length+1} になります）" aria-label="チーム名" value="${esc(ENAME)}">
+  let h=`<div class="box" style="margin-top:0"><input class="t" id="tname" placeholder="チーム名（未入力は チーム${TEAMS.length+1} になります）" aria-label="チーム名" value="${esc(ENAME)}">
 <div class="sub" style="margin-top:10px">名簿にない人（他の剣道会の人など）は、名前を入力して追加できます。</div>
 <div style="display:flex;gap:6px;margin-top:4px"><input class="t" id="exn" placeholder="名前を入力（例：山田 太郎）" aria-label="名簿にない人の名前" style="margin:0;flex:1"><button data-a="exadd" style="min-width:72px">追加</button></div>
 ${EX.map((x,i)=>`<div class="p sel"><span class="n">${esc(x)}</span><span class="sub">手入力</span><button class="sk" data-a="exdel" data-i="${i}">外す</button></div>`).join('')}
-<div style="display:flex;gap:6px;margin-top:8px"><button class="pri" data-a="mk" style="flex:1">編成する（${ns+EX.length}人）</button><button data-a="sall">全員選ぶ</button><button data-a="snone">全員解除</button></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="pri" data-a="mk" style="flex:1">編成する（${ns+EX.length}人）</button><button data-a="snone">全員解除</button></div>
 <div class="sub" style="margin-top:6px" aria-live="polite">${esc(EMSG)}</div></div>`;
-  h+=`<div class="chips"><span class="cp e">出場 ${all.length}人</span><button data-a="all" data-p="E:" data-v="1" style="margin-left:auto">すべて開く</button><button data-a="all" data-p="E:" data-v="0">すべて閉じる</button></div>`;
-  groups(R).forEach(([key,name,a,kd])=>{
-    if(kd!=='s')return;const e=a.filter(p=>TODAY[p.id]);if(!e.length)return;const k='E:'+key;
-    h+=`<details class="gr" data-g="${esc(k)}"${OPEN[k]?' open':''}><summary><span>${esc(name)}</span>${cps(e,'')}</summary>`+
-      e.map(p=>`<div class="p${ESEL[p.id]?' sel':''}"><span class="n">${esc(nameOf(p))}</span><span class="sub">${esc(info(p))}</span>${usedBy(p.id).map(n=>`<span class="ub">${esc(n)}</span>`).join('')}<button class="sk" data-a="sel" data-id="${esc(p.id)}">${ESEL[p.id]?'選択中 ✓':'選ぶ'}</button></div>`).join('')+`</details>`;
-  });
-  if(!all.length)h+='<div class="sub">出場者がいません。上の「① 今日の出場者を選ぶ」で、出場にチェックしてください。</div>';
   const th=`<div class="box" style="border-color:#8cc63f;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>${TEAMS.length}チーム</b>${TEAMS.length?`<button data-a="delall" style="margin-left:auto;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='all'?'本当に全削除':'すべて削除'}</button>`:''}</div>`+
     (TEAMS.map(t=>`<div class="tm"><b>${esc(t.name)}</b> <span class="sub">${t.m.length}人</span>${TED===t.id?teamEdit(t,R):`<div style="font-size:.9rem">${esc(t.m.map(x=>x.name).join('、'))}</div><div style="display:flex;gap:6px;margin-top:6px"><button data-a="ted" data-id="${t.id}" style="min-height:36px">変更</button><button data-a="del" data-id="${t.id}" style="min-height:36px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===t.id?'本当に削除':'削除'}</button></div>`}</div>`).join('')||'<div class="sub" style="margin-top:6px">まだチームがありません。</div>')+`</div>`;
   return {th,h};
@@ -575,7 +572,7 @@ function render(){
   if(!R)h='<div class="box sub">名簿が見つかりません。名簿アプリで名簿を登録してから、開き直してください。<br><button data-a="demo" style="margin-top:8px;font-weight:700">テスト用の名簿（生徒12人）で動作確認する</button></div>';
   else{
     if(DEMO)h='<div class="box sub" style="margin-top:0">テスト表示です（生徒12人・指導者側3人のサンプル）。名簿アプリのデータは使っていません。<br><button data-a="demo0" style="margin-top:6px">テスト表示をやめる</button></div>';
-    if(TAB==='e'){const E=viewEntrants(R),sh=t=>`<h2 class="sh2">${t}</h2>`;h+=sh('① 今日の出場者を選ぶ')+viewRoster(R)+sh('② チームを作る')+E.h+sh('③ 作成したチーム')+E.th}
+    if(TAB==='e'){const E=viewEntrants(R),sh=t=>`<h2 class="sh2">${t}</h2>`;h+=sh('作成したチーム')+E.th+sh('団体戦のチームと個人戦の出場者を選ぶ')+E.h+viewRoster(R)}
     else if(TAB==='k')h+=evBox('k')+viewInd(R)+recBox()+resetBox('k');
     else h+=evBox('d')+viewD(R)+recBox()+resetBox('d');
   }
