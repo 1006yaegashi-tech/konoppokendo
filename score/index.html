@@ -65,6 +65,7 @@ button:disabled{opacity:.4}
 .sb3 .big{color:var(--ink)}.sb3 .big.r{color:var(--red)}
 .bsd.r .wz button{border-color:var(--red)}.bsd .hr{justify-content:space-between}
 .c2 .nmx,.sb3>div>div:not(.lb2):not(.big):not(.mk){font-weight:700}
+.sh2{font-size:1rem;font-weight:700;margin:22px 0 8px;padding:6px 10px;border-left:5px solid var(--acc2);background:var(--surf);border-radius:0}
 .pgs{display:flex!important;gap:4px;flex-wrap:nowrap!important}.pgs button{flex:1 1 0;min-width:0;min-height:48px!important;padding:2px 0!important;font-size:.8rem!important;line-height:1.25}
 .pgs button.cur{border:2px solid var(--acc2)!important;font-weight:700}
 .big{font-size:2.8rem;font-weight:500;line-height:1.1;text-align:center;min-height:3rem}.sd.r .big{color:var(--red)}
@@ -122,7 +123,7 @@ body.pdfmode details[open]>summary{box-shadow:none!important}
 <script>if(window.self!==window.top)document.documentElement.classList.add("emb")</script>
 <h1>剣道スコア</h1>
 <div class="tabs" role="tablist">
-  <button data-t="k">個人戦</button><button data-t="d">団体戦</button><button data-t="e">出場者</button><button data-t="r">名簿一覧</button>
+  <button data-t="k">個人戦</button><button data-t="d">団体戦</button><button data-t="e">出場・チーム</button>
 </div>
 <div id="main"></div>
 
@@ -133,7 +134,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const ROSTER_KEY='onoporoRoster',TODAY_KEY='kendoToday';
 const LG=[['指導者',['指導者']],['準指導者',['準指導者']],['アシスタント',['アシスタント']],['準アシスタント',['準アシスタント']],['学生',['大学生','高校生']]];
 const GRORD=['中3','中2','中1','小6','小5','小4','小3','小2','小1','年長','年中','年少'];
-let PS={},TAB='r',OPEN={},TODAY={},DEMO=false,LR={},IND=[],DM={'5':[],'3':[]},DF={'5':[],'3':[]},LGS={'5':[],'3':[]},DMODE='T',ILG=[],IMODE='T',FMT='5',TEAMS=[],ESEL={},EX=[],TED='',ENAME='',EMSG='',ARM='';
+let PS={},TAB='e',OPEN={},TODAY={},DEMO=false,LR={},IND=[],DM={'5':[],'3':[]},DF={'5':[],'3':[]},LGS={'5':[],'3':[]},DMODE='T',ILG=[],IMODE='T',FMT='5',TEAMS=[],ESEL={},EX=[],TED='',ENAME='',EMSG='',ARM='';
 try{LR=JSON.parse(localStorage.getItem('kendoLeaderRole')||'{}')}catch(e){}
 const saveLR=()=>{if(DEMO)return;try{localStorage.setItem('kendoLeaderRole',JSON.stringify(LR))}catch(e){}};
 try{IND=JSON.parse(localStorage.getItem('kendoIndToday')||'[]')}catch(e){}
@@ -550,23 +551,23 @@ function viewEntrants(R){
   const all=act(R.students).filter(p=>TODAY[p.id]);
   Object.keys(ESEL).forEach(id=>{if(!all.some(p=>p.id===id))delete ESEL[id]});
   const ns=Object.keys(ESEL).length;
-  let h=`<div class="box"><b>チーム作成</b><div class="sub" style="margin:4px 0 8px">出場者から選ぶほか、名前を入力して、チーム名をつけて編成します。同じ人を、複数のチームに入れられます。</div>
+  let h=`<div class="box" style="margin-top:0"><div class="sub" style="margin:0 0 8px">出場者から選ぶほか、名前を入力して、チーム名をつけて編成します。同じ人を、複数のチームに入れられます。</div>
 <input class="t" id="tname" placeholder="チーム名（未入力は チーム${TEAMS.length+1} になります）" aria-label="チーム名" value="${esc(ENAME)}">
 <div class="sub" style="margin-top:10px">名簿にない人（他の剣道会の人など）は、名前を入力して追加できます。</div>
 <div style="display:flex;gap:6px;margin-top:4px"><input class="t" id="exn" placeholder="名前を入力（例：山田 太郎）" aria-label="名簿にない人の名前" style="margin:0;flex:1"><button data-a="exadd" style="min-width:72px">追加</button></div>
 ${EX.map((x,i)=>`<div class="p sel"><span class="n">${esc(x)}</span><span class="sub">手入力</span><button class="sk" data-a="exdel" data-i="${i}">外す</button></div>`).join('')}
-<div style="display:flex;gap:6px;margin-top:8px"><button class="pri" data-a="mk" style="flex:1">チーム編成（${ns+EX.length}人）</button><button data-a="sall">全員選ぶ</button><button data-a="snone">全員解除</button></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="pri" data-a="mk" style="flex:1">編成する（${ns+EX.length}人）</button><button data-a="sall">全員選ぶ</button><button data-a="snone">全員解除</button></div>
 <div class="sub" style="margin-top:6px" aria-live="polite">${esc(EMSG)}</div></div>`;
-  h+=`<div class="chips"><span class="cp e">出場 ${all.length}人</span><button data-a="all" data-v="1" style="margin-left:auto">すべて開く</button><button data-a="all" data-v="0">すべて閉じる</button></div>`;
+  h+=`<div class="chips"><span class="cp e">出場 ${all.length}人</span><button data-a="all" data-p="E:" data-v="1" style="margin-left:auto">すべて開く</button><button data-a="all" data-p="E:" data-v="0">すべて閉じる</button></div>`;
   groups(R).forEach(([key,name,a,kd])=>{
     if(kd!=='s')return;const e=a.filter(p=>TODAY[p.id]);if(!e.length)return;const k='E:'+key;
     h+=`<details class="gr" data-g="${esc(k)}"${OPEN[k]?' open':''}><summary><span>${esc(name)}</span>${cps(e,'')}</summary>`+
       e.map(p=>`<div class="p${ESEL[p.id]?' sel':''}"><span class="n">${esc(nameOf(p))}</span><span class="sub">${esc(info(p))}</span>${usedBy(p.id).map(n=>`<span class="ub">${esc(n)}</span>`).join('')}<button class="sk" data-a="sel" data-id="${esc(p.id)}">${ESEL[p.id]?'選択中 ✓':'選ぶ'}</button></div>`).join('')+`</details>`;
   });
-  if(!all.length)h+='<div class="sub">出場者がいません。「名簿一覧」で出場にチェックしてください。</div>';
-  const th=`<div class="box" style="border-color:#8cc63f;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>作成したチーム（${TEAMS.length}）</b>${TEAMS.length?`<button data-a="delall" style="margin-left:auto;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='all'?'本当に全削除':'すべて削除'}</button>`:''}</div>`+
+  if(!all.length)h+='<div class="sub">出場者がいません。上の「① 今日の出場者を選ぶ」で、出場にチェックしてください。</div>';
+  const th=`<div class="box" style="border-color:#8cc63f;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>${TEAMS.length}チーム</b>${TEAMS.length?`<button data-a="delall" style="margin-left:auto;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='all'?'本当に全削除':'すべて削除'}</button>`:''}</div>`+
     (TEAMS.map(t=>`<div class="tm"><b>${esc(t.name)}</b> <span class="sub">${t.m.length}人</span>${TED===t.id?teamEdit(t,R):`<div style="font-size:.9rem">${esc(t.m.map(x=>x.name).join('、'))}</div><div style="display:flex;gap:6px;margin-top:6px"><button data-a="ted" data-id="${t.id}" style="min-height:36px">変更</button><button data-a="del" data-id="${t.id}" style="min-height:36px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM===t.id?'本当に削除':'削除'}</button></div>`}</div>`).join('')||'<div class="sub" style="margin-top:6px">まだチームがありません。</div>')+`</div>`;
-  return th+h;
+  return {th,h};
 }
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
@@ -574,8 +575,7 @@ function render(){
   if(!R)h='<div class="box sub">名簿が見つかりません。名簿アプリで名簿を登録してから、開き直してください。<br><button data-a="demo" style="margin-top:8px;font-weight:700">テスト用の名簿（生徒12人）で動作確認する</button></div>';
   else{
     if(DEMO)h='<div class="box sub" style="margin-top:0">テスト表示です（生徒12人・指導者側3人のサンプル）。名簿アプリのデータは使っていません。<br><button data-a="demo0" style="margin-top:6px">テスト表示をやめる</button></div>';
-    if(TAB==='r')h+=viewRoster(R);
-    else if(TAB==='e')h+=viewEntrants(R);
+    if(TAB==='e'){const E=viewEntrants(R),sh=t=>`<h2 class="sh2">${t}</h2>`;h+=sh('① 今日の出場者を選ぶ')+viewRoster(R)+sh('② チームを作る')+E.h+sh('③ 作成したチーム')+E.th}
     else if(TAB==='k')h+=evBox('k')+viewInd(R)+recBox()+resetBox('k');
     else h+=evBox('d')+viewD(R)+recBox()+resetBox('d');
   }
@@ -803,7 +803,7 @@ $('main').addEventListener('click',e=>{
   if(b.dataset.a==='demo'){DEMO=true;TODAY={};LR={};IND=[];ILG=[];DM={'5':[],'3':[]};DF={'5':[],'3':[]};LGS={'5':[],'3':[]};TEAMS=[];ESEL={};render()}
   else if(b.dataset.a==='demo0'){DEMO=false;ESEL={};try{TODAY=JSON.parse(localStorage.getItem(TODAY_KEY)||'{}');TEAMS=JSON.parse(localStorage.getItem('kendoTeamsToday')||'[]');LR=JSON.parse(localStorage.getItem('kendoLeaderRole')||'{}');IND=JSON.parse(localStorage.getItem('kendoIndToday')||'[]');DF=Object.assign({'5':[],'3':[]},JSON.parse(localStorage.getItem('kendoTF')||'{}'));ILG=JSON.parse(localStorage.getItem('kendoILG')||'[]');LGS=Object.assign({'5':[],'3':[]},JSON.parse(localStorage.getItem('kendoLG')||'{}'));DM=Object.assign({'5':[],'3':[]},JSON.parse(localStorage.getItem('kendoTM')||'{}'));migrate()}catch(e){TODAY={};TEAMS=[];LR={};IND=[]}render()}
   else if(b.dataset.a==='chk'){const id=b.dataset.id;if(TODAY[id])delete TODAY[id];else TODAY[id]=1;saveToday();render()}
-  else if(b.dataset.a==='all'){const R=roster();if(!R)return;groups(R).forEach(g=>OPEN[(TAB==='e'?'E:':'')+g[0]]=b.dataset.v==='1');if(TAB==='r')OPEN.LD=b.dataset.v==='1';render()}
+  else if(b.dataset.a==='all'){const R=roster();if(!R)return;const pf=b.dataset.p||'';groups(R).forEach(g=>OPEN[pf+g[0]]=b.dataset.v==='1');if(!pf)OPEN.LD=b.dataset.v==='1';render()}
 });
 render();
 
