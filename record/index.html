@@ -300,7 +300,7 @@ function viewDetail(t){
   h+=cur?`<button class="pri" data-a="print" style="width:100%;margin-bottom:6px;background:var(--ink);color:var(--surf);font-weight:700">PDF用のページを作る（${esc(lab(cur))}）</button>`:'<div class="sub" style="margin-bottom:6px">チームか個人を選ぶと、そのPDFが作れます。</div>';
   if(cur)h+=editHtml(t,cur);
   inds.filter(p=>!cur||cur==='個:'+p.n).forEach(p=>{const k='i'+t.id+p.n;
-    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>個人戦　${esc(p.n)}</span><span class="cp">${pplace(p)?esc(pplace(p))+'　':''}${indWL(p)}</span></summary>${pms(p).map(m=>`<details class="gr" data-g="${esc(k+m.no)}"${OPEN[k+m.no]?' open':''}><summary><span>${esc(m.round)}　${esc(m.time)}　対 ${esc(m.opp)}${m.aff?'（'+esc(m.aff)+'）':''}</span>${chipR(indRes(m))}</summary>${indTable(m,p.n)}</details><div class="mtc">${indTable(m,p.n)}</div>`).join('')}${p.lg?`<div class="sub" style="margin:8px 0 0">リーグ戦　${esc(p.lg.name)}</div>${iltable(p.lg)}`:''}${p.br&&p.br.ents&&p.br.ents.length?`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(p.br)}</div>`:''}</details>`});
+    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>個人戦　${esc(p.n)}</span><span class="cp">${pplace(p)?esc(pplace(p))+'　':''}${indWL(p)}</span></summary>${pms(p).map(m=>`<div class="mt"><div class="mh"><span>${esc(m.round)}　${esc(m.time)}　対 ${esc(m.opp)}${m.aff?'（'+esc(m.aff)+'）':''}</span>${chipR(indRes(m))}</div>${indTable(m,p.n)}</div>`).join('')}${p.lg?`<div class="sub" style="margin:8px 0 0">リーグ戦　${esc(p.lg.name)}</div>${iltable(p.lg)}`:''}${p.br&&p.br.ents&&p.br.ents.length?`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(p.br)}</div>`:''}</details>`});
   teams.filter(x=>!cur||x===cur).forEach(tm=>{
     const tl=ls.filter(l=>l.team===tm),ms=t.matches.filter(m=>m.team===tm).sort((a,b)=>a.no-b.no);
     const cs=ms.concat(tl.flatMap(l=>l.games.filter(g=>g.m).map(g=>g.m))).map(calc);
@@ -449,6 +449,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DEMO&&!P
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;render()}});
 $('main').addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a==='tf'){TF=t.value;if(!DEMO)try{localStorage.setItem('kendoRecTeam',TF)}catch(x){}render()}});
 $('main').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g)OPEN[d.dataset.g]=d.open},true);
+$('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm)return;const d=sm.parentElement;if(!d||d.tagName!=='DETAILS'||!d.dataset.g||d.open)return;$('main').querySelectorAll('details[data-g][open]').forEach(x=>{if(x!==d&&!x.contains(d)){x.open=false;OPEN[x.dataset.g]=false}})},true);
 $('main').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='open'){SEL=b.dataset.id;render();window.scrollTo(0,0)}
