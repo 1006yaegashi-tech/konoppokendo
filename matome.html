@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小野幌剣道会">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+<title>小野幌剣道会</title>
+<style>
+:root{--bg:#f5f6f8;--surf:#fff;--ink:#14213a;--line:#d5d9e2;--onbg:#eef0f4;--onfg:#1d4ed8;--acc:#2563eb;--glow:rgba(37,99,235,.28);--glow2:rgba(37,99,235,.45);--edge:#9db8f5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--surf:#2a2a2d;--ink:#eef1f7;--line:#47494f;--onbg:#5d6068;--onfg:#d3e3ff;--acc:#6aa0ff;--glow:rgba(106,160,255,.22);--glow2:rgba(106,160,255,.5);--edge:#4a5f9a}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font:16px/1.4 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+#bar{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar button{flex:1;min-height:48px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:var(--surf);border:1px solid var(--edge);border-radius:12px;box-shadow:0 0 8px 1px var(--glow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bar button.on{background:var(--onbg);color:var(--onfg);border:2px solid var(--acc);box-shadow:0 0 12px 3px var(--glow2)}
+#bar button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#view{position:fixed;left:0;right:0;bottom:0;top:var(--top,72px)}
+#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+#view iframe.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="bar" role="tablist" aria-label="アプリ">
+<button role="tab" data-k="score">大会・スコア</button>
+<button role="tab" data-k="record">記録</button>
+<button role="tab" data-k="roster">名簿</button>
+</nav>
+<div id="view">
+<iframe data-k="score" title="大会・スコア" allow="web-share; clipboard-write"></iframe>
+<iframe data-k="record" title="記録" allow="web-share; clipboard-write"></iframe>
+<iframe data-k="roster" title="名簿" allow="web-share; clipboard-write"></iframe>
+</div>
+<script>
+const SRC={score:'score/',record:'record/',roster:'roster/'},KEY='kendoShellTab';
+const bar=document.getElementById('bar'),view=document.getElementById('view');
+const fr=k=>view.querySelector('iframe[data-k="'+k+'"]');
+function fit(){view.style.setProperty('--top',bar.offsetHeight+'px')}
+function show(k){
+  if(!SRC[k])k='score';
+  bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  view.querySelectorAll('iframe').forEach(f=>f.classList.toggle('on',f.dataset.k===k));
+  const f=fr(k);if(!f.src)f.src=SRC[k];else{try{f.contentWindow.postMessage('kshow','*')}catch(e){}}
+  try{localStorage.setItem(KEY,k)}catch(e){}
+}
+bar.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)show(b.dataset.k)});
+window.addEventListener('resize',fit);
+let start='score';try{start=localStorage.getItem(KEY)||'score'}catch(e){}
+fit();show(start);
+setTimeout(()=>{Object.keys(SRC).forEach(k=>{const f=fr(k);if(!f.src)f.src=SRC[k]})},800);
+</script>
+</body>
+</html>
