@@ -195,6 +195,7 @@ function viewRoster(R){
   });
   if(!stu.length)h+='<div class="sub">在籍の生徒がいません。</div>';
   h+=`<details class="gr" data-g="LD"${OPEN.LD?' open':''}><summary><span>指導者側</span><span class="cp">${lds.length}人</span></summary>`+lds.map(p=>`<div class="p l"><span class="n">${esc(nameOf(p))}</span><div class="lb">${LROLES.map(r=>`<button data-a="lr" data-id="${esc(p.id)}" data-v="${r}"${LR[p.id]===r?' class="on"':''}>${r}</button>`).join('')}</div></div>`).join('')+(lds.length?'':'<div class="sub">指導者側の登録がありません。</div>')+`</details>`;
+  if(Object.keys(TODAY).some(k=>TODAY[k]))h+=`<div style="text-align:center;margin:18px 0 6px"><button data-a="tdreset" style="min-height:36px;font-size:.8rem;font-weight:400;color:var(--dim);border:1px solid var(--line);background:transparent">${ARM==='TD'?'本当に外す（元に戻せません）':'出場の選択をすべて外す'}</button></div>`;
   return h;
 }
 const POSN={'5':['先鋒','次鋒','中堅','副将','大将'],'3':['先鋒','中堅','大将']};
@@ -716,6 +717,8 @@ $('main').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const A=b.dataset.a,R0=roster();
   if(A==='saverec'){saveRec();render();return}
+  if(A==='tdreset'){if(ARM!=='TD'){ARM='TD';render();setTimeout(()=>{if(ARM==='TD'){ARM='';render()}},4000);return}
+    ARM='';TODAY={};ESEL={};saveToday();render();return}
   if(A==='rsall'){const k=b.dataset.m,key='RS'+k;if(ARM!==key){ARM=key;render();setTimeout(()=>{if(ARM===key){ARM='';render()}},4000);return}
     ARM='';EVN[k]='';if(!DEMO)try{localStorage.setItem('kendoEvNames',JSON.stringify(EVN))}catch(x){}
     if(k==='k'){IND=[];ILG=[];saveI()}else{DM={'5':[],'3':[]};DF={'5':[],'3':[]};LGS={'5':[],'3':[]};TEAMS=[];EX=[];TED='';saveD();saveTeams()}
