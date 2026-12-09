@@ -400,6 +400,7 @@ const inRoster=(n,S)=>!S||S.has(nz(n))||(!/[\s\u3000]/.test(String(n).trim())&&S
 function memberTable(ms){
   const P={};ms.forEach(m=>m.bouts.concat(m.rep||[]).forEach(b=>{if(!b.me)return;const p=P[b.me]||(P[b.me]={n:b.me,g:0,w:0,l:0,d:0,f:0,a:0});p.g++;p[rb(b)]++;p.f+=b.mt.length;p.a+=b.ot.length}));
   const RS=rosterSet(),L=Object.values(P).filter(p=>inRoster(p.n,RS)).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
+  if(!L.length)return '';
   return `<div class="pm"><div class="hd">本日の選手成績</div><table class="pl pm2"><tr><th>選手</th><th>試合</th><th>勝</th><th>負</th><th>分</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table></div>`}
 function viewPrintInd(t,name){
   const p=(t.ind||[]).find(x=>'個:'+x.n===name);if(!p)return '';const HB=!!(p.br&&p.br.ents&&p.br.ents.length);
@@ -428,7 +429,7 @@ function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
 <div class="pvh"><div class="ph2"><span>${esc(t.name)}</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(tm)}</span><span class="res">結果　${ranks0.join('　')}${ranks0.length?'　／　':''}戦績 ${w}勝${l}敗${d?d+'分':''}</span></div></div>`;
   const blk=m=>`<div class="pm"><div class="hd"><span class="ell">第${KJ[all.indexOf(m)]||all.indexOf(m)+1}試合　${esc(m.time)}　対 ${esc(m.opp)}</span><span class="rr ${calc(m).res}">　${RT[calc(m).res]}</span></div>${table(m)}</div>`;
   for(let i=0;i<all.length;i+=6)h+=`<div class="pg">${all.slice(i,i+6).map(blk).join('')}</div>`;
-  h+=`<div class="pg pgl">${tl.map(lg=>`<div class="pm"><div class="hd">リーグ戦　${esc(lg.name)}</div>${ltable(lg,true)}</div>`).join('')}${memberTable(all)}</div>`;
+  const MT=memberTable(all);if(tl.length||MT)h+=`<div class="pg pgl">${tl.map(lg=>`<div class="pm"><div class="hd">リーグ戦　${esc(lg.name)}</div>${ltable(lg,true)}</div>`).join('')}${MT}</div>`;
   h+=`</div>`;
   return h}
 let PDFB=null,PDFN='kendo.pdf';
