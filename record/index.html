@@ -339,15 +339,15 @@ function viewDetail(t){syncAll(t);
   h+=`<details class="gr" data-g="meta${esc(t.id)}"><summary><span>大会の名前・日付を直す、削除</span></summary><div style="padding:8px 4px"><input data-e="tname" aria-label="大会名" value="${esc(t.name)}" style="${inpS}"><input type="date" data-e="tdate" aria-label="日付" value="${esc(t.date)}" style="${inpS};margin-top:6px"><button data-a="tdel" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='t'+t.id?'本当に削除':'この大会を削除'}</button></div></details>`;
   const cur=keys.includes(TF)?TF:'';
   h+=`<select class="sky" data-a="tf" aria-label="チームを選ぶ" style="width:100%;min-height:44px;font:inherit;font-weight:700;border:1px solid;border-radius:8px;padding:0 8px;margin:6px 0"><option value=""${cur?'':' selected'}>すべて（${keys.length}）</option>${keys.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(lab(x))}</option>`).join('')}</select>`;
-  h+=cur?`<button class="pri" data-a="print" style="width:100%;margin-bottom:6px;background:var(--ink);color:var(--surf);font-weight:700">PDF用のページを作る（${esc(lab(cur))}）</button>`:'<div class="sub" style="margin-bottom:6px">チームか個人を選ぶと、そのPDFが作れます。</div>';
+  h+=cur?`<button class="pri" data-a="print" style="width:100%;margin-bottom:6px;background:var(--ink);color:var(--surf);font-weight:700">PDF用のページを作る（${esc(lab(cur))}）</button>`:'<div class="sub" style="margin-bottom:6px">チームか個人を選ぶと、PDFとトーナメント表が作れます。各チームの一番下の「トーナメント表を作る」からも開けます。</div>';
   if(cur)h+=editHtml(t,cur);
   inds.filter(p=>!cur||cur==='個:'+p.n).forEach(p=>{const k='i'+t.id+p.n;
-    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>個人戦　${esc(p.n)}</span><span class="cp">${pplace(p)?esc(pplace(p))+'　':''}${indWL(p)}</span></summary>${pms(p).map(m=>`<div class="mt"><div class="mh"><span>${esc(m.round)}　${esc(m.time)}　対 ${esc(m.opp)}${m.aff?'（'+esc(m.aff)+'）':''}</span>${chipR(indRes(m))}</div>${indTable(m,p.n)}</div>`).join('')}${p.lg?`<div class="sub" style="margin:8px 0 0">リーグ戦　${esc(p.lg.name)}</div>${iltable(p.lg)}`:''}${p.br&&p.br.ents&&p.br.ents.length?`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(p.br)}</div>`:''}</details>`});
+    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>個人戦　${esc(p.n)}</span><span class="cp">${pplace(p)?esc(pplace(p))+'　':''}${indWL(p)}</span></summary>${pms(p).map(m=>`<div class="mt"><div class="mh"><span>${esc(m.round)}　${esc(m.time)}　対 ${esc(m.opp)}${m.aff?'（'+esc(m.aff)+'）':''}</span>${chipR(indRes(m))}</div>${indTable(m,p.n)}</div>`).join('')}${p.lg?`<div class="sub" style="margin:8px 0 0">リーグ戦　${esc(p.lg.name)}</div>${iltable(p.lg)}`:''}${p.br&&p.br.ents&&p.br.ents.length?`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(p.br)}</div>`:''}${cur?'':`<button data-a="tfgo" data-k="${esc('個:'+p.n)}" style="width:100%;margin-top:10px;font-weight:700;border:1px solid #2563eb;color:#1d4ed8">${(p.br&&p.br.ents&&p.br.ents.length)?'トーナメント表を直す':'トーナメント表を作る'} →</button>`}</details>`});
   teams.filter(x=>!cur||x===cur).forEach(tm=>{
     const tl=ls.filter(l=>l.team===tm),ms=t.matches.filter(m=>m.team===tm).sort((a,b)=>a.no-b.no);
     const cs=ms.concat(tl.flatMap(l=>l.games.filter(g=>g.m).map(g=>g.m))).map(calc);
     const w=cs.filter(c=>c.res==='w').length,l=cs.filter(c=>c.res==='l').length,d=cs.length-w-l,k='t'+t.id+tm;
-    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>${esc(tm)}</span><span class="cp">${w}勝${l}敗${d?d+'分':''}</span></summary>${tl.map(leagueHtml).join('')}${tl.length&&ms.length?'<div class="sub" style="margin:8px 0 0">トーナメント戦</div>':''}${ms.map(matchHtml).join('')}${(t.brk||[]).filter(b=>b.team===tm&&b.ents&&b.ents.length).map(b=>`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(b)}</div>`).join('')}</details>`});
+    h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>${esc(tm)}</span><span class="cp">${w}勝${l}敗${d?d+'分':''}</span></summary>${tl.map(leagueHtml).join('')}${tl.length&&ms.length?'<div class="sub" style="margin:8px 0 0">トーナメント戦</div>':''}${ms.map(matchHtml).join('')}${(t.brk||[]).filter(b=>b.team===tm&&b.ents&&b.ents.length).map(b=>`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(b)}</div>`).join('')}${cur?'':`<button data-a="tfgo" data-k="${esc(tm)}" style="width:100%;margin-top:10px;font-weight:700;border:1px solid #2563eb;color:#1d4ed8">${(t.brk||[]).some(b=>b.team===tm&&b.ents&&b.ents.length)?'トーナメント表を直す':'トーナメント表を作る'} →</button>`}</details>`});
   return h}
 const PLC=['優勝','準優勝','3位','ベスト8','ベスト16','予選リーグ敗退','1回戦敗退'];
 const brSizes=[0,...Array.from({length:19},(_,i)=>i+2)];
@@ -373,12 +373,12 @@ function editHtml(t,cur){
   const ent=isP?(t.ind||[]).find(x=>x.n===nm):(t.brk||[]).find(b=>b.team===nm);
   const br=isP?(ent&&ent.br):ent;
   const place=ent&&ent.place||'';
-  let h=`<div class="box"><b>結果・トーナメント表（${esc(nm)}）</b><div class="sub" style="margin:4px 0">結果は、PDFの右上に出ます。</div>
+  let h=`<div class="box" id="bked"><b>結果・トーナメント表（${esc(nm)}）</b><div class="sub" style="margin:4px 0">結果は、PDFの右上に出ます。</div>
 <input list="plc" data-e="place" placeholder="結果（例：優勝、3位、ベスト8）" aria-label="結果" value="${esc(place)}" style="${inpS}"><datalist id="plc">${PLC.map(x=>`<option value="${x}">`).join('')}</datalist>`;
   const lgOnly=isP&&ent&&ent.lg&&!(ent.ms&&ent.ms.length);
   if(!lgOnly){
     const n=brN(br);
-    h+=`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sub">トーナメント表</span><select data-e="bsize" aria-label="人数" style="min-height:44px;font:inherit">${brSizes.map(x=>`<option value="${x}"${x===n?' selected':''}>${x?x+(isP?'人':'チーム'):'なし'}</option>`).join('')}</select></div>`;
+    h+=`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sub">トーナメント表の${isP?'人数':'チーム数'}</span><select data-e="bsize" aria-label="人数" style="min-height:44px;font:inherit">${brSizes.map(x=>`<option value="${x}"${x===n?' selected':''}>${x?x+(isP?'人':'チーム'):'なし'}</option>`).join('')}</select></div>${n?'':`<div class="sub" style="margin-top:4px">${isP?'人数':'チーム数'}を選ぶと、入力する表が出ます。</div>`}`;
     if(n){
       const cols=bcols(br),L=br.w.length,C1=L+1,lb=[...Array(C1).keys()].map(ci=>ci===0?'出場':ci===C1-1?'優勝':ci===C1-2?'決勝':ci===C1-3?'準決勝':ci===C1-4?'準々決勝':(ci+1)+'回戦');
       h+=`<div class="sub" style="margin-top:6px">1回戦の相手を入れます（一番上は自分です）。「不戦」はシードで相手がいない枠で、押すと切り替わります。2回戦から先は、枠の中で勝った方を選びます。スコアアプリで入れた自分の試合は、自動で入ります。</div><div class="bke"><div class="bkg" style="grid-template-columns:170px repeat(${L},128px);grid-template-rows:22px ${br.ents.map((_,i)=>isBye(br,i)?'30px':'42px').join(' ')}">`;
@@ -414,8 +414,9 @@ function viewBrk(t,tm){syncAll(t);
   if(!br||!br.ents||!br.ents.length)return '';
   const place=en&&en.place||'';
   return `<style>@media print{@page{size:A4 landscape;margin:10mm}}body.pdfmode .pvl{width:1060px}.pvl .pg{grid-template-columns:1fr!important}.pvl .brk{width:100%;height:auto;max-height:158mm}@media print{.pvl .brk{max-height:158mm}}
+#bked{scroll-margin-top:72px}
 </style><div class="pv pvl"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pbrk0">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
-<div class="pvh"><div class="ph2"><span>${esc(t.name)}　トーナメント表</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(nm)}${isP?'　<span style="font-size:.8rem">個人戦</span>':''}</span><span class="res">${place?'結果　'+esc(place):''}</span></div></div>
+<div class="pvh"><div class="ph2"><span>${esc(t.name)}</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(nm)}${isP?'　<span style="font-size:.8rem">個人戦</span>':''}</span><span class="res">${place?'結果　'+esc(place):''}</span></div></div>
 <div class="pg"><div class="pm" style="grid-column:1/-1">${bracket(br)}</div></div></div>`}
 function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
   if(tm.startsWith('個:'))return viewPrintInd(t,tm);
@@ -525,6 +526,7 @@ $('main').addEventListener('click',e=>{
   if(a==='open'){SEL=b.dataset.id;render();window.scrollTo(0,0)}
   else if(a==='back'){SEL=null;render()}
   else if(a==='print'){PRINT={tid:SEL,team:TF};render();window.scrollTo(0,0)}
+  else if(a==='tfgo'){TF=b.dataset.k;if(!DEMO)try{localStorage.setItem('kendoRecTeam',TF)}catch(x){}render();const e=document.getElementById('bked');if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-80)}
   else if(a==='pback'){PRINT=null;render()}
   else if(a==='pbrk'){PRINT.brk=true;PDFB=null;render();window.scrollTo(0,0)}
   else if(a==='pbrk0'){PRINT.brk=false;PDFB=null;render();window.scrollTo(0,0)}
