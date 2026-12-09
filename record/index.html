@@ -107,6 +107,14 @@ body.pdfmode .brk .gl1,body.pdfmode .brk .gl2{stroke:#facc15!important}body.pdfm
 .brk text.wt:not(.me){fill:var(--ink)!important}
 @media print{.brk text.wt:not(.me){fill:#14213a!important}}
 body.pdfmode .brk text.wt:not(.me){fill:#14213a!important}
+body.pdfmode .pvl{width:1060px}.pvl .pg{grid-template-columns:1fr!important}.pvl .brk{width:100%;height:auto;max-height:158mm}@media print{.pvl .brk{max-height:158mm}}
+#bked{scroll-margin-top:72px}
+#ovl{position:fixed;inset:0;z-index:50;background:rgba(20,22,28,.92);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px;gap:10px}
+.ovh{background:var(--surf);color:var(--ink);border-radius:12px;padding:10px 12px}.ovh .sub{margin-top:4px}
+.ovb{display:flex;gap:8px;margin-top:8px}.ovb button{flex:1;min-height:48px;font-weight:700}.ovb .ovs{flex:2;background:#2563eb;color:#fff;border-color:#2563eb}
+.ovp{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ovpg{position:relative;width:100%;max-width:760px;background:#fff;border-radius:4px;flex:none}.ovpg img{position:absolute}
+@media print{#ovl{display:none!important}}
 </style>
 </head>
 <body>
@@ -414,9 +422,7 @@ function viewBrk(t,tm){syncAll(t);
   const isP=tm.startsWith('個:'),nm=isP?tm.slice(2):tm,en=isP?(t.ind||[]).find(x=>x.n===nm):(t.brk||[]).find(b=>b.team===nm),br=isP?(en&&en.br):en;
   if(!br||!br.ents||!br.ents.length)return '';
   const place=en&&en.place||'';
-  return `<style>@media print{@page{size:A4 landscape;margin:10mm}}body.pdfmode .pvl{width:1060px}.pvl .pg{grid-template-columns:1fr!important}.pvl .brk{width:100%;height:auto;max-height:158mm}@media print{.pvl .brk{max-height:158mm}}
-#bked{scroll-margin-top:72px}
-</style><div class="pv pvl"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pbrk0">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
+  return `<style>@media print{@page{size:A4 landscape;margin:10mm}}</style><div class="pv pvl"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pbrk0">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
 <div class="pvh"><div class="ph2"><span>${esc(t.name)}</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(nm)}${isP?'　<span style="font-size:.8rem">個人戦</span>':''}</span><span class="res">${place?'結果　'+esc(place):''}</span></div></div>
 <div class="pg"><div class="pm" style="grid-column:1/-1">${bracket(br)}</div></div></div>`}
 function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
@@ -432,29 +438,35 @@ function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
   const MT=memberTable(all);if(tl.length||MT)h+=`<div class="pg pgl">${tl.map(lg=>`<div class="pm"><div class="hd">リーグ戦　${esc(lg.name)}</div>${ltable(lg,true)}</div>`).join('')}${MT}</div>`;
   h+=`</div>`;
   return h}
-let PDFB=null,PDFN='kendo.pdf';
+let PDFB=null,PDFN='kendo.pdf',PVP=[];
+function ovl(html,solid){let o=document.getElementById('ovl');if(!o){o=document.createElement('div');o.id='ovl';document.body.appendChild(o);
+  o.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;if(b.dataset.p==='close')ovl('');else if(b.dataset.p==='save'){shareNow(false)}})}
+  o.innerHTML=html;o.style.background=solid?'#1c1c1e':'';o.style.display=html?'flex':'none';document.documentElement.style.overflow=html?'hidden':''}
+function preview(){const W=PVP.ls?297:210,H=PVP.ls?210:297;
+  ovl(`<div class="ovh"><b>PDFの確認（${PVP.length}ページ）</b><div class="ovb"><button data-p="close">やめる</button><button data-p="save" class="ovs">保存・共有する</button></div><div id="ovmsg" class="sub" aria-live="polite"></div></div><div class="ovp">${PVP.map((pg,i)=>`<div class="ovpg" style="aspect-ratio:${W}/${H}" aria-label="${i+1}ページ目">${pg.map(o=>`<img alt="" src="${o.du}" style="left:${o.x/W*100}%;top:${o.y/H*100}%;width:${o.w/W*100}%;height:${o.h/H*100}%">`).join('')}</div>`).join('')}</div>`)}
 async function pdfBuild(){
   const root=document.documentElement,prev=root.dataset.theme;root.dataset.theme='light';document.body.classList.add('pdfmode');
   try{
     const els=[...document.querySelectorAll('.pv .pvh, .pv .pg')];
-    const LS=!!(PRINT&&PRINT.brk),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LS?'l':'p'});
+    PVP=[[]];const LS=!!(PRINT&&PRINT.brk),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LS?'l':'p'});
     const PW=LS?277:186,PH=LS?168:273,X=LS?10:12,YM=LS?200:285;let y=LS?10:12;
     for(const el of els){
       const c=await window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:LS?1120:820});
       let w=PW,h=w*c.height/c.width;if(h>PH){w=w*PH/h;h=PH}
-      if(y+h>YM){pdf.addPage();y=12}
-      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',X,y,w,h);y+=h+4}
+      if(y+h>YM){pdf.addPage();y=12;PVP.push([])}
+      const du=c.toDataURL('image/jpeg',.92);pdf.addImage(du,'JPEG',X,y,w,h);PVP[PVP.length-1].push({du,x:X,y,w,h});y+=h+4}
+    PVP.ls=LS;
     return pdf.output('blob')
   }finally{if(prev===undefined)delete root.dataset.theme;else root.dataset.theme=prev;document.body.classList.remove('pdfmode')}}
 async function doPdf(){
   const t=data().find(x=>x.id===PRINT.tid),msg=$('pdfmsg');
   if(!window.html2canvas||!window.jspdf){msg.textContent='PDFの部品を読み込めませんでした。ネットにつないで、開き直してください。';return}
-  msg.textContent='PDFを作成中…（数秒かかります）';
+  msg.textContent='';ovl('<div class="ovh"><b>PDFを作成中…（数秒かかります）</b></div>',true);
   try{PDFB=await pdfBuild();PDFN=(t.date+'_'+t.name+'_'+PRINT.team+(PRINT.brk?'_トーナメント表':'')+'.pdf').replace(/[\\/:*?"<>|\s]+/g,'_')}
-  catch(e){msg.textContent='PDFを作れませんでした。もう一度お試しください。';return}
-  shareNow(true)}
+  catch(e){ovl('');msg.textContent='PDFを作れませんでした。もう一度お試しください。';return}
+  preview()}
 async function shareNow(auto){
-  const msg=$('pdfmsg');if(!PDFB)return;
+  const msg=document.getElementById('ovmsg')||$('pdfmsg');if(!PDFB)return;
   const f=new File([PDFB],PDFN,{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){
     try{await navigator.share({files:[f]});msg.textContent='共有の画面を閉じました。';return}
