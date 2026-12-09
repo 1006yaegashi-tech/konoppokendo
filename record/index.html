@@ -81,9 +81,10 @@ details.gr>summary{border-color:#9db8f5;box-shadow:0 0 8px 1px rgba(37,99,235,.2
 details.tf>summary{box-shadow:0 0 8px 1px rgba(37,99,235,.18)}
 .mt{margin:12px 0}.mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;background:var(--gbg);border:1px solid #9db8f5;border-radius:10px;padding:0 12px;font-weight:700;box-shadow:0 0 8px 1px rgba(37,99,235,.2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mh{border-color:#4a5f9a}}
-.brk line{stroke:var(--ink)}.brk text{fill:var(--ink)}.brk text.me{fill:var(--red)}
-@media print{.brk line{stroke:#14213a}.brk text{fill:#14213a}.brk text.me{fill:#c0392b}}
-body.pdfmode .brk line{stroke:#14213a}body.pdfmode .brk text{fill:#14213a}body.pdfmode .brk text.me{fill:#c0392b}
+.brk line,.brk rect{stroke:var(--ink)}.brk text{fill:var(--ink)}.brk text.me{fill:var(--red)}.brk .wn{stroke:#c4372f;stroke-width:2.2}.brk text.wt{fill:#15803d}.brk text.me.wt{fill:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brk .wn{stroke:#ef6a60}:root:not([data-theme="light"]) .brk text.wt{fill:#facc15}:root:not([data-theme="light"]) .brk text.me.wt{fill:var(--red)}}
+@media print{.brk .wn{stroke:#c4372f!important}.brk text.wt:not(.me){fill:#15803d!important}.brk text.me{fill:#c0392b!important}.brk line,.brk rect{stroke:#14213a}.brk text{fill:#14213a}.brk text.me{fill:#c0392b}}
+body.pdfmode .brk line,body.pdfmode .brk rect{stroke:#14213a}body.pdfmode .brk .wn{stroke:#c4372f!important}body.pdfmode .brk text.wt:not(.me){fill:#15803d!important}body.pdfmode .brk text{fill:#14213a}body.pdfmode .brk text.me{fill:#c0392b}
 html.emb body>h1{display:none}html.emb body{padding-top:8px}
 
 details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{background:#eef0f4!important;color:#1d4ed8!important;border:2px solid #2563eb!important;box-shadow:0 0 12px 3px rgba(37,99,235,.45)!important}
@@ -91,6 +92,21 @@ details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{pad
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details.gr[open]>summary,:root:not([data-theme="light"]) details.tf[open]>summary,:root:not([data-theme="light"]) details.gone[open]>summary{background:#5d6068!important;color:#d3e3ff!important;border-color:#6aa0ff!important;box-shadow:0 0 12px 3px rgba(106,160,255,.5)!important}}
 @media print{details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{box-shadow:none!important}}
 body.pdfmode details[open]>summary{box-shadow:none!important}
+
+.bke{overflow-x:auto;margin-top:6px;padding-bottom:4px}.bkg{display:grid;gap:0 8px;align-items:center}
+.bkl{font-size:.75rem;font-weight:700;color:var(--dim)}
+.bkr{display:flex;gap:4px;align-items:center;min-width:0}.bkb{flex:1;font-size:.8rem;color:var(--dim);padding-left:6px}.bkt{flex:none;min-height:28px!important;min-width:44px;padding:0 4px;font-size:.75rem}.bkf{display:flex;align-items:center;padding:0 8px;color:var(--dim)}
+.bki{flex:1;min-width:0;height:36px;font:inherit;font-size:16px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);margin:1px 0}
+.bki[readonly]{color:var(--red);font-weight:700}
+.bks{align-self:center;min-width:0;height:38px;font:inherit;font-size:16px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}
+.bks.on{border:2px solid #c4372f;color:#15803d;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bks.on{border-color:#ef6a60;color:#facc15}}
+.brk .gl1{stroke:#facc15;stroke-opacity:.35}.brk .gl2{stroke:#facc15;stroke-opacity:.6}.brk .gl3{stroke:#eab308!important}
+@media print{.brk .gl1{stroke:#facc15!important}.brk .gl2{stroke:#facc15!important}.brk .gl3{stroke:#d4a106!important}}
+body.pdfmode .brk .gl1,body.pdfmode .brk .gl2{stroke:#facc15!important}body.pdfmode .brk .gl3{stroke:#d4a106!important}
+.brk text.wt:not(.me){fill:var(--ink)!important}
+@media print{.brk text.wt:not(.me){fill:#14213a!important}}
+body.pdfmode .brk text.wt:not(.me){fill:#14213a!important}
 </style>
 </head>
 <body>
@@ -280,21 +296,36 @@ function iltable(lg){
     const q=st[i],pl=q.w+q.l+q.d>0;
     h+=[q.w,q.l,q.d,q.pt].map((v,k)=>`<div class="gc${k<3?' gw':''}">${pl?v:''}</div>`).join('')+`<div class="gc rk">${q.rank}</div>`});
   return h+`</div></div>`}
-function bcols(br){let cur=br.ents.map(n=>n),cols=[cur];br.w.forEach(r=>{cur=r.map((w,k)=>w==null?'':cur[2*k+w]);cols.push(cur)});return cols}
+function bcols(br){let cur=br.ents.map((n,i)=>isBye(br,i)?'':n),cols=[cur];br.w.forEach((r,ri)=>{const c=cur;cur=r.map((w,k)=>{if(ri===0){const a=isBye(br,2*k),b=isBye(br,2*k+1);if(a&&!b)return c[2*k+1];if(b&&!a)return c[2*k]}return w==null?'':c[2*k+w]});cols.push(cur)});return cols}
 function bracket(br){
-  const E=br.ents,N=E.length,RH=19,CW=112,W=CW*5+10,H=N*RH+22,T=20;
-  let cur=E.map(n=>n),cols=[cur],ln='',tx='';
-  br.w.forEach(r=>{cur=r.map((w,k)=>w==null?'':cur[2*k+w]);cols.push(cur)});
-  const L=cols.length,lab=cols.map((_,ci)=>ci===0?'出場':ci===L-1?'優勝':ci===L-2?'決勝':ci===L-3?'準決勝':L===5&&ci===1?'2回戦':'準々決勝');
-  cols.forEach((c,ci)=>{const span=Math.pow(2,ci);
-    tx+=`<text x="${ci*CW+2}" y="12" font-size="10" font-weight="700">${lab[ci]}</text>`;
-    c.forEach((nm,j)=>{const mid=T+(j*span+span/2)*RH,y=mid+RH/2-1,x=ci*CW,mine=/田中|高橋|渡辺|山本|佐藤/.test(nm)&&false;
-      ln+=`<line x1="${x}" y1="${y}" x2="${x+CW-8}" y2="${y}" stroke-width="1.4"/>`;
-      const me=nm&&((br.me||[]).includes(nm)||nm===E[0]);
-      tx+=`<text x="${x+3}" y="${y-3}" font-size="11.5" font-weight="${me?800:500}" class="${me?'me':''}">${esc(nm)}</text>`;
-      if(ci<cols.length-1&&j%2===0){const y2=T+((j+1)*span+span/2)*RH+RH/2-1,ym=(y+y2)/2;
-        ln+=`<line x1="${x+CW-8}" y1="${y}" x2="${x+CW-8}" y2="${y2}" stroke-width="1.4"/><line x1="${x+CW-8}" y1="${ym}" x2="${x+CW}" y2="${ym}" stroke-width="1.4"/>`}})});
-  return `<svg class="brk" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">${ln}${tx}</svg>`}
+  const E=br.ents,RH=26,CW=112,BW=CW-22,T=22,cols=bcols(br),L=cols.length;
+  const lab=ci=>ci===0?'出場':ci===L-1?'優勝':ci===L-2?'決勝':ci===L-3?'準決勝':ci===L-4?'準々決勝':(ci+1)+'回戦';
+  const ys=[[]];let row=0;E.forEach((_,i)=>{if(isBye(br,i))row+=0.5;else{row++;ys[0][i]=T+row*RH-RH/2}});
+  E.forEach((_,i)=>{if(isBye(br,i))ys[0][i]=ys[0][i^1]});
+  for(let c=1;c<L;c++){ys[c]=cols[c].map((_,j)=>{const a=ys[c-1][2*j],b=ys[c-1][2*j+1];if(c===1&&isBye(br,2*j))return b;if(c===1&&isBye(br,2*j+1))return a;return(a+b)/2})}
+  const champ=cols[L-1][0]||'',fin=cols[L-2]||[],runner=champ?(fin.find(x=>x&&x!==champ)||''):'',th=(br.third||[]).filter(Boolean);
+  const RX=L*CW+6,W=RX+CW+4,H=Math.max(T+row*RH+6,T+8+(2+Math.max(th.length,1))*31);
+  const isMe=nm=>nm&&((br.me||[]).includes(nm)||nm===E[0]);
+  let ln='',tx='',bx='';
+  cols.forEach((c,ci)=>{tx+=`<text x="${ci*CW+2}" y="12" font-size="10" font-weight="700">${lab(ci)}</text>`;
+    c.forEach((nm,j)=>{if(ci===0&&isBye(br,j))return;const y=ys[ci][j],x=ci*CW,last=ci===L-1;
+      const won=!last&&nm&&cols[ci+1][j>>1]===nm&&!(ci===0&&isBye(br,j^1)),wc=won?' class="wn"':'',me=isMe(nm),tc=`${me?'me':''}${won?' wt':''}`;
+      if(ci===0){const bh=22;bx+=`<rect x="${x+1}" y="${y-bh/2}" width="${BW-1}" height="${bh}" rx="2" fill="none" stroke-width="1.2"${wc}/>`;
+        ln+=`<line x1="${x+BW}" y1="${y}" x2="${x+CW-8}" y2="${y}" stroke-width="1.4"${wc}/>`;
+        tx+=`<text x="${x+BW/2}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="${me||won?800:500}"${Array.from(nm||'').length>7?` textLength="${BW-8}" lengthAdjust="spacingAndGlyphs"`:''} class="${tc}">${esc(nm)}</text>`}
+      else{const bh=22,bw=last?CW-8:BW;
+        bx+=(last?`<rect x="${x}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="3" fill="none" class="gl1" stroke-width="7"/><rect x="${x}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="3" fill="none" class="gl2" stroke-width="3.5"/>`:'')+`<rect x="${x}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="2" fill="none" stroke-width="${last?1.8:1.2}"${last?' class="gl3"':wc}/>`;
+        tx+=`<text x="${x+bw/2}" y="${y+4}" text-anchor="middle" font-size="${last?12:11}" font-weight="${me||won||last?800:500}"${Array.from(nm||'').length>(last?8:7)?` textLength="${bw-8}" lengthAdjust="spacingAndGlyphs"`:''} class="${tc}${last&&nm?' wt':''}">${esc(nm)}</text>`;
+        if(!last)ln+=`<line x1="${x+bw}" y1="${y}" x2="${x+CW-8}" y2="${y}" stroke-width="1.4"${wc}/>`}
+      if(!last){const yp=ys[ci+1][j>>1];if(yp!==y)ln+=`<line x1="${x+CW-8}" y1="${y}" x2="${x+CW-8}" y2="${yp}" stroke-width="1.4"${wc}/>`;
+        if(j%2===0||(ci===0&&isBye(br,j-1))){const wn=cols[ci+1][j>>1]&&!(ci===0&&(isBye(br,j)||isBye(br,j^1)));ln+=`<line x1="${x+CW-8}" y1="${yp}" x2="${x+CW}" y2="${yp}" stroke-width="1.4"${wn?' class="wn"':''}/>`}}})});
+  const rk=[['優勝',champ],['準優勝',runner]].concat((th.length?th:['']).map(n=>['三位',n]));
+  tx+=`<text x="${RX}" y="12" font-size="10" font-weight="700">順位</text>`;
+  rk.forEach(([l,n],i)=>{const y=T+6+i*31;
+    tx+=`<text x="${RX}" y="${y+4}" font-size="10" font-weight="700">${l}</text>`;
+    bx+=(i===0?`<rect x="${RX+34}" y="${y-11.5}" width="${CW-36}" height="${23}" rx="3" fill="none" class="gl1" stroke-width="7"/><rect x="${RX+34}" y="${y-11.5}" width="${CW-36}" height="23" rx="3" fill="none" class="gl2" stroke-width="3.5"/>`:'')+`<rect x="${RX+34}" y="${y-11.5}" width="${CW-36}" height="23" rx="2" fill="none" stroke-width="1.2"${i===0?' class="gl3"':''}/>`;
+    tx+=`<text x="${RX+34+(CW-36)/2}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800"${Array.from(n||'').length>6?` textLength="${CW-44}" lengthAdjust="spacingAndGlyphs"`:''} class="${isMe(n)?'me':''}">${esc(n)}</text>`});
+  return `<svg class="brk" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">${ln}${bx}${tx}</svg>`}
 const indWL=p=>{const c=indStat(p);return `${c.w}勝${c.l}敗${c.d?c.d+'分':''}`};
 function leagueHtml(l){
   const k='lg'+l.id,me=lstats(l).find(x=>x.n===l.team);
@@ -302,7 +333,7 @@ function leagueHtml(l){
   const oth=l.games.filter(g=>!g.m).map(g=>{const n=gnum(g);return `<div class="sub">${esc(g.a)} 対 ${esc(g.b)}　${n.aw}勝${n.ap}本 - ${n.bw}勝${n.bp}本</div>`}).join('');
   return `<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>リーグ戦　${esc(l.name)}</span>${me&&me.rank?`<span class="cp y">${me.rank}位</span>`:''}</summary>${ltable(l)}${gm.map(matchHtml).join('')}${oth}</details>`}
 function allMine(t){return t.matches.concat((t.leagues||[]).flatMap(l=>l.games.filter(g=>g.m).map(g=>g.m)))}
-function viewDetail(t){
+function viewDetail(t){syncAll(t);
   const ls=t.leagues||[],teams=[...new Set(t.matches.map(m=>m.team).concat(ls.map(l=>l.team)))],inds=t.ind||[],keys=teams.concat(inds.map(p=>'個:'+p.n)),lab=x=>x.startsWith('個:')?'個人戦　'+x.slice(2):x;
   let h=`<button data-a="back" style="margin-bottom:6px">← 大会の一覧</button><div class="box sky" style="margin-top:4px"><b>${esc(t.name)}</b><div class="sub">${fd(t.date)}　${allMine(t).length}試合</div></div>`;
   h+=`<details class="gr" data-g="meta${esc(t.id)}"><summary><span>大会の名前・日付を直す、削除</span></summary><div style="padding:8px 4px"><input data-e="tname" aria-label="大会名" value="${esc(t.name)}" style="${inpS}"><input type="date" data-e="tdate" aria-label="日付" value="${esc(t.date)}" style="${inpS};margin-top:6px"><button data-a="tdel" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='t'+t.id?'本当に削除':'この大会を削除'}</button></div></details>`;
@@ -319,8 +350,22 @@ function viewDetail(t){
     h+=`<details class="tf" data-g="${esc(k)}"${OPEN[k]!==false?' open':''}><summary><span>${esc(tm)}</span><span class="cp">${w}勝${l}敗${d?d+'分':''}</span></summary>${tl.map(leagueHtml).join('')}${tl.length&&ms.length?'<div class="sub" style="margin:8px 0 0">トーナメント戦</div>':''}${ms.map(matchHtml).join('')}${(t.brk||[]).filter(b=>b.team===tm&&b.ents&&b.ents.length).map(b=>`<div class="sub" style="margin:8px 0 0">トーナメント表</div><div class="stw">${bracket(b)}</div>`).join('')}</details>`});
   return h}
 const PLC=['優勝','準優勝','3位','ベスト8','ベスト16','予選リーグ敗退','1回戦敗退'];
-const brSizes=[0,4,8,16,32];
-function brInit(me,n){const w=[];for(let m=n/2;m>=1;m/=2)w.push(Array(m).fill(null));return{me:[me],ents:[me].concat(Array(n-1).fill('')),w}}
+const brSizes=[0,...Array.from({length:19},(_,i)=>i+2)];
+function seedOrder(P){let a=[1];while(a.length<P){const n=a.length*2;a=a.flatMap(x=>[x,n+1-x])}return a}
+function brInit(me,n){let P=2;while(P<n)P*=2;const w=[];for(let m=P/2;m>=1;m/=2)w.push(Array(m).fill(null));const od=seedOrder(P);return{me:[me],ents:[me].concat(Array(P-1).fill('')),bye:od.map(x=>x>n),w}}
+const isBye=(br,i)=>!!(br.bye&&br.bye[i]);
+const brN=br=>br&&br.ents?br.ents.filter((_,i)=>!isBye(br,i)).length:0;
+function syncBr(br,list){if(!br||!br.ents||!br.w)return false;let ch=false;const R=br.w.length,E=br.ents;
+  list.slice().sort((a,b)=>a.no-b.no).forEach(m=>{const r=(+m.no||0)-1;if(r<0||r>=R||(m.res!=='w'&&m.res!=='l'))return;
+    if(br.w.slice(0,r).some((x,rr)=>x[0]===1&&!(rr===0&&isBye(br,1))))return;
+    for(let rr=0;rr<r;rr++)if(br.w[rr][0]==null&&!(rr===0&&isBye(br,1))){br.w[rr][0]=0;ch=true}
+    if(r===0){if(!E[1]&&!isBye(br,1)&&m.opp){E[1]=m.opp;ch=true}}
+    else{const lo=1<<r,hi=1<<(r+1);let s=-1;for(let i=lo;i<hi;i++)if(E[i]&&nz(E[i])===nz(m.opp))s=i;
+      if(s>=0)for(let rr=0;rr<r;rr++){const node=s>>(rr+1),side=(s>>rr)&1;if(br.w[rr][node]==null&&!(rr===0&&(isBye(br,2*node)||isBye(br,2*node+1)))){br.w[rr][node]=side;ch=true}}}
+    if(br.w[r][0]==null){br.w[r][0]=m.res==='w'?0:1;ch=true}});
+  return ch}
+function syncAll(t){let ch=false;(t.brk||[]).forEach(b=>{if(b.ents&&b.ents.length)ch=syncBr(b,t.matches.filter(m=>m.team===b.team&&!m.lg).map(m=>({no:m.no,opp:m.opp,res:calc(m).res})))||ch});
+  (t.ind||[]).forEach(p=>{if(p.br)ch=syncBr(p.br,(p.ms||[]).map(m=>({no:m.no,opp:m.opp,res:indRes(m)})))||ch});if(ch)save()}
 const rdName=(r,L)=>{const f=L-1-r;return f===0?'決勝':f===1?'準決勝':f===2?'準々決勝':(r+1)+'回戦'};
 const inpS='width:100%;min-height:44px;font:inherit;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)';
 function editHtml(t,cur){
@@ -332,16 +377,19 @@ function editHtml(t,cur){
 <input list="plc" data-e="place" placeholder="結果（例：優勝、3位、ベスト8）" aria-label="結果" value="${esc(place)}" style="${inpS}"><datalist id="plc">${PLC.map(x=>`<option value="${x}">`).join('')}</datalist>`;
   const lgOnly=isP&&ent&&ent.lg&&!(ent.ms&&ent.ms.length);
   if(!lgOnly){
-    const n=br&&br.ents?br.ents.length:0;
+    const n=brN(br);
     h+=`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sub">トーナメント表</span><select data-e="bsize" aria-label="人数" style="min-height:44px;font:inherit">${brSizes.map(x=>`<option value="${x}"${x===n?' selected':''}>${x?x+(isP?'人':'チーム'):'なし'}</option>`).join('')}</select></div>`;
     if(n){
-      h+=`<div class="sub" style="margin-top:6px">出場者を、上から順に入れます。1つ目は自分です。隣り合う2つが1回戦で対戦します。</div>`;
-      h+=br.ents.map((x,i)=>`<input data-e="ent" data-i="${i}" aria-label="${i+1}番目" placeholder="${i+1}" value="${esc(x)}"${i===0?' readonly':''} style="${inpS};min-height:40px;margin-top:4px">`).join('');
-      const cols=bcols(br),L=br.w.length;
-      h+=`<div class="sub" style="margin-top:8px">勝った方を押します。もう一度押すと、取り消します。</div>`;
-      br.w.forEach((row,r)=>{h+=`<div style="font-weight:700;margin-top:6px">${rdName(r,L)}</div>`;
-        row.forEach((w,k)=>{const a=cols[r][2*k]||'（未入力）',b=cols[r][2*k+1]||'（未入力）',on='background:var(--gbg);border:2px solid var(--gb);font-weight:700';
-          h+=`<div style="display:flex;gap:6px;margin:3px 0"><button data-a="win" data-r="${r}" data-k="${k}" data-v="0" style="flex:1;${w===0?on:''}">${esc(a)}</button><button data-a="win" data-r="${r}" data-k="${k}" data-v="1" style="flex:1;${w===1?on:''}">${esc(b)}</button></div>`})});
+      const cols=bcols(br),L=br.w.length,C1=L+1,lb=[...Array(C1).keys()].map(ci=>ci===0?'出場':ci===C1-1?'優勝':ci===C1-2?'決勝':ci===C1-3?'準決勝':ci===C1-4?'準々決勝':(ci+1)+'回戦');
+      h+=`<div class="sub" style="margin-top:6px">1回戦の相手を入れます（一番上は自分です）。「不戦」はシードで相手がいない枠で、押すと切り替わります。2回戦から先は、枠の中で勝った方を選びます。スコアアプリで入れた自分の試合は、自動で入ります。</div><div class="bke"><div class="bkg" style="grid-template-columns:170px repeat(${L},128px);grid-template-rows:22px ${br.ents.map((_,i)=>isBye(br,i)?'30px':'42px').join(' ')}">`;
+      lb.forEach((t,ci)=>{h+=`<div class="bkl" style="grid-column:${ci+1};grid-row:1">${t}</div>`});
+      br.ents.forEach((x,i)=>{const by=isBye(br,i);h+=`<div class="bkr" style="grid-column:1;grid-row:${i+2}">${by?`<span class="bkb">不戦</span>`:`<input data-e="ent" data-i="${i}" aria-label="${i+1}番目" placeholder="${i+1}" value="${esc(x)}"${i===0?' readonly':''} class="bki">`}${i?`<button class="bkt" data-a="bye" data-i="${i}" aria-label="${i+1}番目の不戦を切り替え">${by?'＋':'不戦'}</button>`:''}</div>`});
+      br.w.forEach((rw,r)=>{const span=Math.pow(2,r+1);rw.forEach((w,k)=>{const a=cols[r][2*k],b=cols[r][2*k+1],gr=`grid-column:${r+2};grid-row:${k*span+2} / span ${span}`;
+        if(r===0&&(isBye(br,2*k)||isBye(br,2*k+1))){h+=`<div class="bks bkf" style="${gr}">${esc(cols[1][k]||'')}</div>`;return}
+        h+=`<select data-e="bw" data-r="${r}" data-k="${k}" aria-label="${lb[r+1]}に進む方" class="bks${w!=null?' on':''}" style="${gr}"><option value="">${a||b?'勝者を選ぶ':'（未定）'}</option>${a?`<option value="0"${w===0?' selected':''}>${esc(a)}</option>`:''}${b?`<option value="1"${w===1?' selected':''}>${esc(b)}</option>`:''}</select>`})});
+      h+=`</div></div>`;
+      const ch=cols[L]&&cols[L][0],fn=cols[L-1]||[],ru=ch?(fn.find(x=>x&&x!==ch)||''):'',cand=[...new Set(br.ents.filter(x=>x&&x!==ch&&x!==ru))],t3=br.third||[];
+      h+=`<div style="font-weight:700;margin-top:10px">三位</div><div class="sub">三位決定戦がないときは、2つとも選びます。</div>`+[0,1].map(i=>`<select data-e="b3" data-i="${i}" aria-label="三位${i+1}" style="${inpS};margin-top:4px"><option value="">（なし）</option>${cand.map(x=>`<option${t3[i]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`).join('');
     }
   }
   return h+`</div>`}
@@ -354,26 +402,32 @@ function memberTable(ms){
   const RS=rosterSet(),L=Object.values(P).filter(p=>inRoster(p.n,RS)).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
   return `<div class="pm"><div class="hd">本日の選手成績</div><table class="pl pm2"><tr><th>選手</th><th>試合</th><th>勝</th><th>負</th><th>分</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table></div>`}
 function viewPrintInd(t,name){
-  const p=(t.ind||[]).find(x=>'個:'+x.n===name);if(!p)return '';
-  let h=`<div class="pv"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pback">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
+  const p=(t.ind||[]).find(x=>'個:'+x.n===name);if(!p)return '';const HB=!!(p.br&&p.br.ents&&p.br.ents.length);
+  let h=`<div class="pv"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pback">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div>${HB?`<button data-a="pbrk" class="noprint" style="width:100%;margin-bottom:8px">トーナメント表だけのPDFへ →</button>`:''}<div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
 <div class="pvh"><div class="ph2"><span>${esc(t.name)}</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(p.n)}　<span style="font-size:.8rem">個人戦</span></span><span class="res">結果　${pplace(p)?esc(pplace(p))+'　／　':''}戦績 ${indWL(p)}</span></div></div>`;
   const blk=m=>`<div class="pm"><div class="hd" style="font-size:.8rem"><span class="ell">${esc(m.round)} ${esc(m.time)} 対 ${esc(m.opp)}${m.aff?'（'+esc(m.aff)+'）':''}</span><span class="rr ${indRes(m)}"> ${m.tb&&indRes(m)==='d'?esc(m.tb):RT[indRes(m)]}</span></div>${indTable(m,p.n)}</div>`;
   const ms=pms(p);for(let i=0;i<ms.length;i+=8)h+=`<div class="pg">${ms.slice(i,i+8).map(blk).join('')}</div>`;
   if(p.lg)h+=`<div class="pg"><div class="pm" style="grid-column:1/-1"><div class="hd">リーグ戦　${esc(p.lg.name)}</div>${iltable(p.lg)}</div></div>`;
-  if(p.br&&p.br.ents&&p.br.ents.length)h+=`<div class="pg"><div class="pm" style="grid-column:1/-1"><div class="hd">トーナメント表</div>${bracket(p.br)}</div></div>`;
   return h+`</div>`}
-function viewPrint(t,tm){
+function viewBrk(t,tm){syncAll(t);
+  const isP=tm.startsWith('個:'),nm=isP?tm.slice(2):tm,en=isP?(t.ind||[]).find(x=>x.n===nm):(t.brk||[]).find(b=>b.team===nm),br=isP?(en&&en.br):en;
+  if(!br||!br.ents||!br.ents.length)return '';
+  const place=en&&en.place||'';
+  return `<style>@media print{@page{size:A4 landscape;margin:10mm}}body.pdfmode .pvl{width:1060px}.pvl .pg{grid-template-columns:1fr!important}.pvl .brk{width:100%;height:auto;max-height:158mm}@media print{.pvl .brk{max-height:158mm}}
+</style><div class="pv pvl"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pbrk0">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
+<div class="pvh"><div class="ph2"><span>${esc(t.name)}　トーナメント表</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(nm)}${isP?'　<span style="font-size:.8rem">個人戦</span>':''}</span><span class="res">${place?'結果　'+esc(place):''}</span></div></div>
+<div class="pg"><div class="pm" style="grid-column:1/-1">${bracket(br)}</div></div></div>`}
+function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
   if(tm.startsWith('個:'))return viewPrintInd(t,tm);
   const tl=(t.leagues||[]).filter(l=>l.team===tm);
   const all=t.matches.filter(m=>m.team===tm).concat(tl.flatMap(l=>l.games.filter(g=>g.m).map(g=>g.m))).sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:a.no-b.no);
   const cs=all.map(calc),w=cs.filter(c=>c.res==='w').length,l=cs.filter(c=>c.res==='l').length,d=cs.length-w-l;
-  const ranks0=tl.map(lg=>{const me=lstats(lg).find(x=>x.n===tm);return 'リーグ戦 '+`${esc(lg.name)}　${me&&me.rank?me.rank+'位':'未定'}`}),bk=(t.brk||[]).find(b=>b.team===tm);if(bk&&bk.place)ranks0.push('トーナメント '+esc(bk.place));
-  let h=`<div class="pv"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pback">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div><div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
+  const ranks0=tl.map(lg=>{const me=lstats(lg).find(x=>x.n===tm);return 'リーグ戦 '+`${esc(lg.name)}　${me&&me.rank?me.rank+'位':'未定'}`}),bk=(t.brk||[]).find(b=>b.team===tm);if(bk&&bk.place)ranks0.push('トーナメント '+esc(bk.place));const HB=!!(bk&&bk.ents&&bk.ents.length);
+  let h=`<div class="pv"><div class="noprint" style="display:flex;gap:6px;margin-bottom:8px"><button data-a="pback">← 戻る</button><button data-a="pdfshare" style="flex:1;background:var(--ink);color:var(--surf);font-weight:700">PDFを作って共有</button><button data-a="printgo">印刷</button></div>${HB?`<button data-a="pbrk" class="noprint" style="width:100%;margin-bottom:8px">トーナメント表だけのPDFへ →</button>`:''}<div id="pdfmsg" class="noprint sub" style="margin-bottom:6px" aria-live="polite"></div>
 <div class="pvh"><div class="ph2"><span>${esc(t.name)}</span><span class="pd">${fd(t.date)}</span></div><div class="ph3"><span class="tn">${esc(tm)}</span><span class="res">結果　${ranks0.join('　')}${ranks0.length?'　／　':''}戦績 ${w}勝${l}敗${d?d+'分':''}</span></div></div>`;
   const blk=m=>`<div class="pm"><div class="hd"><span class="ell">第${KJ[all.indexOf(m)]||all.indexOf(m)+1}試合　${esc(m.time)}　対 ${esc(m.opp)}</span><span class="rr ${calc(m).res}">　${RT[calc(m).res]}</span></div>${table(m)}</div>`;
   for(let i=0;i<all.length;i+=6)h+=`<div class="pg">${all.slice(i,i+6).map(blk).join('')}</div>`;
   h+=`<div class="pg pgl">${tl.map(lg=>`<div class="pm"><div class="hd">リーグ戦　${esc(lg.name)}</div>${ltable(lg,true)}</div>`).join('')}${memberTable(all)}</div>`;
-  if(bk&&bk.ents&&bk.ents.length)h+=`<div class="pg"><div class="pm" style="grid-column:1/-1"><div class="hd">トーナメント表</div>${bracket(bk)}</div></div>`;
   h+=`</div>`;
   return h}
 let PDFB=null,PDFN='kendo.pdf';
@@ -381,12 +435,12 @@ async function pdfBuild(){
   const root=document.documentElement,prev=root.dataset.theme;root.dataset.theme='light';document.body.classList.add('pdfmode');
   try{
     const els=[...document.querySelectorAll('.pv .pvh, .pv .pg')];
-    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-    const PW=186,PH=273,X=12;let y=12;
+    const LS=!!(PRINT&&PRINT.brk),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LS?'l':'p'});
+    const PW=LS?277:186,PH=LS?168:273,X=LS?10:12,YM=LS?200:285;let y=LS?10:12;
     for(const el of els){
-      const c=await window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:820});
+      const c=await window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:LS?1120:820});
       let w=PW,h=w*c.height/c.width;if(h>PH){w=w*PH/h;h=PH}
-      if(y+h>285){pdf.addPage();y=12}
+      if(y+h>YM){pdf.addPage();y=12}
       pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',X,y,w,h);y+=h+4}
     return pdf.output('blob')
   }finally{if(prev===undefined)delete root.dataset.theme;else root.dataset.theme=prev;document.body.classList.remove('pdfmode')}}
@@ -394,7 +448,7 @@ async function doPdf(){
   const t=data().find(x=>x.id===PRINT.tid),msg=$('pdfmsg');
   if(!window.html2canvas||!window.jspdf){msg.textContent='PDFの部品を読み込めませんでした。ネットにつないで、開き直してください。';return}
   msg.textContent='PDFを作成中…（数秒かかります）';
-  try{PDFB=await pdfBuild();PDFN=(t.date+'_'+t.name+'_'+PRINT.team+'.pdf').replace(/[\\/:*?"<>|\s]+/g,'_')}
+  try{PDFB=await pdfBuild();PDFN=(t.date+'_'+t.name+'_'+PRINT.team+(PRINT.brk?'_トーナメント表':'')+'.pdf').replace(/[\\/:*?"<>|\s]+/g,'_')}
   catch(e){msg.textContent='PDFを作れませんでした。もう一度お試しください。';return}
   shareNow(true)}
 async function shareNow(auto){
@@ -443,9 +497,11 @@ $('main').addEventListener('change',e=>{
   const en=entOf(tour,TF,true);if(!en)return;const isP=TF.startsWith('個:');
   if(k==='bsize'){const n=+t.value,me=isP?TF.slice(2):TF;
     if(!n){if(isP)delete en.br;else{en.ents=[];en.w=[]}}
-    else{const b=brInit(me,n);if(isP)en.br=b;else{en.ents=b.ents;en.w=b.w;en.me=b.me}}
+    else{const b=brInit(me,n);if(isP)en.br=b;else{en.ents=b.ents;en.w=b.w;en.me=b.me;en.bye=b.bye}}
     save();render()}
-  else if(k==='ent'){const b=isP?en.br:en;if(b){b.ents[+t.dataset.i]=t.value;save();render()}}});
+  else if(k==='ent'){const b=isP?en.br:en;if(b){b.ents[+t.dataset.i]=t.value;save();render()}}
+  else if(k==='bw'){const bb=isP?en.br:en;if(bb){const r=+t.dataset.r,kk=+t.dataset.k,v=t.value===''?null:+t.value;if(bb.w[r][kk]!==v){bb.w[r][kk]=v;for(let rr=r+1;rr<bb.w.length;rr++)bb.w[rr][kk>>(rr-r)]=null}save();render()}}
+  else if(k==='b3'){const b=isP?en.br:en;if(b){b.third=b.third||[];b.third[+t.dataset.i]=t.value;save();render()}}});
 
 const bkMsg=x=>{const m=$('bkmsg');if(m)m.textContent=x};
 async function bkWrite(){
@@ -470,10 +526,15 @@ $('main').addEventListener('click',e=>{
   else if(a==='back'){SEL=null;render()}
   else if(a==='print'){PRINT={tid:SEL,team:TF};render();window.scrollTo(0,0)}
   else if(a==='pback'){PRINT=null;render()}
+  else if(a==='pbrk'){PRINT.brk=true;PDFB=null;render();window.scrollTo(0,0)}
+  else if(a==='pbrk0'){PRINT.brk=false;PDFB=null;render();window.scrollTo(0,0)}
   else if(a==='win'){const tour=data().find(x=>x.id===SEL),en=tour&&entOf(tour,TF,false);if(!en)return;const bb=TF.startsWith('個:')?en.br:en;if(!bb)return;
     const r=+b.dataset.r,k=+b.dataset.k,v=+b.dataset.v;bb.w[r][k]=bb.w[r][k]===v?null:v;
     for(let rr=r+1;rr<bb.w.length;rr++)bb.w[rr][k>>(rr-r)]=null;
     save();render()}
+  else if(a==='bye'){const tour=data().find(x=>x.id===SEL),en=tour&&entOf(tour,TF,false);if(!en)return;const bb=TF.startsWith('個:')?en.br:en;if(!bb)return;
+    const i=+b.dataset.i;bb.bye=bb.bye||bb.ents.map(()=>false);bb.bye[i]=!bb.bye[i];if(bb.bye[i]){bb.ents[i]='';if(bb.bye[i^1])bb.bye[i^1]=false}
+    for(let rr=0;rr<bb.w.length;rr++)bb.w[rr][i>>(rr+1)]=null;save();render()}
   else if(a==='tdel'){const k='t'+SEL;if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}
     DB=DB.filter(x=>x.id!==SEL);ARM='';SEL=null;TF='';save();render()}
   else if(a==='bkout'){bkWrite()}
