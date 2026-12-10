@@ -128,7 +128,7 @@ body.pdfmode details[open]>summary{box-shadow:none!important}
 <script>if(window.self!==window.top)document.documentElement.classList.add("emb")</script>
 <h1>剣道スコア</h1>
 <div class="tabs" role="tablist">
-  <button data-t="k">個人戦</button><button data-t="d">団体戦</button><button data-t="e">出場・チーム</button>
+  <button data-t="e">出場・チーム</button><button data-t="d">団体戦</button><button data-t="k">個人戦</button>
 </div>
 <div id="main"></div>
 
@@ -361,7 +361,7 @@ function resG(lg,x,y){
     const me=m.col==='r'?r0:w0,op=m.col==='r'?w0:r0;
     if(m.kn)kres=kres===null?'d':(kres===m.col?'me':'op');
     if(T.my){A=me;B=op}else{A=op;B=me;if(kres==='me')kres='op';else if(kres==='op')kres='me'}}
-  else if(g.done){A={w:+g.wa||0,p:+g.pa||0};B={w:+g.wb||0,p:+g.pb||0};if(lg.kn){A.rem=+g.ra||0;B.rem=+g.rb||0;kres=A.rem!==B.rem?(A.rem>B.rem?'me':'op'):null}}
+  else if(g.done){A={w:+g.wa||0,p:+g.pa||0};B={w:+g.wb||0,p:+g.pb||0};}
   else return null;
   if(flip){const t=A;A=B;B=t;if(kres==='me')kres='op';else if(kres==='op')kres='me'}
   const res=kres?(kres==='me'?'a':kres==='op'?'b':'d'):(A.w!==B.w?(A.w>B.w?'a':'b'):A.p!==B.p?(A.p>B.p?'a':'b'):'d');
@@ -371,7 +371,7 @@ function statsL(lg){
   for(let i=0;i<st.length;i++)for(let j=i+1;j<st.length;j++){const r=resG(lg,st[i].t,st[j].t);if(!r)continue;
     st[i].wn+=r.a.w;st[i].pt+=r.a.p;st[j].wn+=r.b.w;st[j].pt+=r.b.p;st[i].rm+=r.a.rem||0;st[j].rm+=r.b.rem||0;
     if(r.res==='a'){st[i].w++;st[j].l++}else if(r.res==='b'){st[j].w++;st[i].l++}else{st[i].d++;st[j].d++}}
-  const key=x=>lg.kn?[x.w,x.rm,x.wn,x.pt]:[x.w,x.d,x.wn,x.pt],cmp=(a,b)=>{const p=key(a),q=key(b);for(let i=0;i<4;i++)if(p[i]!==q[i])return q[i]-p[i];return 0};
+  const key=x=>[x.w,x.d,x.wn,x.pt],cmp=(a,b)=>{const p=key(a),q=key(b);for(let i=0;i<4;i++)if(p[i]!==q[i])return q[i]-p[i];return 0};
   const ord=st.filter(x=>x.w+x.l+x.d>0).sort(cmp);
   ord.forEach((x,i)=>{if(i>0&&cmp(ord[i-1],x)===0){x.rank=ord[i-1].rank;x.tie=true;ord[i-1].tie=true}else x.rank=i+1});
   st.forEach(x=>{if(x.t.rk)x.rank=+x.t.rk});
@@ -383,19 +383,19 @@ function tableL(lg){
   const n=lg.teams.length,st=statsL(lg);
   const diag='<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   const shape=r=>r==='a'?'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="46" ry="48" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':r==='d'?'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="12" y="4" width="76" height="92" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':'<svg class="lsh" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,2 98,98 2,98" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
-  let h=`<div class="stw"><div class="stg lgt" style="grid-template-columns:3.8em repeat(${n},minmax(${lg.kn?'3.4em':'2.6em'},1fr)) repeat(${lg.kn?5:6},2.3em)">`;
-  h+=`<div class="gc h" style="position:relative">${diag}</div>`+lg.teams.map(t=>`<div class="gc h">${esc(shL(lg,t))}</div>`).join('')+(lg.kn?['勝','残人数','勝者','本数','順位']:['勝','敗','引','勝者','本数','順位']).map((x,k)=>`<div class="gc h${x==='順位'?' rk':''}${k<(lg.kn?1:3)?' gw':''}">${x}</div>`).join('');
+  let h=`<div class="stw"><div class="stg lgt" style="grid-template-columns:3.8em repeat(${n},minmax(2.6em,1fr)) repeat(6,2.3em)">`;
+  h+=`<div class="gc h" style="position:relative">${diag}</div>`+lg.teams.map(t=>`<div class="gc h">${esc(shL(lg,t))}</div>`).join('')+['勝','敗','引','勝者','本数','順位'].map((x,k)=>`<div class="gc h${x==='順位'?' rk':''}${k<3?' gw':''}">${x}</div>`).join('');
   lg.teams.forEach((ti,i)=>{
     h+=`<div class="gc l2" style="writing-mode:horizontal-tb;font-size:.7rem">${esc(shL(lg,ti))}</div>`;
     lg.teams.forEach((tj,j)=>{
       if(i===j){h+=`<div class="gc t" style="position:relative">${diag}</div>`;return}
       const r=resG(lg,ti,tj);
-      if(lg.kn){const no=lgNo(lg,i,j),gk=lg.games[ti.id+'|'+tj.id]||lg.games[tj.id+'|'+ti.id],m=gk&&gk.mid&&DM[FMT].find(z=>z.id===gk.mid);
+      if(false){const no=lgNo(lg,i,j),gk=lg.games[ti.id+'|'+tj.id]||lg.games[tj.id+'|'+ti.id],m=gk&&gk.mid&&DM[FMT].find(z=>z.id===gk.mid);
         const col=m?kcol(m,ti):'';
         h+=`<div class="gc t" style="position:relative;min-height:5.6em"><span class="lno">${KN[no-1]||no}${col}</span>${r?`<span style="opacity:.3">${shape(r.res)}</span><div class="lk"><span>残${r.a.rem||0}</span><span>者${r.a.w}</span><span>本${r.a.p}</span></div>`:''}</div>`;return}
       h+=`<div class="gc t" style="position:relative;min-height:3.4em">${r?shape(r.res)+`<div class="lc"><b>${r.a.p}</b><i></i><b>${r.a.w}</b></div>`:''}</div>`});
     const s=st[i],pl=s.w+s.l+s.d>0;
-    h+=(lg.kn?[pl?s.w:'',pl?s.rm:'',pl?s.wn:'',pl?s.pt:'']:[pl?s.w:'',pl?s.l:'',pl?s.d:'',pl?s.wn:'',pl?s.pt:'']).map((x,k)=>`<div class="gc${k<(lg.kn?1:3)?' gw':''}">${x}</div>`).join('')+`<div class="gc rk" style="font-weight:800">${s.rank}${s.tie&&!s.t.rk?'<br><span style="font-size:.55rem">代表戦</span>':''}</div>`;
+    h+=[pl?s.w:'',pl?s.l:'',pl?s.d:'',pl?s.wn:'',pl?s.pt:''].map((x,k)=>`<div class="gc${k<3?' gw':''}">${x}</div>`).join('')+`<div class="gc rk" style="font-weight:800">${s.rank}${s.tie&&!s.t.rk?'<br><span style="font-size:.55rem">代表戦</span>':''}</div>`;
   });
   return h+`</div></div>`}
 function gameL(lg,ti,tj,no){
@@ -407,14 +407,14 @@ function gameL(lg,ti,tj,no){
   if(mine){const m=g.mid&&DM[FMT].find(z=>z.id===g.mid);
     h+=m?matchD(m):`<button class="pri" data-a="lgm" data-lid="${lg.id}" data-key="${key}" data-no="${no}" style="width:100%">この試合を入力する</button>`}
   else{const inp=(k,l)=>`<input type="number" inputmode="numeric" min="0" max="20" class="t" data-fl="num" data-lid="${lg.id}" data-key="${key}" data-k="${k}" aria-label="${l}" value="${esc(g[k])}" style="width:3.6em;margin:0;padding:6px;text-align:center"${g.done?' disabled':''}>`;
-    const fr=(t,pk,wk,rk)=>`<div style="text-align:center"><div class="sub" style="font-size:.7rem">${esc(shL(lg,t))}</div>${inp(pk,'本数 '+tnL(lg,t))}<div style="border-top:2px solid var(--ink);margin:3px auto;width:70%"></div>${inp(wk,'勝者数 '+tnL(lg,t))}${lg.kn?`<div class="sub" style="font-size:.7rem;margin-top:3px">残人数</div>${inp(rk,'残人数 '+tnL(lg,t))}`:''}</div>`;
-    h+=`<div class="tr" style="justify-content:center;gap:10px">${fr(ti,'pa','wa','ra')}<span class="sub">対</span>${fr(tj,'pb','wb','rb')}<button data-a="lgdone" data-lid="${lg.id}" data-key="${key}"${g.done?'':' class="pri"'}>${g.done?'修正':'確定'}</button></div><div class="sub" style="text-align:center">上が本数、下が勝者数${lg.kn?'、一番下が残人数':''}</div>`;
+    const fr=(t,pk,wk,rk)=>`<div style="text-align:center"><div class="sub" style="font-size:.7rem">${esc(shL(lg,t))}</div>${inp(pk,'本数 '+tnL(lg,t))}<div style="border-top:2px solid var(--ink);margin:3px auto;width:70%"></div>${inp(wk,'勝者数 '+tnL(lg,t))}</div>`;
+    h+=`<div class="tr" style="justify-content:center;gap:10px">${fr(ti,'pa','wa','ra')}<span class="sub">対</span>${fr(tj,'pb','wb','rb')}<button data-a="lgdone" data-lid="${lg.id}" data-key="${key}"${g.done?'':' class="pri"'}>${g.done?'修正':'確定'}</button></div><div class="sub" style="text-align:center">上が本数、下が勝者数</div>`;
     if(r)h+=`<div class="sub" style="font-weight:700">${r.res==='a'?esc(tnL(lg,ti))+' の勝ち':r.res==='b'?esc(tnL(lg,tj))+' の勝ち':'引き分け'}</div>`}
   return h+`</div>`}
 function lgFrame(lg){
   const k='LG'+lg.id,n=lg.teams.length;
   let h=`<details class="tf" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${esc(lg.name||'リーグ')}</span><span class="cp">${n}チーム</span></summary>
-<input class="t" data-fl="name" data-lid="${lg.id}" placeholder="リーグ名（例：Aブロック）" aria-label="リーグ名" value="${esc(lg.name)}" style="margin:0 0 8px"><select class="t" data-a="lkn" data-lid="${lg.id}" aria-label="試合の形式" style="margin:0 0 8px"><option value="0"${lg.kn?'':' selected'}>通常（先鋒〜大将の順）</option><option value="1"${lg.kn?' selected':''}>勝ち抜き（残人数で順位）</option></select>`;
+<input class="t" data-fl="name" data-lid="${lg.id}" placeholder="リーグ名（例：Aブロック）" aria-label="リーグ名" value="${esc(lg.name)}" style="margin:0 0 8px"><select class="t" data-a="lkn" data-lid="${lg.id}" aria-label="試合の形式" style="margin:0 0 8px"><option value="0"${lg.kn?'':' selected'}>通常（先鋒〜大将の順）</option><option value="1"${lg.kn?' selected':''}>勝ち抜き</option></select>`;
   h+=lg.teams.map((t,i)=>{const used=lg.teams.filter(z=>z!==t&&z.my).map(z=>z.my);return `<div class="tr" style="flex-wrap:wrap"><select class="t" data-a="ltm" data-lid="${lg.id}" data-tid="${t.id}" aria-label="チーム" style="margin:0;flex:1 1 9em"><option value=""${t.my?'':' selected'}>${i===0&&!t.my&&!TEAMS.length?'他のチーム（名前を入力）':'他のチーム（名前を入力）'}</option>${TEAMS.filter(x=>!used.includes(x.id)).map(x=>`<option value="${x.id}"${x.id===t.my?' selected':''}>${esc(x.name)}（自分）</option>`).join('')}</select>${t.my?'':`<input class="t" data-fl="tn" data-lid="${lg.id}" data-tid="${t.id}" placeholder="チーム名" aria-label="チーム名" value="${esc(t.n)}" style="margin:0;flex:1 1 7em">`}<select data-a="lrk" data-lid="${lg.id}" data-tid="${t.id}" aria-label="順位指定" style="width:5.2em"><option value="">順位自動</option>${lg.teams.map((_,j)=>`<option value="${j+1}"${+t.rk===j+1?' selected':''}>${j+1}位</option>`).join('')}</select><button class="sm" data-a="ltup" data-lid="${lg.id}" data-tid="${t.id}" aria-label="上へ"${i===0?' disabled':''}>▲</button><button class="sm" data-a="ltdn" data-lid="${lg.id}" data-tid="${t.id}" aria-label="下へ"${i===n-1?' disabled':''}>▼</button>${i>1?`<button class="sm" data-a="ltdel" data-lid="${lg.id}" data-tid="${t.id}" style="color:var(--red);border:2px solid var(--red);background:transparent">×</button>`:''}</div>`}).join('');
   h+=`<button class="sm" data-a="ltadd" data-lid="${lg.id}"${n>=8?' disabled':''} style="margin:4px 0 8px">＋ チームを追加</button>`;
   if(n>=2){h+=tableL(lg);let no=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const x=lg.teams[i],y=lg.teams[j];++no;h+=(!lg.games[x.id+'|'+y.id]&&lg.games[y.id+'|'+x.id])?gameL(lg,y,x,no):gameL(lg,x,y,no)}}
@@ -612,14 +612,15 @@ function leagueRecs(lg,k){
   try{
     const out=[];
     lg.teams.filter(t=>t.my).forEach(T=>{
-      const rec={id:lg.id+(out.length?'-'+out.length:''),name:lg.name||'リーグ',team:tnL(lg,T),teams:lg.teams.map(t=>tnL(lg,t)),games:[],rk:{}};
+      const rec={id:lg.id+(out.length?'-'+out.length:''),name:lg.name||'リーグ',team:tnL(lg,T),teams:lg.teams.map(t=>tnL(lg,t)),games:[],rk:{},kn:!!lg.kn};
+      const knx=(ta,tb,m)=>{if(!lg.kn)return {};return{no:lgNo(lg,lg.teams.indexOf(ta),lg.teams.indexOf(tb))};const R=resG(lg,ta,tb),ia=lg.teams.indexOf(ta),ib=lg.teams.indexOf(tb);return{no:lgNo(lg,ia,ib),ar:R?R.a.rem||0:0,br:R?R.b.rem||0:0,ca:m?kcol(m,ta):'',cb:m?kcol(m,tb):''}};
       Object.keys(lg.games).forEach(key=>{
         const g=lg.games[key],[ia,ib]=key.split('|'),ta=lg.teams.find(t=>t.id===ia),tb=lg.teams.find(t=>t.id===ib);if(!ta||!tb)return;
         if(g.mid&&(ta===T||tb===T)){const m=DM[k].find(x=>x.id===g.mid);if(!m||m.st!==2)return;
           const flip=m.my!==T.my,op=ta===T?tb:ta;
-          rec.games.push({a:tnL(lg,T),b:tnL(lg,op),m:flip?mirrorM(m,lg,k):teamMatchRec(m,k)});return}
+          rec.games.push(Object.assign({a:tnL(lg,T),b:tnL(lg,op),m:flip?mirrorM(m,lg,k):teamMatchRec(m,k)},knx(T,op,m)));return}
         const r=resG(lg,ta,tb);if(!r)return;
-        rec.games.push({a:tnL(lg,ta),b:tnL(lg,tb),aw:r.a.w,ap:r.a.p,bw:r.b.w,bp:r.b.p})});
+        const gm=g.mid&&DM[k].find(x=>x.id===g.mid);rec.games.push(Object.assign({a:tnL(lg,ta),b:tnL(lg,tb),aw:r.a.w,ap:r.a.p,bw:r.b.w,bp:r.b.p},knx(ta,tb,gm)))});
       if(lg.kn)statsL(lg).forEach(x=>{if(x.rank)rec.rk[tnL(lg,x.t)]=+x.rank});
       lg.teams.forEach(t=>{if(t.rk)rec.rk[tnL(lg,t)]=+t.rk});
       out.push(rec)});
