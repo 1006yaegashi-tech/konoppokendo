@@ -119,6 +119,8 @@ body.pdfmode .pvl{width:1060px}.pvl .pg{grid-template-columns:1fr!important}.pvl
 .lgt .lno{position:absolute;left:2px;top:1px;font-size:.75em;line-height:1.1;font-weight:700;z-index:1}
 .lgt .lk{position:absolute;right:2px;bottom:2px;width:62%;font-size:.62em;line-height:1.25;font-weight:700;display:flex;flex-direction:column;gap:1px;color:#14213a;z-index:1}
 .lgt .lk span{padding:0 2px;text-align:right}.lgt .lk span:nth-child(1){background:#c9cfe3}.lgt .lk span:nth-child(2){background:#f1deb0}.lgt .lk span:nth-child(3){background:#e7c0d0}
+.dtt{font-size:1.25rem;font-weight:800;margin:6px 2px 2px;line-height:1.3}
+.card2{margin:8px 0}.card2 .card{margin:0}.cact{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.cact button{min-height:36px}.ced{margin-top:6px}
 </style>
 </head>
 <body>
@@ -351,8 +353,7 @@ function leagueHtml(l){
 function allMine(t){return t.matches.concat((t.leagues||[]).flatMap(l=>l.games.filter(g=>g.m).map(g=>g.m)))}
 function viewDetail(t){syncAll(t);
   const ls=t.leagues||[],teams=[...new Set(t.matches.map(m=>m.team).concat(ls.map(l=>l.team)))],inds=t.ind||[],keys=teams.concat(inds.map(p=>'個:'+p.n)),lab=x=>x.startsWith('個:')?'個人戦　'+x.slice(2):x;
-  let h=`<button data-a="back" style="margin-bottom:6px">← 大会の一覧</button><div class="box sky" style="margin-top:4px"><b>${esc(t.name)}</b><div class="sub">${fd(t.date)}　${allMine(t).length}試合</div></div>`;
-  h+=`<details class="gr" data-g="meta${esc(t.id)}"${OPEN['meta'+t.id]?' open':''}><summary><span>大会の名前・日付を直す、削除</span></summary><div style="padding:8px 4px"><input data-e="tname" aria-label="大会名" value="${esc(t.name)}" style="${inpS}"><input type="date" data-e="tdate" aria-label="日付" value="${esc(t.date)}" style="${inpS};margin-top:6px"><button data-a="tdel" style="width:100%;margin-top:8px;color:var(--red);border:2px solid var(--red);background:transparent">${ARM==='t'+t.id?'本当に削除':'この大会を削除'}</button></div></details>`;
+  let h=`<button data-a="back" style="margin-bottom:6px">← 大会の一覧</button><h2 class="dtt">${esc(t.name)}</h2><div class="sub" style="margin:0 2px 10px">${fd(t.date)}　${allMine(t).length}試合</div>`;
   const cur=keys.includes(TF)?TF:'';
   h+=`<select class="sky" data-a="tf" aria-label="チームを選ぶ" style="width:100%;min-height:44px;font:inherit;font-weight:700;border:1px solid;border-radius:8px;padding:0 8px;margin:6px 0"><option value=""${cur?'':' selected'}>すべて（${keys.length}）</option>${keys.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(lab(x))}</option>`).join('')}</select>`;
   h+=cur?`<button class="pri" data-a="print" style="width:100%;margin-bottom:6px;background:var(--ink);color:var(--surf);font-weight:700">PDF用のページを作る（${esc(lab(cur))}）</button>`:'<div class="sub" style="margin-bottom:6px">チームか個人を選ぶと、PDFとトーナメント表が作れます。各チームの一番下の「トーナメント表を作る」からも開けます。</div>';
@@ -446,7 +447,7 @@ function viewPrint(t,tm){syncAll(t);if(PRINT&&PRINT.brk)return viewBrk(t,tm);
   const MT=memberTable(all);if(tl.length||MT)h+=`<div class="pg pgl">${tl.map(lg=>`<div class="pm"><div class="hd">リーグ戦　${esc(lg.name)}</div>${ltable(lg,true)}</div>`).join('')}${MT}</div>`;
   h+=`</div>`;
   return h}
-let PDFB=null,PDFN='kendo.pdf',PVP=[];
+let TED='',PDFB=null,PDFN='kendo.pdf',PVP=[];
 function ovl(html,solid){let o=document.getElementById('ovl');if(!o){o=document.createElement('div');o.id='ovl';document.body.appendChild(o);
   o.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;if(b.dataset.p==='close')ovl('');else if(b.dataset.p==='save'){shareNow(false)}})}
   o.innerHTML=html;o.style.background=solid?'#1c1c1e':'';o.style.display=html?'flex':'none';document.documentElement.style.overflow=html?'hidden':''}
@@ -487,7 +488,9 @@ const bkBox=()=>DEMO?'':`<div class="box sub" style="margin-top:14px">バック�
 function viewList(){
   const L=data().slice().sort((a,b)=>a.date<b.date?1:-1);
   if(!L.length)return `<div class="box sub">まだ記録がありません。スコアアプリで試合を終えて「この大会を記録アプリに保存」を押すと、ここに残ります。<br><button data-a="demo" style="margin-top:8px;font-weight:700">サンプルで見え方を確認する</button></div>`+bkBox();
-  return L.map(t=>{const ts=new Set(t.matches.map(m=>m.team).concat((t.leagues||[]).map(l=>l.team))).size,ni=(t.ind||[]).length;return `<button class="card" data-a="open" data-id="${t.id}"><b>${esc(t.name)}</b><div class="sub">${fd(t.date)}　${ts}チーム　${allMine(t).length}試合${ni?'　個人戦'+ni+'名':''}${(t.leagues||[]).length?'　リーグ戦あり':''}</div></button>`}).join('')+bkBox()}
+  return L.map(t=>{const ts=new Set(t.matches.map(m=>m.team).concat((t.leagues||[]).map(l=>l.team))).size,ni=(t.ind||[]).length;const ed=TED===t.id;return `<div class="card2"><button class="card" data-a="open" data-id="${t.id}"><b>${esc(t.name)}</b><div class="sub">${fd(t.date)}　${ts}チーム　${allMine(t).length}試合${ni?'　個人戦'+ni+'名':''}${(t.leagues||[]).length?'　リーグ戦あり':''}</div></button>
+<div class="cact"><button class="sm" data-a="tedit" data-id="${t.id}">${ed?'閉じる':'編集'}</button><button class="sm" data-a="tdel" data-id="${t.id}" style="color:var(--red);border-color:var(--red)">${ARM==='t'+t.id?'本当に削除':'削除'}</button></div>
+${ed?`<div class="ced"><input data-e="tname" data-id="${t.id}" aria-label="大会名" value="${esc(t.name)}" style="${inpS}"><input type="date" data-e="tdate" data-id="${t.id}" aria-label="日付" value="${esc(t.date)}" style="${inpS};margin-top:6px"></div>`:''}</div>`}).join('')+bkBox()}
 function viewPlayers(){
   const P={};
   data().forEach(t=>allMine(t).forEach(m=>m.bouts.concat(m.rep||[]).forEach(b=>{if(!b.me)return;const p=P[b.me]||(P[b.me]={n:b.me,g:0,w:0,l:0,d:0,f:0,a:0});p.g++;p[rb(b)]++;p.f+=b.mt.length;p.a+=b.ot.length})));
@@ -508,7 +511,7 @@ function entOf(t,cur,create){
   t.brk=t.brk||[];let b=t.brk.find(x=>x.team===nm);if(!b&&create){b={team:nm,place:'',me:[nm],ents:[],w:[]};t.brk.push(b)}return b}
 $('main').addEventListener('input',e=>{
   const t=e.target,k=t.dataset&&t.dataset.e;if(!k)return;
-  const tour=data().find(x=>x.id===SEL);if(!tour)return;
+  const tour=data().find(x=>x.id===(t.dataset.id||SEL));if(!tour)return;
   if(k==='place'){const en=entOf(tour,TF,true);if(en){en.place=t.value;save()}}
   else if(k==='tname'){tour.name=t.value;save()}
   else if(k==='tdate'){if(t.value){tour.date=t.value;save()}}});
@@ -558,8 +561,9 @@ $('main').addEventListener('click',e=>{
   else if(a==='bye'){const tour=data().find(x=>x.id===SEL),en=tour&&entOf(tour,TF,false);if(!en)return;const bb=TF.startsWith('個:')?en.br:en;if(!bb)return;
     const i=+b.dataset.i;bb.bye=bb.bye||bb.ents.map(()=>false);bb.bye[i]=!bb.bye[i];if(bb.bye[i]){bb.ents[i]='';if(bb.bye[i^1])bb.bye[i^1]=false}
     for(let rr=0;rr<bb.w.length;rr++)bb.w[rr][i>>(rr+1)]=null;save();render()}
-  else if(a==='tdel'){const k='t'+SEL;if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}
-    DB=DB.filter(x=>x.id!==SEL);ARM='';SEL=null;TF='';save();render()}
+  else if(a==='tedit'){TED=TED===b.dataset.id?'':b.dataset.id;render()}
+  else if(a==='tdel'){const id=b.dataset.id,k='t'+id;if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}
+    DB=DB.filter(x=>x.id!==id);ARM='';if(SEL===id){SEL=null;TF=''}save();render()}
   else if(a==='bkout'){bkWrite()}
   else if(a==='bkin'){const f=$('bkfile');if(f)f.click()}
   else if(a==='printgo'){window.print()}
