@@ -64,6 +64,20 @@ details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{pad
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details.gr[open]>summary,:root:not([data-theme="light"]) details.tf[open]>summary,:root:not([data-theme="light"]) details.gone[open]>summary{background:#5d6068!important;color:#d3e3ff!important;border-color:#6aa0ff!important;box-shadow:0 0 12px 3px rgba(106,160,255,.5)!important}}
 @media print{details.gr[open]>summary,details.tf[open]>summary,details.gone[open]>summary{box-shadow:none!important}}
 body.pdfmode details[open]>summary{box-shadow:none!important}
+
+.tabs{gap:2px!important;padding:6px 6px 0!important;background:var(--tabbar2)!important;border-radius:12px 12px 0 0;align-items:flex-end;margin-bottom:10px!important}
+.tabs button{position:relative;min-height:42px!important;border:0!important;border-radius:10px 10px 0 0!important;background:transparent!important;box-shadow:none!important;color:var(--dim2)!important}
+.tabs button:not(.on)+button:not(.on)::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tabs button.on{background:var(--bg)!important;color:#1d4ed8!important;box-shadow:0 -2px 8px rgba(37,99,235,.25)!important}
+.tabs button.on::after{content:"";position:absolute;left:12px;right:12px;top:0;height:3px;border-radius:0 0 3px 3px;background:#2563eb}
+:root{--tabbar2:#e6e9ef;--dim2:#5b6477}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar2:#141416;--dim2:#a4a7ae}:root:not([data-theme="light"]) .tabs button.on{color:#d3e3ff!important;box-shadow:0 -2px 8px rgba(106,160,255,.3)!important}:root:not([data-theme="light"]) .tabs button.on::after{background:#6aa0ff}}
+
+:root{--tabbar2:#1f2430!important;--dim2i:#c9ced8}
+html body .tabs>button:not(.on){color:var(--dim2i)!important}
+.tabs button:not(.on)+button:not(.on)::before{background:#4b5262!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar2:#e6e9ef!important;--dim2i:#4b5262}:root:not([data-theme="light"]) .tabs button:not(.on)+button:not(.on)::before{background:#b9bfca!important}}
+.tabs button.on{clip-path:inset(-14px -14px 0 -14px)}
 </style>
 </head>
 <body>
