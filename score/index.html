@@ -122,6 +122,12 @@ body.pdfmode details[open]>summary{box-shadow:none!important}
 .pk button{min-width:76px}.pk.hit .n{color:#1d4ed8}
 .pk button.on{background:#eef0f4;color:#1d4ed8;border:2px solid #2563eb;box-shadow:0 0 12px 3px rgba(37,99,235,.45)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pk button.on{background:#5d6068;color:#d3e3ff;border-color:#6aa0ff;box-shadow:0 0 12px 3px rgba(106,160,255,.5)}:root:not([data-theme="light"]) .pk.hit .n{color:#9bbcff}}
+.pgs button.wr,details.wr>summary{border:2px solid #dc2626!important;box-shadow:0 0 10px 2px rgba(220,38,38,.45)!important}
+.pgs button.ww,details.ww>summary{border:2px solid #93c5fd!important;box-shadow:0 0 10px 2px rgba(147,197,253,.6)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pgs button.wr,:root:not([data-theme="light"]) details.wr>summary{border-color:#f87171!important;box-shadow:0 0 10px 2px rgba(248,113,113,.5)!important}:root:not([data-theme="light"]) .pgs button.ww,:root:not([data-theme="light"]) details.ww>summary{border-color:#f5f5f5!important;box-shadow:0 0 10px 2px rgba(255,255,255,.45)!important}}
+.pgs button.cur{border-color:#2563eb!important}
+.pgs button.wd,details.wd>summary{border:2px solid #86efac!important;box-shadow:0 0 10px 2px rgba(134,239,172,.6)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pgs button.wd,:root:not([data-theme="light"]) details.wd>summary{border-color:#86efac!important;box-shadow:0 0 10px 2px rgba(134,239,172,.45)!important}}
 </style>
 </head>
 <body>
@@ -264,15 +270,17 @@ function boutD(m,i){const b=m.bouts[i],o=calcI(b||{ev:[]}).o,r=o.r.length,w=o.w.
     if(b2.tb==='じゃんけん')x+=`<div class="tr"><span>赤のじゃんけん</span><select data-a="djk" data-id="${m.id}" aria-label="赤のじゃんけん"><option value=""${b2.jk?'':' selected'}>未入力</option><option value="r"${b2.jk==='r'?' selected':''}>○</option><option value="w"${b2.jk==='w'?' selected':''}>×</option></select></div>`;
     x+=`</div>`}
   const rd=resD(m,i),can=m.kn?on:on&&!(rd&&rd.pend)&&(i<n||r!==w||(rd&&!rd.pend));
+  x+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="dst" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button data-a="dst" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
   x+=`<div class="tr"><button data-a="dundo" data-id="${m.id}"${dis}>取り消し</button><button${can?' class="pri"':''} data-a="drec" data-id="${m.id}"${can?'':' disabled'} style="flex:1">${wend(m,i)?'記録して試合終了':'この対戦を記録して次へ'}</button></div>`;
   return x}
 function matchD(m){
   const n=POSN[FMT].length,v=verD(m),k='D'+m.id,on=m.st===1,names=POSN[FMT].concat('代表戦'),team=TEAMS.find(t=>t.id===m.my);
   if(m.cur===undefined||m.cur===null)m.cur=0;
-  let h=`<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${m.lg?'第'+m.no+'試合':m.no+'回戦'}　${pad(m.h)}:${pad(m.m)}　対 ${esc(opN(m))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st>0?`<span class="cp" style="border-color:#d9a400;background:#fff1b8;color:#14213a">${esc(v.txt)}</span>`:''}${m.st===2?`<span class="cp" style="${v.win?'border-color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';':''}font-weight:700">${esc(vText(m,v)||'途中')}</span>`:''}</summary>`;
+  const WC=m.st===2&&v.done?(v.win?' w'+v.win:' wd'):'';
+  let h=`<details class="gr${WC}" data-g="${k}"${OPEN[k]?' open':''}><summary><span>${m.lg?'第'+m.no+'試合':m.no+'回戦'}　${pad(m.h)}:${pad(m.m)}　対 ${esc(opN(m))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st>0?`<span class="cp" style="border-color:#d9a400;background:#fff1b8;color:#14213a">${esc(v.txt)}</span>`:''}${m.st===2?`<span class="cp" style="${v.win?'border-color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';color:'+(v.win==='r'?'var(--red)':'var(--ink)')+';':''}font-weight:700">${esc(vText(m,v)||'途中')}</span>`:''}</summary>`;
   h+=`<div class="tr"><select data-a="dno" data-id="${m.id}" aria-label="回戦">${[1,2,3,4,5,6,7,8].map(i=>`<option value="${i}"${i===m.no?' selected':''}>${i}回戦</option>`).join('')}</select><select data-a="dcol" data-id="${m.id}" aria-label="自分の色"><option value="r"${m.col==='r'?' selected':''}>自分：赤</option><option value="w"${m.col==='w'?' selected':''}>自分：白</option></select><select data-a="dtm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
-  const popen=OPEN['P'+m.id]!==false;
-  h+=`<div class="tr"><span class="sub">開始</span><select data-a="dtm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="dtm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<button class="sm" data-a="dptog" data-id="${m.id}" style="margin-left:auto">選手 ${popen?'▴ 閉じる':'▾ 開く'}</button></div>`;
+  const popen=on||OPEN['P'+m.id]!==false;
+  h+=`<div class="tr"><span class="sub">開始</span><select data-a="dtm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="dtm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分${on?'':`<button class="sm" data-a="dptog" data-id="${m.id}" style="margin-left:auto">選手 ${popen?'▴ 閉じる':'▾ 開く'}</button>`}</div>`;
   const frame=s=>{const mine=s===m.col;
     const head=mine?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(tmN(m))}</div>`:(m.oy?`<div style="font-weight:700;min-height:1.8em;overflow-wrap:anywhere">${esc(opN(m))}</div>`:`<input class="t" data-fd="opp" data-id="${m.id}" placeholder="相手チーム名" aria-label="相手チーム名" value="${esc(m.opp)}" style="margin:0">`);
     const RS=mine?(team?team.m:null):((TEAMS.find(x=>x.id===m.oy)||{}).m||null),get=di=>mine?((m.mine[di]||{}).n||''):(m.oppn[di]||''),LP=[...Array(n).keys(),n+1],cnt=nm=>LP.filter(d=>get(d)===nm).length;
@@ -284,14 +292,14 @@ function matchD(m){
     const pick=popen&&RS?`<div class="mch">${RS.map(x=>`<button data-a="dpick" data-id="${m.id}" data-s="${s}" data-n="${esc(x.name)}">${esc(x.name)}${cnt(x.name)?`<small>${cnt(x.name)}か所</small>`:''}</button>`).join('')}<button data-a="dclr" data-id="${m.id}" data-s="${s}">休み</button></div>`:'';
     return `<div class="sd ${s}"><div class="tag">${s==='r'?'赤':'白'}</div>${head}${same}${rows}${pick}</div>`};
   if(m.kn)h+=`<div class="tr"><span class="sub">引き分け</span><select data-a="dkd" data-id="${m.id}" aria-label="引き分けのとき"><option value="both"${m.kdraw==='stay'?'':' selected'}>両方が下がる</option><option value="stay"${m.kdraw==='stay'?' selected':''}>勝ち残り側が下がる</option></select></div>`;
-  h+=`<div class="sg">${frame('r')}${frame('w')}</div>`;
-  h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="dst" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button data-a="dst" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
+  const FR=`<div class="sg">${frame('r')}${frame('w')}</div>`;
+  h+=on?`<details class="gr" data-g="X${m.id}"${OPEN['X'+m.id]?' open':''}><summary><span>選手</span></summary>${FR}</details>`:FR;
   const KS=m.kn?knRun(m):null;if(m.kn){const mx=KS.over?KS.k-1:KS.k;if(m.cur>mx)m.cur=mx}
   const chips=m.kn?Array.from({length:Math.max(1,KS.over?KS.k:KS.k+1)},(_,i)=>'第'+(i+1)+'戦'):names.slice(0,v.tie||m.bouts[n]?n+1:n);
-  h+=`<div class="chips pgs">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" class="${i===m.cur?'cur':''}"><b style="display:block;font-size:1rem">${d?d.r+'-'+d.w:'－'}</b>${p}</button>`}).join('')}</div>`;
+  h+=`<div class="chips pgs">${chips.map((p,i)=>{const b=m.bouts[i],d=b&&b.done?(m.kn?resK(m,i):resD(m,i)):null;return `<button data-a="dsel" data-id="${m.id}" data-i="${i}" class="${i===m.cur?'cur':''}${d?(d.win?' w'+d.win:' wd'):''}"><b style="display:block;font-size:1rem">${d?d.r+'-'+d.w:'－'}</b>${p}</button>`}).join('')}</div>`;
   h+=`<div class="cur" style="text-align:center;font-weight:700;margin:4px 0">${m.kn?'第'+(m.cur+1)+'戦　'+esc(pn(m,m.cur,'r'))+' 対 '+esc(pn(m,m.cur,'w')):names[Math.min(m.cur,n)]+'戦'}</div>`+boutD(m,m.kn?m.cur:Math.min(m.cur,n));
   h+=`<div class="sub" style="text-align:center;margin:6px 0">${esc(v.done?vText(m,v):(v.tie?'勝者数・本数が同じです。代表戦を行います':''))}</div>`;
-  h+=tableD(m);
+  h+=on?`<details class="gr" data-g="T${m.id}"${OPEN['T'+m.id]?' open':''}><summary><span>スコア表</span></summary>${tableD(m)}</details>`:tableD(m);
   h+=`<div class="tr"><button data-a="ddel" data-id="${m.id}" style="color:var(--red);border:2px solid var(--red);background:transparent">${ARM===m.id?'本当に削除':'この回戦を削除'}</button></div></details>`;
   return h+`<div class="mtc">${tableD(m)}</div>`}
 const sur=n=>String(n||'').trim().split(/\s+/)[0];
@@ -451,9 +459,8 @@ function matchI(m,ents){
   const {o}=calcI(m),res=resI(m),r=o.r.length,w=o.w.length,k='I'+m.id,on=m.st===1;
   const tie=m.st===1&&r===w&&m.tie;
   const sel=(arr,v,f)=>arr.map(x=>`<option${String(x)===String(v)?' selected':''}>${pad(x)}</option>`).join('');
-  let h=`<details class="gr" data-g="${k}"${OPEN[k]?' open':''}><summary><span>第${m.no}試合　${pad(m.h)}:${pad(m.m)}　${esc(nmI(m,'r'))} － ${esc(nmI(m,'w'))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st===1?`<span class="cp">${r} - ${w}</span>`:''}${m.st===2?`<span class="cp" style="font-weight:700">${esc(res.sum)}</span>`:''}</summary>`;
+  let h=`<details class="gr${m.st===2&&!res.pend?(res.win?' w'+res.win:' wd'):''}" data-g="${k}"${OPEN[k]?' open':''}><summary><span>第${m.no}試合　${pad(m.h)}:${pad(m.m)}　${esc(nmI(m,'r'))} － ${esc(nmI(m,'w'))}</span><span class="cp st${m.st}">${ST[m.st]}</span>${m.st===1?`<span class="cp">${r} - ${w}</span>`:''}${m.st===2?`<span class="cp" style="font-weight:700">${esc(res.sum)}</span>`:''}</summary>`;
   h+=`<div class="tr"><span class="sub">予定</span><select data-a="itm" data-f="h" data-id="${m.id}" aria-label="開始の時">${[...Array(24).keys()].map(i=>`<option value="${i}"${i===m.h?' selected':''}>${pad(i)}</option>`).join('')}</select>時<select data-a="itm" data-f="m" data-id="${m.id}" aria-label="開始の分">${[0,5,10,15,20,25,30,35,40,45,50,55].map(i=>`<option value="${i}"${i===m.m?' selected':''}>${pad(i)}</option>`).join('')}</select>分<select data-a="itm" data-f="dur" data-id="${m.id}" aria-label="試合時間">${[2,3,4,5].map(i=>`<option value="${i}"${i===m.dur?' selected':''}>${i}分</option>`).join('')}</select></div>`;
-  h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button${m.st===1&&!res.pend?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="2"${m.st===1&&!res.pend?'':' disabled'} style="flex:1">試合終了</button><button data-a="ist" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
   h+=sbHtml({r:sideI(m,'r',ents,on),w:sideI(m,'w',ents,on)});
   if(tie){
     h+=`<div class="sd"><b>勝敗の決め方</b>${res.pend?'<div class="sub">決め方と結果を入れると、「試合終了」が押せます。</div>':''}<select class="t" data-a="itb" data-id="${m.id}" aria-label="決め方"><option value="" disabled hidden${m.tb?'':' selected'}>決め方を選ぶ</option>${['延長戦','一本勝負','じゃんけん','引き分け'].map(x=>`<option${m.tb===x?' selected':''}>${x}</option>`).join('')}</select>`;
@@ -461,6 +468,7 @@ function matchI(m,ents){
     if(m.tb==='じゃんけん')h+=`<div class="tr"><span>赤のじゃんけん</span><select data-a="ijk" data-id="${m.id}" aria-label="赤のじゃんけん"><option value=""${m.jk?'':' selected'}>未入力</option><option value="r"${m.jk==='r'?' selected':''}>○</option><option value="w"${m.jk==='w'?' selected':''}>×</option></select></div>`;
     h+=`<div class="sub" style="margin-top:6px">${esc(res.sum)}</div></div>`;
   }
+  h+=`<div class="tr"><button${m.st===0?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="1"${m.st===0?'':' disabled'} style="flex:1">試合開始</button><button${m.st===1&&!res.pend?' class="pri"':''} data-a="ist" data-id="${m.id}" data-v="2"${m.st===1&&!res.pend?'':' disabled'} style="flex:1">試合終了</button><button data-a="ist" data-id="${m.id}" data-v="1"${m.st===2?'':' disabled'} style="flex:1">編集</button></div>`;
   h+=`<div class="tr"><button data-a="iundo" data-id="${m.id}"${m.st===1?'':' disabled'}>取り消し</button><button data-a="itie" data-id="${m.id}"${m.st===1&&r===w&&!m.tie?'':' disabled'}>引き分け</button>`;
   h+=`<button data-a="idel" data-id="${m.id}" style="color:var(--red);border:2px solid var(--red);background:transparent">${ARM===m.id?'本当に削除':'削除'}</button></div></details>`;
   return h+(m.st===2?resultI(m):'');
