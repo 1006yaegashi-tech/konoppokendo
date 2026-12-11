@@ -135,6 +135,13 @@ html body .tabs>button:not(.on){color:var(--dim2i)!important}
 .tabs button:not(.on)+button:not(.on)::before{background:#4b5262!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar2:#e6e9ef!important;--dim2i:#4b5262}:root:not([data-theme="light"]) .tabs button:not(.on)+button:not(.on)::before{background:#b9bfca!important}}
 .tabs button.on{clip-path:inset(-14px -14px 0 -14px)}
+
+:root{--tabbar2:#7a818d!important;--dim2i:#f5f6f8}
+.tabs button:not(.on)+button:not(.on)::before{background:#a3a9b3!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tabbar2:#e6e9ef!important;--dim2i:#4b5262}:root:not([data-theme="light"]) .tabs button.on{background:#4b4e55!important;color:#ffffff!important}:root:not([data-theme="light"]) .tabs button:not(.on)+button:not(.on)::before{background:#b9bfca!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#4b4e55!important}html,body{background:var(--bg)!important}}
+html body .tabs>button.on{color:#2563eb!important;text-shadow:0 0 6px rgba(59,130,246,.55),0 0 12px rgba(59,130,246,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body .tabs>button.on{color:#8fd3ff!important;text-shadow:0 0 6px rgba(110,190,255,.9),0 0 14px rgba(110,190,255,.6)}}
 </style>
 </head>
 <body>
