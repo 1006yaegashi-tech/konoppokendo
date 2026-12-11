@@ -496,7 +496,7 @@ function viewPlayers(){
   data().forEach(t=>allMine(t).forEach(m=>m.bouts.concat(m.rep||[]).forEach(b=>{if(!b.me)return;const p=P[b.me]||(P[b.me]={n:b.me,g:0,w:0,l:0,d:0,f:0,a:0});p.g++;p[rb(b)]++;p.f+=b.mt.length;p.a+=b.ot.length})));
   const RS=rosterSet(),L=Object.values(P).filter(p=>inRoster(p.n,RS)).sort((a,b)=>b.w-a.w||b.f-a.f||a.l-b.l);
   if(!L.length)return '<div class="box sub">記録がありません。</div>';
-  return `<div class="sub" style="margin:4px 0">すべての大会の通算です（団体戦）。</div><table class="pl"><tr><th>選手</th><th>試合</th><th>勝</th><th>敗</th><th>引</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table>`}
+  return `${RS?'':'<div class="box sub" style="border-color:var(--red)">名簿のデータが見つからないため、名簿にいない人も含めて全員を出しています。名簿アプリに名簿が入っているか確かめてください。</div>'}<div class="sub" style="margin:4px 0">すべての大会の通算です（団体戦）。名簿にいる人だけを出しています。</div><table class="pl"><tr><th>選手</th><th>試合</th><th>勝</th><th>敗</th><th>引</th><th>取</th><th>失</th></tr>${L.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.g}</td><td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${p.f}</td><td>${p.a}</td></tr>`).join('')}</table>`}
 function render(){
   if(PRINT){const t=data().find(x=>x.id===PRINT.tid);$('main').innerHTML=t?viewPrint(t,PRINT.team):'';return}
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
