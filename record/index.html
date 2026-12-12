@@ -150,7 +150,7 @@ html body .tabs>button.on{color:#2563eb!important;text-shadow:0 0 6px rgba(59,13
 <body>
 <script>if(window.self!==window.top)document.documentElement.classList.add("emb")</script>
 <h1 class="noprint">大会記録</h1>
-<div class="tabs noprint"><button data-t="t">大会</button><button data-t="p">選手の成績</button></div>
+<div class="tabs noprint"><button data-t="t">大会記録</button><button data-t="p">選手の成績</button></div>
 <div id="main"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -508,12 +508,12 @@ async function shareNow(auto){
       if(auto){msg.innerHTML='PDFができました。 <button data-a="pdfshare2" style="font-weight:700">PDFを共有する</button>';return}}}
   const u=URL.createObjectURL(PDFB),l=document.createElement('a');l.href=u;l.download=PDFN;document.body.appendChild(l);l.click();l.remove();
   msg.textContent='PDFを保存しました（ダウンロード）。保存したファイルを、LINEなどに添付してください。'}
-const bkBox=()=>DEMO?'':`<div class="box sub" style="margin-top:14px">バックアップ<div style="display:flex;gap:6px;margin-top:6px"><button data-a="bkout" style="flex:1">保存する</button><button data-a="bkin" style="flex:1">読み込む</button></div><input id="bkfile" type="file" accept=".json,application/json" hidden><div id="bkmsg" aria-live="polite" style="margin-top:4px"></div></div>`;
+const bkBox=()=>DEMO?'':`<details class="gr" data-g="bk"${OPEN.bk?' open':''} style="margin-top:14px"><summary>共有とバックアップ</summary><div class="sub" style="padding:4px 4px 0"><div style="margin-top:4px">大会を送るときは、一覧の各大会の「共有」を押すとコピーされます。LINEなどに貼り付けて送ってください。受け取った人は、下の欄に貼り付けて「読み込む」を押します。同じ大会は上書きされ、ほかの大会は消えません。</div><textarea id="bkcode" rows="3" placeholder="ここに大会記録のコードを貼り付け" aria-label="大会記録のコード" style="width:100%;box-sizing:border-box;margin-top:6px;font-size:16px"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button data-a="bkpaste" style="flex:1;font-weight:700">読み込む</button><button data-a="bkclr" style="flex:1">クリア</button></div><div id="bkmsg" aria-live="polite" style="margin-top:4px"></div><div style="margin-top:10px">ファイルで保存する</div><div style="display:flex;gap:6px;margin-top:6px"><button data-a="bkout" style="flex:1">全部をファイルに保存</button><button data-a="bkin" style="flex:1">ファイルから読み込む</button></div><input id="bkfile" type="file" accept=".json,application/json" hidden></div></details>`;
 function viewList(){
   const L=data().slice().sort((a,b)=>a.date<b.date?1:-1);
   if(!L.length)return `<div class="box sub">まだ記録がありません。スコアアプリで試合を終えて「この大会を記録アプリに保存」を押すと、ここに残ります。<br><button data-a="demo" style="margin-top:8px;font-weight:700">サンプルで見え方を確認する</button></div>`+bkBox();
   return L.map(t=>{const ts=new Set(t.matches.map(m=>m.team).concat((t.leagues||[]).map(l=>l.team))).size,ni=(t.ind||[]).length;const ed=TED===t.id;return `<div class="card2"><button class="card" data-a="open" data-id="${t.id}"><b>${esc(t.name)}</b><div class="sub">${fd(t.date)}　${ts}チーム　${allMine(t).length}試合${ni?'　個人戦'+ni+'名':''}${(t.leagues||[]).length?'　リーグ戦あり':''}</div></button>
-<div class="cact"><button class="sm" data-a="tedit" data-id="${t.id}">${ed?'閉じる':'編集'}</button><button class="sm" data-a="tdel" data-id="${t.id}" style="color:var(--red);border-color:var(--red)">${ARM==='t'+t.id?'本当に削除':'削除'}</button></div>
+<div class="cact"><button class="sm" data-a="tshare" data-id="${t.id}">共有</button><button class="sm" data-a="tedit" data-id="${t.id}">${ed?'閉じる':'編集'}</button><button class="sm" data-a="tdel" data-id="${t.id}" style="color:var(--red);border-color:var(--red)">${ARM==='t'+t.id?'本当に削除':'削除'}</button></div>
 ${ed?`<div class="ced"><input data-e="tname" data-id="${t.id}" aria-label="大会名" value="${esc(t.name)}" style="${inpS}"><input type="date" data-e="tdate" data-id="${t.id}" aria-label="日付" value="${esc(t.date)}" style="${inpS};margin-top:6px"></div>`:''}</div>`}).join('')+bkBox()}
 function viewPlayers(){
   const P={};
@@ -553,10 +553,27 @@ $('main').addEventListener('change',e=>{
   else if(k==='b3'){const b=isP?en.br:en;if(b){b.third=b.third||[];b.third[+t.dataset.i]=t.value;save();render()}}});
 
 const bkMsg=x=>{const m=$('bkmsg');if(m)m.textContent=x};
-async function bkWrite(){
-  const name='大会記録_'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(DB)],{type:'application/json'});
+async function bkWrite(one){
+  const safe=x=>String(x||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,40);
+  const name=one?'大会記録_'+safe(one.date)+'_'+safe(one.name)+'.json':'大会記録_'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(one?[one]:DB)],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});bkMsg('共有しました。');return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);bkMsg('保存しました。')}
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function bkPack(arr){const js=JSON.stringify(arr);
+  try{if(typeof CompressionStream==='function'){const st=new Blob([js]).stream().pipeThrough(new CompressionStream('deflate-raw'));return '大会記録コード:KR1:'+b64e(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
+  return js}
+async function bkUnpack(t){t=String(t||'').replace(/\s+/g,'');const i=t.indexOf('KR1:');
+  if(i>=0){const st=new Blob([b64d(t.slice(i+4))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text())}
+  const j=t.indexOf('[');return JSON.parse(t.slice(j))}
+function bkMerge(d){if(!Array.isArray(d))throw 0;let n=0;d.forEach(t=>{if(!t||!t.id)return;const i=DB.findIndex(x=>x.id===t.id);if(i>=0)DB[i]=t;else DB.push(t);n++});if(!n)throw 0;save();render();return n}
+async function bkCopy(one){const dd=document.querySelector('details[data-g="bk"]');if(dd){dd.open=true;OPEN.bk=true}const pr=bkPack([one]);let ok=false;
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':pr.then(x=>new Blob([x],{type:'text/plain'}))})]);ok=true}}catch(e){}
+  const txt=await pr;
+  if(!ok)try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(!ok){const c=$('bkcode');if(c){c.value=txt;c.focus();c.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)c.value=''}}
+  bkMsg(ok?'「'+one.name+'」をコピーしました（'+txt.length+'文字）。LINEなどに貼り付けて送れます。':'下の欄の文字を長押しして、すべて選択してコピーしてください。');
+  const m=$('bkmsg');if(m)m.scrollIntoView({block:'center'})}
 function bkRead(f){
   if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;let n=0;
@@ -589,6 +606,9 @@ $('main').addEventListener('click',e=>{
   else if(a==='tdel'){const id=b.dataset.id,k='t'+id;if(ARM!==k){ARM=k;render();setTimeout(()=>{if(ARM===k){ARM='';render()}},3000);return}
     DB=DB.filter(x=>x.id!==id);ARM='';if(SEL===id){SEL=null;TF=''}save();render()}
   else if(a==='bkout'){bkWrite()}
+  else if(a==='tshare'){const t=data().find(x=>x.id===b.dataset.id);if(t)bkCopy(t)}
+  else if(a==='bkpaste'){const c=$('bkcode');(async()=>{try{const n=bkMerge(await bkUnpack(c&&c.value));if($('bkcode'))$('bkcode').value='';bkMsg('✓ '+n+'件の大会を読み込みました。')}catch(e){bkMsg('読み込めませんでした。コードの全体をコピーして貼り付けてください。')}})()}
+  else if(a==='bkclr'){const c=$('bkcode');if(c)c.value='';bkMsg('')}
   else if(a==='bkin'){const f=$('bkfile');if(f)f.click()}
   else if(a==='printgo'){window.print()}
   else if(a==='pdfshare'){doPdf()}
