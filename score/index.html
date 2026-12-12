@@ -149,6 +149,9 @@ html body .tabs>button:not(.on){color:var(--dim2i)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#4b4e55!important}html,body{background:var(--bg)!important}}
 html body .tabs>button.on{color:#2563eb!important;text-shadow:0 0 6px rgba(59,130,246,.55),0 0 12px rgba(59,130,246,.35)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body .tabs>button.on{color:#8fd3ff!important;text-shadow:0 0 6px rgba(110,190,255,.9),0 0 14px rgba(110,190,255,.6)}}
+.tabs button.on{margin-bottom:-2px!important;padding-bottom:2px!important;z-index:2;clip-path:inset(-14px -14px 0 -14px)!important}
+.tabs button.on{clip-path:none!important;box-shadow:0 -6px 10px -4px rgba(37,99,235,.35)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button.on{box-shadow:0 -6px 10px -4px rgba(106,160,255,.45)!important}}
 </style>
 </head>
 <body>
