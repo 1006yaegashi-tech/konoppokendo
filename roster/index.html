@@ -97,11 +97,11 @@ html body .tabs>button.on{color:#2563eb!important;text-shadow:0 0 6px rgba(59,13
 <nav class="tabs"><button id="tl">指導者</button><button id="ts" class="on">生徒</button><button id="tc">共有</button></nav>
 <div id="toast" aria-live="polite"></div>
 <div id="app"></div>
-<div class="box" id="share" hidden style="margin-top:18px;border:1px solid var(--line)"><h2>名簿の共有・バックアップ（コピー＆貼り付け）</h2>
+<details class="box gone" id="share" hidden style="margin-top:18px;border:1px solid var(--line)"><summary><h2>名簿の共有とバックアップ</h2></summary>
 <div class="sub" style="margin-top:6px">「コピー」を押すと、指導者・生徒・退会者・入会検討中の名簿が、まとめてコピーされます。LINEなどで送り、別のスマホで貼り付けて「読み込む」を押すと、同じ名簿になります。読み込むと、そのスマホの名簿は、すべて消えて、置き換わります。</div>
 <textarea id="code" rows="4" placeholder="ここに名簿のコードを貼り付け" aria-label="名簿のコード" style="margin:8px 0"></textarea>
 <div class="btns" style="margin-top:0"><button id="cpy">コピー</button><button class="pri" id="imp">読み込む</button><button id="clr">クリア</button></div>
-<div id="cmsg" class="sub" style="margin-top:8px" aria-live="polite"></div></div>
+<div id="cmsg" class="sub" style="margin-top:8px" aria-live="polite"></div></details>
 </main>
 <script>
 const $=id=>document.getElementById(id);
