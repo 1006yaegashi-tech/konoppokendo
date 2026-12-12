@@ -795,7 +795,7 @@ $('main').addEventListener('click',e=>{
     if(A==='dsel'){mD.cur=+b.dataset.i;render();return}
     if(A==='drec'&&mD.kn){bt().done=true;const S=knRun(mD);mD.cur=S.over?S.k-1:S.k;if(S.over){mD.st=2;OPEN['D'+mD.id]=false}saveD();render();return}
     if(A==='drec'){bt().done=true;const v=verD(mD);if(v.done){mD.st=2;OPEN['D'+mD.id]=false}let nx=0;while(nx<n&&mD.bouts[nx]&&mD.bouts[nx].done)nx++;if(nx>=n&&(v.tie||mD.bouts[n]))nx=n;mD.cur=Math.min(nx,n);saveD();render();return}
-    if(A==='dst'){const sel='details[data-g="D'+mD.id+'"]>summary',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mD.st=+b.dataset.v;if(mD.st===1)OPEN['P'+mD.id]=false;if(mD.st===2)OPEN['D'+mD.id]=false;saveD();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
+    if(A==='dst'){const sel='[data-a="dst"][data-id="'+mD.id+'"][data-v="1"]',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mD.st=+b.dataset.v;if(mD.st===1)OPEN['P'+mD.id]=false;if(mD.st===2)OPEN['D'+mD.id]=false;saveD();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
     if(A==='ddel'){if(ARM!==mD.id){ARM=mD.id;render();setTimeout(()=>{if(ARM===mD.id){ARM='';render()}},3000);return}DM[FMT]=DM[FMT].filter(x=>x.id!==mD.id);ARM='';saveD();render();return}
   }
   const mI=IND.find(x=>x.id===b.dataset.id);
@@ -805,7 +805,7 @@ $('main').addEventListener('click',e=>{
   if(mI&&A==='itie'){mI.tie=true;saveI();render();return}
   if(mI&&A==='iundo'){mI.ev.pop();saveI();render();return}
   if(mI&&A==='iex'){mI.ex={s:b.dataset.s,t:b.dataset.t};saveI();render();return}
-  if(mI&&A==='ist'){const sel='details[data-g="I'+mI.id+'"]>summary',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mI.st=+b.dataset.v;if(mI.st===2)OPEN['I'+mI.id]=false;saveI();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
+  if(mI&&A==='ist'){const sel='[data-a="ist"][data-id="'+mI.id+'"][data-v="'+b.dataset.v+'"]',e0=document.querySelector(sel),t0=e0?e0.getBoundingClientRect().top:null;mI.st=+b.dataset.v;if(mI.st===2)OPEN['I'+mI.id]=false;saveI();render();const e1=document.querySelector(sel);if(t0!==null&&e1)window.scrollBy(0,e1.getBoundingClientRect().top-t0);return}
   if(mI&&A==='idel'){if(ARM!==mI.id){ARM=mI.id;render();setTimeout(()=>{if(ARM===mI.id){ARM='';render()}},3000);return}IND=IND.filter(x=>x.id!==mI.id);IND.filter(x=>!x.lg).forEach((x,i)=>x.no=i+1);ARM='';saveI();render();return}
   if(A==='lr'){const id=b.dataset.id,v=b.dataset.v;LR[id]=LR[id]===v?'':v;saveLR();render();return}
   if(A==='sel'){const id=b.dataset.id;if(ESEL[id])delete ESEL[id];else ESEL[id]=1;EMSG='';render();return}
