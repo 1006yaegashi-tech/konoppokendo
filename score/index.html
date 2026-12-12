@@ -454,8 +454,8 @@ function lgFrame(lg){
   return h}
 function viewD(R){
   const top=`<select class="t" data-a="dfmt" aria-label="形式" style="margin:0 0 8px"><option value="5"${FMT==='5'?' selected':''}>5人制（先鋒・次鋒・中堅・副将・大将）</option><option value="3"${FMT==='3'?' selected':''}>3人制（先鋒・中堅・大将）</option></select><select class="t" data-a="dmode" aria-label="方式" style="margin:0 0 8px"><option value="T"${DMODE==='T'?' selected':''}>トーナメント戦</option><option value="K"${DMODE==='K'?' selected':''}>勝ち抜き戦</option><option value="L"${DMODE==='L'?' selected':''}>リーグ戦</option></select>`;
-  if(DMODE==='L')return top+`<button class="pri" data-a="ladd" style="width:100%;margin-bottom:8px">リーグ追加</button>`+nextBox()+(LGS[FMT].map(lgFrame).join('')||'<div class="sub">「リーグ追加」で、リーグ戦を作ります。</div>');
-  return top+`<button class="pri" data-a="tfadd" style="width:100%;margin-bottom:8px">チーム追加</button>`+nextBox()+(DF[FMT].map(frameD).join('')||'<div class="sub">「チーム追加」で、出場者タブで作ったチームの枠を作ります。</div>');
+  if(DMODE==='L')return top+`<button class="pri" data-a="ladd" style="width:100%;margin-bottom:8px">リーグ追加</button><h2 class="sh2">試合入力</h2>`+nextBox()+(LGS[FMT].map(lgFrame).join('')||'<div class="sub">「リーグ追加」で、リーグ戦を作ります。</div>');
+  return top+`<button class="pri" data-a="tfadd" style="width:100%;margin-bottom:8px">チーム追加</button><h2 class="sh2">試合入力</h2>`+nextBox()+(DF[FMT].map(frameD).join('')||'<div class="sub">「チーム追加」で、出場・チームタブで作ったチームの枠を作ります。</div>');
 }
 const pad=n=>String(n).padStart(2,'0');
 function resetBox(k){const key='RS'+k,nm=k==='k'?'個人戦':'団体戦';return `<div class="box" style="margin-top:18px"><button data-a="rsall" data-m="${k}" style="width:100%;color:var(--red);border:1px solid var(--red);background:transparent">${ARM===key?'本当にリセットする（元に戻せません）':nm+'の情報をリセット'}</button><div class="sub" style="margin-top:6px">${k==='k'?'個人戦の試合、リーグ、大会名を消します。':'団体戦のチーム、試合、リーグ、大会名を消します。'}${k==='k'?'団体戦':'個人戦'}、名簿、記録アプリに保存した大会は消えません。</div></div>`}
@@ -573,8 +573,8 @@ function lgFrameI(lg,ents){
 function viewInd(R){
   const ents=act(R.students).filter(p=>TODAY[p.id]);
   const top=`<select class="t" data-a="imode" aria-label="方式" style="margin:0 0 8px"><option value="T"${IMODE==='T'?' selected':''}>トーナメント戦</option><option value="L"${IMODE==='L'?' selected':''}>リーグ戦</option></select>`;
-  if(IMODE==='L')return top+`<button class="pri" data-a="iladd" style="width:100%;margin-bottom:8px">リーグ追加</button>`+(ILG.map(l=>lgFrameI(l,ents)).join('')||'<div class="sub">「リーグ追加」で、個人戦のリーグ戦を作ります。</div>');
-  return top+`<button class="pri" data-a="iadd" style="width:100%;margin-bottom:8px">試合追加</button>`+(IND.filter(m=>!m.lg).map(m=>matchI(m,ents)).join('')||'<div class="sub">「試合追加」で試合を作ります。</div>');
+  if(IMODE==='L')return top+`<button class="pri" data-a="iladd" style="width:100%;margin-bottom:8px">リーグ追加</button><h2 class="sh2">試合入力</h2>`+(ILG.map(l=>lgFrameI(l,ents)).join('')||'<div class="sub">「リーグ追加」で、個人戦のリーグ戦を作ります。</div>');
+  return top+`<button class="pri" data-a="iadd" style="width:100%;margin-bottom:8px">試合追加</button><h2 class="sh2">試合入力</h2>`+(IND.filter(m=>!m.lg).map(m=>matchI(m,ents)).join('')||'<div class="sub">「試合追加」で試合を作ります。</div>');
 }
 function teamEdit(t,R){
   const have=new Set(t.m.map(x=>x.id)),cand=R?act(R.students).filter(p=>!have.has(p.id)):[];
@@ -605,8 +605,8 @@ function render(){
   else{
     if(DEMO)h='<div class="box sub" style="margin-top:0">テスト表示です（生徒12人・指導者側3人のサンプル）。名簿アプリのデータは使っていません。<br><button data-a="demo0" style="margin-top:6px">テスト表示をやめる</button></div>';
     if(TAB==='e'){const E=viewEntrants(R),sh=t=>`<h2 class="sh2">${t}</h2>`;h+=sh('作成したチーム')+E.th+sh('団体戦のチームと個人戦の出場者を選ぶ')+E.h+viewRoster(R)}
-    else if(TAB==='k')h+=evBox('k')+viewInd(R)+recBox()+resetBox('k');
-    else h+=evBox('d')+viewD(R)+recBox()+resetBox('d');
+    else if(TAB==='k')h+='<h2 class="sh2" style="margin-top:6px">大会設定</h2>'+evBox('k')+viewInd(R)+recBox()+resetBox('k');
+    else h+='<h2 class="sh2" style="margin-top:6px">大会設定</h2>'+evBox('d')+viewD(R)+recBox()+resetBox('d');
   }
   const y0=window.scrollY;$('main').innerHTML=h;if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0);
 }
