@@ -162,8 +162,9 @@ let DB=[],DEMO=false,TAB='t',SEL=null,OPEN={},TF='',PRINT=null,ARM='';
 try{TF=localStorage.getItem('kendoRecTeam')||''}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))DB=d}catch(e){}
 const data=()=>DEMO?SAMPLE:DB;
-const save=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
-const reload=()=>{if(DEMO)return;try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))DB=d}catch(e){}};
+let LASTRAW=null;const rawNow=()=>{try{return (localStorage.getItem(KEY)||'')+'\u0001'+(localStorage.getItem('onoporoRoster')||'')}catch(e){return ''}};LASTRAW=rawNow();
+const save=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}LASTRAW=rawNow()};
+const reload=()=>{if(DEMO)return false;const r=rawNow();if(r===LASTRAW)return false;LASTRAW=r;try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))DB=d}catch(e){}return true};
 
 /* ---- サンプル（団体戦・5人制） ---- */
 const POS5=['先鋒','次鋒','中堅','副将','大将'];
@@ -580,8 +581,8 @@ function bkRead(f){
     d.forEach(t=>{if(!t||!t.id)return;const i=DB.findIndex(x=>x.id===t.id);if(i>=0)DB[i]=t;else DB.push(t);n++});
     save();render();bkMsg(n+'件の大会を読み込みました。')}catch(e){bkMsg('読み込めませんでした。このアプリで保存したファイルを選んでください。')}};
   r.readAsText(f)}
-window.addEventListener('focus',()=>{if(!DEMO&&!PRINT&&document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;reload();if(!PRINT)render()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DEMO&&!PRINT){reload();render()}});
+window.addEventListener('focus',()=>{if(DEMO||PRINT)return;if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(reload())render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DEMO&&!PRINT&&reload())render()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;render()}});
 $('main').addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a==='tf'){TF=t.value;if(!DEMO)try{localStorage.setItem('kendoRecTeam',TF)}catch(x){}render()}});
 $('main').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g)OPEN[d.dataset.g]=d.open},true);
@@ -617,7 +618,7 @@ $('main').addEventListener('click',e=>{
   else if(a==='demo0'){DEMO=false;SEL=null;render()}});
 render();
 
-window.addEventListener('message',e=>{if(e.data==='kshow'&&!DEMO&&!PRINT){reload();render()}});
+window.addEventListener('message',e=>{if(e.data==='kshow'&&!DEMO&&!PRINT&&reload())render()});
 </script>
 </body>
 </html>
