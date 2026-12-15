@@ -734,6 +734,7 @@ $('main').addEventListener('change',e=>{
     else if(A==='lgtm'){const g=lg1.games[t.dataset.key];if(g){g[t.dataset.f]=+t.value;saveD();render()}}
     return}
   if(A==='tfmy'){const f=DF[FMT].find(x=>x.id===t.dataset.fid);if(f){f.my=t.value;DM[FMT].forEach(m=>{if(m.fid===f.id)m.my=f.my});saveD();render()}return}
+  if(!A&&t.dataset.fd){saveD();setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches(NXSEL)))render()},0);return}
   const md=DM[FMT].find(x=>x.id===t.dataset.id);
   if(md){
     if(A==='dkd')md.kdraw=t.value;else if(A==='dmy')md.my=t.value;else if(A==='dcol')md.col=t.value;else if(A==='dno')md.no=+t.value;
@@ -837,6 +838,13 @@ $('main').addEventListener('click',e=>{
 });
 render();
 
+/* 入力枠の自動移動：Enter（次へ）で同じ枠の次の入力欄へ */
+const NXSEL='input[data-fd],input[data-f="n"],input[data-f="aff"]';
+const nxList=t=>{const g=t.closest('.sd')||t.parentElement;return g?[...g.querySelectorAll(NXSEL)].filter(x=>!x.disabled&&x.offsetParent!==null):[]};
+const nxHint=()=>{document.querySelectorAll('#main '+NXSEL).forEach(t=>{const L=nxList(t);t.setAttribute('enterkeyhint',L.indexOf(t)<L.length-1?'next':'done')})};
+new MutationObserver(nxHint).observe($('main'),{childList:true});nxHint();
+$('main').addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||e.isComposing||e.keyCode===229||!t.matches||!t.matches(NXSEL))return;
+  e.preventDefault();const L=nxList(t),i=L.indexOf(t),nx=L[i+1];if(nx){nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'});try{nx.select()}catch(x){}}else t.blur()});
 window.addEventListener('message',e=>{if(e.data==='kshow'){const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;try{render()}catch(x){}}});
 </script>
 </body>
